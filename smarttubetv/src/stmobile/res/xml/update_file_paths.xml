@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AppUpdateManager downloads release APKs into cache/updates and hands them to the
+     system installer through this FileProvider - the one share of the cache the
+     update flow is allowed to expose. -->
+<paths>
+    <cache-path name="updates" path="updates/" />
+</paths>

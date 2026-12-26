@@ -55,6 +55,10 @@
          (SSDP/DIAL discovery). Unknown on older releases; requested before the cast picker. -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- App Update: installing a downloaded release APK needs the per-app install
+         permission (the user grants it once on the system screen the update flow opens). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:ignore="ProtectedPermissions" />
 
     <!-- LAUNCH MODES: every touch activity is singleTop (NOT the TV's singleInstance) so ALL
          screens share ONE task, like a normal phone app. singleInstance put each screen in its
@@ -271,6 +275,30 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
+
+        <!--
+          App Update: the minimalist in-app updater (Settings > App Update, and the
+          non-dismissable prompt on open when a newer release has a direct APK). It
+          downloads the release asset into cache/updates and hands it to this
+          FileProvider for the system installer - it never opens a web page.
+        -->
+        <activity
+            android:name="com.newtube.mobile.ui.update.MobileUpdateActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified"
+            android:theme="@style/Theme.NewTube" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/update_file_paths" />
+        </provider>
 
     </application>
 

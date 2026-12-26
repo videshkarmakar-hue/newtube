@@ -67,6 +67,8 @@ import com.newtube.mobile.ui.common.FeedSwapWarmup;
 import com.newtube.mobile.ui.common.FrameGate;
 import com.newtube.mobile.ui.common.MobileActivity;
 import com.newtube.mobile.ui.common.Motion;
+import com.newtube.mobile.ui.update.MobileUpdateActivity;
+import com.newtube.mobile.update.AppUpdateManager;
 import com.newtube.mobile.ui.common.ShortsFilter;
 import com.newtube.mobile.ui.common.SkeletonReveal;
 import com.newtube.mobile.ui.playback.MiniPlayerBridge;
@@ -203,6 +205,9 @@ public class MobileBrowseActivity extends MobileActivity
     private static final long MINI_FOLD_WAIT_MS = 50;
     /** NEWTUBE(motion): the card was pre-drawn for a minimize; its buttons fade in once it is ours. */
     private boolean mMiniButtonsFadePending;
+    // NEWTUBE(app-update): Home's forced-update prompt guard (see maybeShowAppUpdate).
+    private boolean mResumedForUpdate;
+    private boolean mUpdatePromptShown;
     private final MiniPlayerBridge.CardFold mMiniCardFold = onFolded -> {
         foldMiniCard();
         if (onFolded != null) {
@@ -1745,6 +1750,7 @@ public class MobileBrowseActivity extends MobileActivity
     @Override
     protected void onResume() {
         super.onResume();
+        mResumedForUpdate = true;
 
         if (mPresenter != null) {
             mPresenter.onViewResumed();
@@ -1770,6 +1776,32 @@ public class MobileBrowseActivity extends MobileActivity
         // callbacks can arrive while DisplayMetrics still describe the player window, so always
         // reconcile the retained GridLayoutManager against Home's current configuration on resume.
         updateGridSpanCount(computeSpanCount());
+
+        // NEWTUBE(app-update): a check that lands while Home is up presents its forced
+        // prompt at once; one that lands later is caught by the next resume below.
+        AppUpdateManager.setListener(state -> {
+            if (state.hasForcedUpdate()) {
+                maybeShowAppUpdate();
+            }
+        });
+        maybeShowAppUpdate();
+    }
+
+    /**
+     * NEWTUBE(app-update): the non-dismissable update prompt. Fires once per resume while
+     * a newer release with a direct APK is known - returning from the prompt (install
+     * cancelled) presents it again; there is no way past it but updating. A release with
+     * no direct APK never reaches this: it only ever shows its in-app message in Settings.
+     */
+    private void maybeShowAppUpdate() {
+        if (!mResumedForUpdate || mUpdatePromptShown || isFinishing() || isDestroyed()) {
+            return;
+        }
+        if (!AppUpdateManager.hasForcedUpdate(this)) {
+            return;
+        }
+        mUpdatePromptShown = true;
+        MobileUpdateActivity.start(this);
     }
 
     /**
@@ -1829,6 +1861,8 @@ public class MobileBrowseActivity extends MobileActivity
 
     @Override
     protected void onPause() {
+        mResumedForUpdate = false;
+        mUpdatePromptShown = false;
         super.onPause();
 
         if (mPresenter != null) {

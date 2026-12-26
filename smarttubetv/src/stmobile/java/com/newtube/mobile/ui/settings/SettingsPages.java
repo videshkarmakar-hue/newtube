@@ -9,6 +9,8 @@ import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.AccountsSheet;
 import com.newtube.mobile.ui.common.ThemeMode;
+import com.newtube.mobile.ui.update.MobileUpdateActivity;
+import com.newtube.mobile.update.AppUpdateManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +45,7 @@ public final class SettingsPages {
     public static final String DEARROW = "dearrow";
     public static final String BACKUP = "backup";
     public static final String ADVANCED = "advanced";
+    public static final String UPDATE = "update";
 
     /** A built page: its title and rows. */
     public static final class Page {
@@ -89,6 +92,8 @@ public final class SettingsPages {
                 return AppPages.backup(context);
             case ADVANCED:
                 return PlayerPages.advanced(context);
+            case UPDATE:
+                return appUpdate(context);
             case ROOT:
             default:
                 return root(context);
@@ -128,12 +133,85 @@ public final class SettingsPages {
                 null, DEARROW).summary(() -> PlayerPages.deArrowSummary(context)));
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_other)));
+        rows.add(SettingsRow.page(R.drawable.ic_settings_update, context.getString(R.string.mobile_settings_app_update),
+                null, UPDATE).summary(() -> updateSummary(context)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_backup, context.getString(R.string.mobile_settings_backup),
                 context.getString(R.string.mobile_settings_backup_summary), BACKUP));
         rows.add(SettingsRow.page(R.drawable.ic_settings_advanced, context.getString(R.string.mobile_settings_advanced),
                 context.getString(R.string.mobile_settings_advanced_summary), ADVANCED));
 
         return new Page(context.getString(R.string.header_settings), rows);
+    }
+
+    /**
+     * The App Update page: current version, the one status that matters, Check now. When a
+     * newer release has a direct APK the row opens the update screen (which downloads and
+     * installs in-app); a release without one only ever says so here - nothing in this tree
+     * links out to a web page.
+     */
+    private static Page appUpdate(Context context) {
+        List<SettingsRow> rows = new ArrayList<>();
+        AppUpdateManager.State state = AppUpdateManager.state(context);
+
+        rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_update_current,
+                AppUpdateManager.currentVersion(context))));
+
+        switch (state.status) {
+            case AVAILABLE:
+                rows.add(SettingsRow.action(R.drawable.ic_settings_update,
+                        context.getString(R.string.mobile_settings_update_now),
+                        () -> context.getString(R.string.mobile_settings_update_available,
+                                state.latestVersion),
+                        page -> MobileUpdateActivity.start(page.requireActivity())));
+                break;
+            case NO_DIRECT_DOWNLOAD:
+                rows.add(SettingsRow.note(context.getString(
+                        R.string.mobile_settings_update_available, state.latestVersion)));
+                rows.add(SettingsRow.note(context.getString(
+                        R.string.mobile_settings_update_no_direct)));
+                break;
+            case UP_TO_DATE:
+                rows.add(SettingsRow.note(context.getString(
+                        R.string.mobile_settings_update_up_to_date)));
+                break;
+            case ERROR:
+                rows.add(SettingsRow.note(context.getString(
+                        R.string.mobile_settings_update_failed)));
+                break;
+            default:
+                rows.add(SettingsRow.note(context.getString(
+                        R.string.mobile_settings_update_checking)));
+                break;
+        }
+
+        rows.add(SettingsRow.action(R.drawable.ic_settings_update,
+                context.getString(R.string.mobile_settings_update_check_now),
+                null,
+                page -> {
+                    AppUpdateManager.checkAsync(context, true,
+                            updated -> page.requireActivity().runOnUiThread(page::rebuild));
+                    page.rebuild();
+                }));
+
+        return new Page(context.getString(R.string.mobile_settings_app_update), rows);
+    }
+
+    /** The root row's one line: an available version, up-to-date, or the current version. */
+    private static CharSequence updateSummary(Context context) {
+        AppUpdateManager.State state = AppUpdateManager.state(context);
+        switch (state.status) {
+            case AVAILABLE:
+            case NO_DIRECT_DOWNLOAD:
+                return context.getString(R.string.mobile_settings_update_available,
+                        state.latestVersion);
+            case UP_TO_DATE:
+                return context.getString(R.string.mobile_settings_update_up_to_date);
+            case CHECKING:
+                return context.getString(R.string.mobile_settings_update_checking);
+            default:
+                return context.getString(R.string.mobile_settings_update_current,
+                        AppUpdateManager.currentVersion(context));
+        }
     }
 
     /** "Dark theme · English" style: the two settings people come to General for. */

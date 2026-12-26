@@ -183,6 +183,12 @@ public class MobileMainApplication extends MainApplication {
         // resets. The monitor is read-only and logs no SSID, carrier, IP, DNS or account data.
         NetworkDiagnostics.start(this);
 
+        // APP UPDATE (mobile-only): automatic check against this project's GitHub releases
+        // (videshkarmakar-hue/newtube), throttled inside AppUpdateManager. A newer release
+        // surfaces as the non-dismissable prompt on Home and in Settings > App Update, and
+        // its APK is downloaded and installed in-app - never via a web page.
+        com.newtube.mobile.update.AppUpdateManager.checkAsync(this, false, null);
+
         // CAPTION DEFAULT MIGRATION (mobile-only, one-shot): the default caption look changed
         // from the TV yellow-on-semi preset to the official app's white-on-semi. The style index
         // is persisted inside the PlayerData blob even for users who never touched it, so

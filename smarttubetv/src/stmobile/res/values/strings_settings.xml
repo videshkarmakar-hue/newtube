@@ -285,4 +285,22 @@
     <string name="mobile_settings_multi_profiles_summary">Each account keeps its own, starting from the defaults</string>
     <string name="mobile_settings_legacy_feeds">Older feeds</string>
     <string name="mobile_settings_legacy_feeds_summary">Loads Subscriptions, channels and playlists the way YouTube\'s TV app does. Try it if they come back empty</string>
+
+    <!-- App Update: automatic checks against the project's GitHub releases (AppUpdateManager). -->
+    <string name="mobile_settings_app_update">App Update</string>
+    <string name="mobile_settings_update_current">Current version %1$s</string>
+    <string name="mobile_settings_update_checking">Checking for updates…</string>
+    <string name="mobile_settings_update_check_now">Check now</string>
+    <string name="mobile_settings_update_up_to_date">You\'re up to date</string>
+    <string name="mobile_settings_update_available">Version %1$s is available</string>
+    <string name="mobile_settings_update_no_direct">A direct download isn\'t available for this release</string>
+    <string name="mobile_settings_update_failed">Couldn\'t check for updates</string>
+    <string name="mobile_settings_update_now">Update now</string>
+    <string name="mobile_settings_update_install">Install</string>
+    <string name="mobile_settings_update_downloading">Downloading… %1$d%%</string>
+    <string name="mobile_settings_update_allow_installs">Allow installs</string>
+    <string name="mobile_settings_update_continue">Continue</string>
+    <string name="mobile_settings_update_try_again">Try again</string>
+    <string name="mobile_settings_update_download_failed">Couldn\'t download the update</string>
+    <string name="mobile_settings_update_done">Done</string>
 </resources>
