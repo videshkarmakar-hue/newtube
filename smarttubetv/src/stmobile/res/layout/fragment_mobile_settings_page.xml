@@ -3,12 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/newtubeColorBackground"
+    android:background="@color/mobile_you_background"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/mobile_settings_bar_height"
+        android:layout_height="64dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -16,11 +16,13 @@
             android:id="@+id/settings_back"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/mobile_dialog_back"
             android:padding="12dp"
-            android:src="@drawable/ic_mobile_back_arrow" />
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mobile_back_arrow"
+            android:tint="@color/mobile_you_on_surface" />
 
         <TextView
             android:id="@+id/settings_title"
@@ -28,12 +30,13 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="end"
+            android:fontFamily="@font/wix_madefor_display_extrabold"
+            android:letterSpacing="-0.025"
             android:maxLines="1"
-            android:paddingStart="@dimen/mobile_settings_title_inset"
+            android:paddingStart="12dp"
             android:paddingEnd="16dp"
-            android:textColor="@color/mobile_color_on_surface"
-            android:textSize="@dimen/mobile_settings_title_size"
-            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/mobile_you_on_surface"
+            android:textSize="24sp"
             tools:text="Settings" />
 
     </LinearLayout>
@@ -43,11 +46,11 @@
     <LinearLayout
         android:id="@+id/settings_search_field"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_height="48dp"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="0dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="16dp"
         android:background="@drawable/mobile_settings_search_bar"
         android:clickable="true"
         android:contentDescription="@string/mobile_settings_search_hint"
@@ -60,20 +63,21 @@
         tools:visibility="visible">
 
         <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_mobile_search"
-            android:tint="@color/mobile_color_on_surface_secondary" />
+            android:tint="@color/mobile_you_on_surface_variant" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/instrument_sans_regular"
             android:importantForAccessibility="no"
-            android:paddingStart="16dp"
+            android:paddingStart="12dp"
             android:text="@string/mobile_settings_search_hint"
-            android:textColor="@color/mobile_color_on_surface_secondary"
-            android:textSize="16sp" />
+            android:textColor="@color/mobile_you_on_surface_variant"
+            android:textSize="14sp" />
 
     </LinearLayout>
 
@@ -83,7 +87,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingBottom="16dp"
+        android:paddingBottom="24dp"
         android:scrollbars="vertical"
         tools:listitem="@layout/item_mobile_settings_row" />
 

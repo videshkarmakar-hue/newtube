@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A short explanation under the rows it is about. -->
+<!-- A short explanation under the rows it is about (myTube design: body-sm, variant). -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/settings_note_text"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="@dimen/mobile_settings_row_inset"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:fontFamily="@font/instrument_sans_medium"
+    android:letterSpacing="0.005"
+    android:lineSpacingMultiplier="1.15"
+    android:paddingStart="4dp"
     android:paddingTop="8dp"
-    android:paddingEnd="@dimen/mobile_settings_row_inset"
+    android:paddingEnd="4dp"
     android:paddingBottom="12dp"
-    android:lineSpacingMultiplier="1.1"
-    android:textColor="@color/mobile_color_on_surface_secondary"
-    android:textSize="13sp"
+    android:textColor="@color/mobile_you_on_surface_variant"
+    android:textSize="12sp"
     tools:text="These only change what MYtube shows you; nothing is removed from YouTube." />

@@ -92,6 +92,27 @@
         <item name="snackbarButtonStyle">@style/Widget.MYtube.Snackbar.Action</item>
     </style>
 
+    <!--
+      MYtube animated splash: a translucent window showing a frosted, 40% opaque #F0EDE4 glass
+      (mobile_splash_background) over the launcher, blurred behind on Android 12+. The brand row
+      zooms out, holds 3.5 s, then zooms out again before the app opens (SplashActivity).
+    -->
+    <style name="Theme.MYtube.Splash" parent="Theme.MYtube">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@color/mobile_splash_background</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">shortEdges</item>
+        <!-- Android 12+ system launch splash: solid #F0EDE4 with the MYtube logo, then the
+             frosted animated splash takes over. -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/mobile_splash_background_solid</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_logo</item>
+    </style>
+
     <style name="Widget.MYtube.Snackbar.Action" parent="Widget.MaterialComponents.Button.TextButton.Snackbar">
         <item name="android:textColor">@color/mobile_color_background</item>
         <item name="android:fontFamily">sans-serif-medium</item>
@@ -126,6 +147,29 @@
         <item name="android:elevation">0dp</item>
         <item name="android:stateListAnimator">@null</item>
         <item name="cornerRadius">20dp</item>
+    </style>
+
+    <!-- App Update primary button (myTube design): primary filled pill, on-primary label,
+         24dp side padding, 12dp vertical padding, 48dp tall, stays filled when disabled. -->
+    <style name="Widget.MYtube.Button.Update" parent="Widget.MaterialComponents.Button">
+        <item name="android:textColor">@color/mobile_you_on_primary</item>
+        <item name="backgroundTint">@color/mobile_you_primary</item>
+        <item name="rippleColor">@color/mobile_you_on_primary</item>
+        <item name="android:fontFamily">@font/instrument_sans_semibold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.007</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="cornerRadius">24dp</item>
     </style>
 
     <!--
@@ -175,6 +219,24 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">16dp</item>
         <item name="cornerSizeTopRight">16dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- Search history action sheet (myTube design): surface-container, 24dp top corners. -->
+    <style name="ThemeOverlay.MYtube.SearchSheet" parent="ThemeOverlay.MYtube.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.MYtube.SearchSheet</item>
+    </style>
+
+    <style name="Widget.MYtube.SearchSheet" parent="Widget.MYtube.BottomSheet">
+        <item name="backgroundTint">@color/mobile_you_surface_container</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MYtube.SearchSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.MYtube.SearchSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
@@ -372,12 +434,19 @@
         <item name="cornerRadius">16dp</item>
     </style>
 
+    <!-- You page bottom-nav active pill: 56x32dp rounded pill in primary-container. -->
+    <style name="Widget.MYtube.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">56dp</item>
+        <item name="android:height">32dp</item>
+        <item name="android:color">@color/mobile_you_primary_container</item>
+    </style>
+
     <!-- Regular weight at 11sp tracks the YouTube bar labels (medium/bold read heavier than
          theirs side-by-side; the old 10sp-medium choice predates dropping the long
          "Listas de reproducción" label from the bar). -->
     <style name="MobileBottomNavText" parent="TextAppearance.MaterialComponents.Caption">
-        <item name="android:textSize">11sp</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/instrument_sans_medium</item>
     </style>
 
     <!-- Watch-page loading skeleton (alpha-pulsed from code while related videos load). -->
@@ -507,7 +576,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">vertical</item>
-        <item name="android:layout_marginBottom">20dp</item>
+        <item name="android:layout_marginBottom">24dp</item>
     </style>
     <style name="MobileSkeletonFeedThumb">
         <item name="android:layout_width">match_parent</item>

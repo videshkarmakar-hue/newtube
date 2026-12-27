@@ -45,7 +45,7 @@
             android:id="@+id/mobile_video_area"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:background="@android:color/black"
+            android:background="@color/mobile_player_surface_container"
             android:clipChildren="false"
             android:theme="@style/ThemeOverlay.MYtube.PlayerChrome"
             tools:ignore="Suspicious0dp">
@@ -107,14 +107,14 @@
                     android:layout_width="@dimen/mobile_player_icon_button"
                     android:layout_height="@dimen/mobile_player_icon_button"
                     android:layout_gravity="top|start"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginTop="4dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_mobile_player_circle_button"
                     android:contentDescription="@string/mobile_player_minimize"
-                    android:padding="12dp"
+                    android:padding="13dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_player_minimize"
-                    android:tint="@color/mobile_player_on_video" />
+                    android:tint="@color/mobile_player_control_text" />
 
                 <!-- paddingEnd must clear the full top-right options row (mobile_player_options):
                      3 icon buttons * 48dp (no end margin) = 144dp. Otherwise the wrapped
@@ -147,7 +147,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top|end"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="6dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -157,22 +158,23 @@
                         android:id="@+id/mobile_player_cast"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:background="@drawable/bg_mobile_player_circle_button"
                         android:contentDescription="@string/mobile_cast_button"
-                        android:padding="12dp"
+                        android:padding="13dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_mobile_cast"
-                        android:tint="@color/mobile_player_on_video" />
+                        android:tint="@color/mobile_player_control_text" />
 
                     <ImageButton
                         android:id="@+id/mobile_player_subtitles"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:background="@drawable/bg_mobile_player_circle_button"
                         android:contentDescription="@string/mobile_player_subtitles"
-                        android:padding="12dp"
+                        android:padding="13dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_player_cc_off" />
+                        android:src="@drawable/ic_player_cc_off"
+                        android:tint="@color/mobile_player_control_text" />
 
                     <!-- Gear: opens the player-options bottom sheet (quality / speed / PiP up
                          top, then repeat/shuffle/zoom/background/stats/rotate-lock/playlist/
@@ -182,12 +184,12 @@
                         android:id="@+id/mobile_player_more"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:background="@drawable/bg_mobile_player_circle_button"
                         android:contentDescription="@string/mobile_player_settings"
-                        android:padding="12dp"
+                        android:padding="13dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_mobile_settings"
-                        android:tint="@color/mobile_player_on_video" />
+                        android:tint="@color/mobile_player_control_text" />
 
                 </LinearLayout>
 
@@ -209,9 +211,10 @@
                         android:layout_marginEnd="20dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/mobile_player_previous"
-                        android:padding="12dp"
+                        android:padding="11dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_player_previous" />
+                        android:src="@drawable/ic_player_previous"
+                        android:tint="@color/mobile_player_control_text" />
 
                     <!-- Large center play / pause / replay -->
                     <ImageButton
@@ -220,8 +223,10 @@
                         android:layout_height="@dimen/mobile_player_center_button"
                         android:background="@drawable/mobile_player_center_button_bg"
                         android:contentDescription="@string/mobile_player_pause"
+                        android:padding="12dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_player_pause" />
+                        android:src="@drawable/ic_player_pause"
+                        android:tint="@color/mobile_player_control_text" />
 
                     <ImageButton
                         android:id="@+id/mobile_player_next"
@@ -230,9 +235,10 @@
                         android:layout_marginStart="20dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/mobile_player_next"
-                        android:padding="12dp"
+                        android:padding="11dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_player_next" />
+                        android:src="@drawable/ic_player_next"
+                        android:tint="@color/mobile_player_control_text" />
 
                 </LinearLayout>
 
@@ -256,21 +262,21 @@
                         android:id="@+id/mobile_player_position"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_code_pro_semibold"
                         android:fontFeatureSettings="tnum"
-                        android:shadowColor="#80000000"
-                        android:shadowRadius="3"
+                        android:letterSpacing="0.033"
                         android:text="@string/mobile_player_time_default"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/mobile_player_control_text"
                         android:textSize="@dimen/mobile_player_time_text" />
 
                     <TextView
                         android:id="@+id/mobile_player_duration"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_code_pro_semibold"
                         android:fontFeatureSettings="tnum"
-                        android:shadowColor="#80000000"
-                        android:shadowRadius="3"
-                        android:textColor="@android:color/white"
+                        android:letterSpacing="0.033"
+                        android:textColor="@color/mobile_player_control_text_variant"
                         android:textSize="@dimen/mobile_player_time_text"
                         tools:text=" / 4:26:52" />
 
@@ -328,7 +334,8 @@
                         android:contentDescription="@string/mobile_player_fullscreen"
                         android:padding="12dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_player_fullscreen" />
+                        android:src="@drawable/ic_player_fullscreen"
+                        android:tint="@color/mobile_player_control_text" />
 
                 </LinearLayout>
 
@@ -413,7 +420,7 @@
                     style="?android:attr/progressBarStyleLarge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:indeterminateTint="@color/mobile_color_primary"
+                    android:indeterminateTint="@color/mobile_player_primary"
                     android:indeterminateTintMode="src_in" />
 
                 <TextView
@@ -636,7 +643,7 @@
             android:id="@+id/mobile_watch_scroll"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="?attr/newtubeColorBackground"
+            android:background="@color/mobile_you_background"
             android:fillViewport="true"
             android:scrollbars="vertical">
 
@@ -645,6 +652,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
+                android:paddingTop="16dp"
                 android:paddingBottom="24dp">
 
                 <!-- Title -->
@@ -652,13 +660,13 @@
                     android:id="@+id/mobile_watch_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
                     android:paddingHorizontal="@dimen/mobile_watch_content_padding"
                     android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/wix_madefor_display_extrabold"
+                    android:letterSpacing="-0.025"
                     android:maxLines="3"
-                    android:textColor="@color/mobile_color_on_surface"
-                    android:textSize="18sp"
+                    android:textColor="@color/mobile_you_on_surface"
+                    android:textSize="24sp"
                     tools:text="A great video title that may wrap across a couple of lines" />
 
                 <!-- views + date + expand-description affordance -->
@@ -671,7 +679,8 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingHorizontal="@dimen/mobile_watch_content_padding"
-                    android:paddingVertical="12dp">
+                    android:paddingTop="6dp"
+                    android:paddingBottom="8dp">
 
                     <TextView
                         android:id="@+id/mobile_watch_meta"
@@ -679,17 +688,21 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:ellipsize="end"
+                        android:fontFamily="@font/source_code_pro_semibold"
+                        android:fontFeatureSettings="tnum"
+                        android:letterSpacing="0.033"
                         android:maxLines="1"
-                        android:textColor="@color/mobile_color_on_surface_secondary"
-                        android:textSize="14sp"
+                        android:textColor="@color/mobile_you_on_surface_variant"
+                        android:textSize="12sp"
                         tools:text="1,234,567 views • Jan 1, 2026" />
 
                     <ImageView
                         android:id="@+id/mobile_watch_expand"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:contentDescription="@string/mobile_watch_description"
-                        android:src="@drawable/ic_watch_expand" />
+                        android:src="@drawable/ic_watch_expand"
+                        android:tint="@color/mobile_you_on_surface_variant" />
 
                 </LinearLayout>
 
@@ -698,12 +711,17 @@
                     android:id="@+id/mobile_watch_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:paddingHorizontal="@dimen/mobile_watch_content_padding"
+                    android:layout_marginHorizontal="@dimen/mobile_watch_content_padding"
+                    android:background="@drawable/bg_watch_description"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
                     android:autoLink="web"
-                    android:textColor="@color/mobile_color_on_surface_secondary"
-                    android:textColorLink="@color/mobile_color_link"
-                    android:textSize="14sp"
+                    android:fontFamily="@font/instrument_sans_medium"
+                    android:letterSpacing="0.005"
+                    android:lineSpacingMultiplier="1.15"
+                    android:textColor="@color/mobile_you_on_surface_variant"
+                    android:textColorLink="@color/mobile_you_primary"
+                    android:textSize="12sp"
                     android:visibility="gone"
                     tools:text="Video description text..."
                     tools:visibility="visible" />
@@ -716,7 +734,7 @@
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="0dp"
+                    android:layout_marginTop="8dp"
                     android:overScrollMode="never"
                     android:scrollbars="none">
 
@@ -745,33 +763,37 @@
                             android:focusable="true"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
-                            android:paddingStart="14dp"
+                            android:paddingStart="12dp"
                             android:paddingEnd="12dp"
-                            android:paddingVertical="14dp">
+                            android:paddingVertical="9dp">
 
                             <ImageView
                                 android:id="@+id/mobile_watch_like_icon"
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
                                 android:contentDescription="@string/mobile_watch_like"
-                                android:src="@drawable/ic_watch_thumb_up_outline" />
+                                android:src="@drawable/ic_watch_thumb_up_outline"
+                                android:tint="@color/mobile_you_on_surface" />
 
                             <TextView
                                 android:id="@+id/mobile_watch_like_count"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
+                                android:layout_marginStart="4dp"
+                                android:fontFamily="@font/instrument_sans_semibold"
+                                android:fontFeatureSettings="tnum"
+                                android:letterSpacing="0.02"
                                 android:text="@string/mobile_watch_count_placeholder"
-                                android:textColor="@color/mobile_color_on_surface"
-                                android:textSize="14sp"
+                                android:textColor="@color/mobile_you_on_surface"
+                                android:textSize="12sp"
                                 tools:text="12K" />
 
                         </LinearLayout>
 
                         <View
                             android:layout_width="1dp"
-                            android:layout_height="18dp"
-                            android:background="@color/mobile_color_divider" />
+                            android:layout_height="16dp"
+                            android:background="@color/mobile_you_outline_variant" />
 
                         <LinearLayout
                             android:id="@+id/mobile_watch_dislike"
@@ -783,24 +805,28 @@
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:paddingStart="12dp"
-                            android:paddingEnd="14dp"
-                            android:paddingVertical="14dp">
+                            android:paddingEnd="12dp"
+                            android:paddingVertical="9dp">
 
                             <ImageView
                                 android:id="@+id/mobile_watch_dislike_icon"
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
                                 android:contentDescription="@string/mobile_watch_dislike"
-                                android:src="@drawable/ic_watch_thumb_down_outline" />
+                                android:src="@drawable/ic_watch_thumb_down_outline"
+                                android:tint="@color/mobile_you_on_surface" />
 
                             <TextView
                                 android:id="@+id/mobile_watch_dislike_count"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
+                                android:layout_marginStart="4dp"
+                                android:fontFamily="@font/instrument_sans_semibold"
+                                android:fontFeatureSettings="tnum"
+                                android:letterSpacing="0.02"
                                 android:text="@string/mobile_watch_count_placeholder"
-                                android:textColor="@color/mobile_color_on_surface"
-                                android:textSize="14sp"
+                                android:textColor="@color/mobile_you_on_surface"
+                                android:textSize="12sp"
                                 tools:text="123" />
 
                         </LinearLayout>
@@ -818,21 +844,24 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingVertical="9dp">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:contentDescription="@string/mobile_watch_share"
-                            android:src="@drawable/ic_watch_share" />
+                            android:src="@drawable/ic_watch_share"
+                            android:tint="@color/mobile_you_on_surface" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/instrument_sans_semibold"
+                            android:letterSpacing="0.02"
                             android:text="@string/mobile_watch_share"
-                            android:textColor="@color/mobile_color_on_surface"
-                            android:textSize="14sp" />
+                            android:textColor="@color/mobile_you_on_surface"
+                            android:textSize="12sp" />
 
                     </LinearLayout>
 
@@ -849,23 +878,26 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingVertical="9dp">
 
                         <ImageView
                             android:id="@+id/mobile_watch_download_icon"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:contentDescription="@string/dialog_download"
-                            android:src="@drawable/ic_watch_download" />
+                            android:src="@drawable/ic_watch_download"
+                            android:tint="@color/mobile_you_on_surface" />
 
                         <TextView
                             android:id="@+id/mobile_watch_download_label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/instrument_sans_semibold"
+                            android:letterSpacing="0.02"
                             android:text="@string/dialog_download"
-                            android:textColor="@color/mobile_color_on_surface"
-                            android:textSize="14sp" />
+                            android:textColor="@color/mobile_you_on_surface"
+                            android:textSize="12sp" />
 
                     </LinearLayout>
 
@@ -882,24 +914,26 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingVertical="9dp">
 
                         <ImageView
                             android:id="@+id/mobile_watch_save_icon"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:contentDescription="@string/mobile_watch_save"
                             android:src="@drawable/ic_player_playlist_add"
-                            android:tint="@color/mobile_color_on_surface" />
+                            android:tint="@color/mobile_you_on_surface" />
 
                         <TextView
                             android:id="@+id/mobile_watch_save_label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/instrument_sans_semibold"
+                            android:letterSpacing="0.02"
                             android:text="@string/mobile_watch_save"
-                            android:textColor="@color/mobile_color_on_surface"
-                            android:textSize="14sp" />
+                            android:textColor="@color/mobile_you_on_surface"
+                            android:textSize="12sp" />
 
                     </LinearLayout>
 
@@ -914,24 +948,33 @@
                     android:id="@+id/mobile_watch_channel_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="0dp"
-                    android:background="?attr/selectableItemBackground"
+                    android:layout_marginHorizontal="@dimen/mobile_watch_content_padding"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_watch_channel_row"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="@dimen/mobile_watch_content_padding"
-                    android:paddingVertical="8dp">
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
 
-                    <ImageView
-                        android:id="@+id/mobile_watch_avatar"
-                        android:layout_width="@dimen/mobile_watch_avatar_size"
-                        android:layout_height="@dimen/mobile_watch_avatar_size"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_watch_channel_placeholder" />
+                    <FrameLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_watch_avatar_ring"
+                        android:padding="1dp">
+
+                        <ImageView
+                            android:id="@+id/mobile_watch_avatar"
+                            android:layout_width="@dimen/mobile_watch_avatar_size"
+                            android:layout_height="@dimen/mobile_watch_avatar_size"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_watch_channel_placeholder" />
+
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
+                        android:layout_marginStart="12dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -940,10 +983,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/instrument_sans_semibold"
                             android:maxLines="1"
-                            android:textColor="@color/mobile_color_on_surface"
-                            android:textSize="15sp"
+                            android:textColor="@color/mobile_you_on_surface"
+                            android:textSize="14sp"
                             tools:text="Channel name" />
 
                         <TextView
@@ -951,9 +994,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
+                            android:fontFamily="@font/instrument_sans_regular"
                             android:maxLines="1"
-                            android:textColor="@color/mobile_color_on_surface_secondary"
-                            android:textSize="13sp"
+                            android:textColor="@color/mobile_you_on_surface_variant"
+                            android:textSize="12sp"
                             android:visibility="gone"
                             tools:text="1.2M subscribers"
                             tools:visibility="visible" />
@@ -966,18 +1010,18 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:backgroundTint="@color/mobile_color_inverse_surface"
-                        android:fontFamily="sans-serif-medium"
+                        android:backgroundTint="@color/mobile_you_primary"
+                        android:fontFamily="@font/instrument_sans_semibold"
                         android:insetTop="4dp"
                         android:insetBottom="4dp"
-                        android:letterSpacing="0"
+                        android:letterSpacing="0.01"
                         android:minHeight="48dp"
                         android:paddingHorizontal="16dp"
                         android:paddingVertical="0dp"
                         android:text="@string/mobile_watch_subscribe"
                         android:textAllCaps="false"
-                        android:textColor="@color/mobile_color_on_inverse_surface"
-                        android:textSize="14sp"
+                        android:textColor="@color/mobile_you_on_primary"
+                        android:textSize="13sp"
                         app:cornerRadius="20dp" />
 
                 </LinearLayout>
@@ -990,30 +1034,31 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/mobile_watch_content_padding"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="12dp"
                     android:background="@drawable/bg_watch_card"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="13dp"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="14dp"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:contentDescription="@null"
-                        android:src="@drawable/ic_watch_comment" />
+                        android:src="@drawable/ic_watch_comment"
+                        android:tint="@color/mobile_you_on_surface" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/instrument_sans_semibold"
                         android:text="@string/mobile_comments_entry"
-                        android:textColor="@color/mobile_color_on_surface"
+                        android:textColor="@color/mobile_you_on_surface"
                         android:textSize="14sp" />
 
                     <!-- NEWTUBE(comments-panel): the total from the same /next ("1.8K"). -->
@@ -1023,18 +1068,20 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
+                        android:fontFamily="@font/instrument_sans_regular"
                         android:fontFeatureSettings="tnum"
                         android:maxLines="1"
-                        android:textColor="@color/mobile_color_on_surface_secondary"
-                        android:textSize="14sp"
+                        android:textColor="@color/mobile_you_on_surface_variant"
+                        android:textSize="12sp"
                         tools:text="1.8K" />
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:contentDescription="@null"
                         android:rotation="270"
-                        android:src="@drawable/ic_watch_expand" />
+                        android:src="@drawable/ic_watch_expand"
+                        android:tint="@color/mobile_you_on_surface_variant" />
 
                 </LinearLayout>
 
@@ -1051,33 +1098,35 @@
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="13dp"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="14dp"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:contentDescription="@null"
-                        android:src="@drawable/ic_watch_chat" />
+                        android:src="@drawable/ic_watch_chat"
+                        android:tint="@color/mobile_you_on_surface" />
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/instrument_sans_semibold"
                         android:text="@string/mobile_live_chat_entry"
-                        android:textColor="@color/mobile_color_on_surface"
+                        android:textColor="@color/mobile_you_on_surface"
                         android:textSize="14sp" />
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:contentDescription="@null"
                         android:rotation="270"
-                        android:src="@drawable/ic_watch_expand" />
+                        android:src="@drawable/ic_watch_expand"
+                        android:tint="@color/mobile_you_on_surface_variant" />
 
                 </LinearLayout>
 
@@ -1106,15 +1155,15 @@
                         android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="14dp"
-                        android:paddingVertical="13dp">
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="14dp">
 
                         <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
                             android:contentDescription="@null"
                             android:src="@drawable/ic_player_queue"
-                            android:tint="@color/mobile_color_on_surface" />
+                            android:tint="@color/mobile_you_on_surface" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -1128,10 +1177,10 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:ellipsize="end"
+                                android:fontFamily="@font/instrument_sans_semibold"
                                 android:maxLines="1"
-                                android:textColor="@color/mobile_color_on_surface"
+                                android:textColor="@color/mobile_you_on_surface"
                                 android:textSize="14sp"
-                                android:textStyle="bold"
                                 tools:text="Playing from Liked videos" />
 
                             <TextView
@@ -1140,8 +1189,9 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="1dp"
                                 android:ellipsize="end"
+                                android:fontFamily="@font/instrument_sans_regular"
                                 android:maxLines="1"
-                                android:textColor="@color/mobile_color_on_surface_secondary"
+                                android:textColor="@color/mobile_you_on_surface_variant"
                                 android:textSize="12sp"
                                 tools:text="3 / 48" />
 
@@ -1149,10 +1199,11 @@
 
                         <ImageView
                             android:id="@+id/mobile_watch_queue_chevron"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_watch_expand" />
+                            android:src="@drawable/ic_watch_expand"
+                            android:tint="@color/mobile_you_on_surface_variant" />
 
                     </LinearLayout>
 
@@ -1175,9 +1226,10 @@
                     android:paddingTop="18dp"
                     android:paddingBottom="6dp"
                     android:text="@string/mobile_watch_related"
-                    android:textColor="@color/mobile_color_on_surface"
-                    android:textSize="16sp"
-                    android:fontFamily="sans-serif-medium" />
+                    android:textColor="@color/mobile_you_on_surface"
+                    android:textSize="18sp"
+                    android:letterSpacing="-0.015"
+                    android:fontFamily="@font/wix_madefor_display_bold" />
 
                 <include
                     layout="@layout/mobile_watch_related_skeleton"

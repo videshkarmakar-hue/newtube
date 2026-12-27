@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Watch-page channel row (design): surface-container-low, 24dp radius, with ripple. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:attr/colorControlHighlight">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/mobile_you_surface_container_low" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+</ripple>

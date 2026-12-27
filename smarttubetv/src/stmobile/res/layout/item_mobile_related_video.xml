@@ -23,8 +23,8 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="@dimen/mobile_watch_related_thumb_width"
         android:layout_height="@dimen/mobile_watch_related_thumb_height"
-        app:cardBackgroundColor="@color/mobile_color_placeholder"
-        app:cardCornerRadius="10dp"
+        app:cardBackgroundColor="@color/mobile_you_surface_container_high"
+        app:cardCornerRadius="12dp"
         app:cardElevation="0dp">
 
         <ImageView
@@ -41,11 +41,11 @@
             android:layout_gravity="bottom|end"
             android:layout_margin="5dp"
             android:background="@drawable/bg_video_badge"
+            android:fontFamily="@font/source_code_pro_semibold"
             android:paddingHorizontal="5dp"
             android:paddingVertical="2dp"
-            android:textColor="@android:color/white"
-            android:textSize="11sp"
-            android:textStyle="bold"
+            android:textColor="@color/mobile_video_badge_text"
+            android:textSize="10sp"
             android:visibility="gone"
             tools:text="12:34"
             tools:visibility="visible" />
@@ -75,10 +75,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/instrument_sans_semibold"
             android:maxLines="2"
-            android:textColor="@color/mobile_color_on_surface"
-            android:textSize="15sp"
+            android:textColor="@color/mobile_you_on_surface"
+            android:textSize="14sp"
             tools:text="A related video title that can wrap onto two lines" />
 
         <!-- Single subtitle line: "Channel • views • date" (Video.getSecondTitle()). The former
@@ -90,9 +90,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:ellipsize="end"
+            android:fontFamily="@font/instrument_sans_regular"
             android:maxLines="1"
-            android:textColor="@color/mobile_color_on_surface_secondary"
-            android:textSize="13sp"
+            android:textColor="@color/mobile_you_on_surface_variant"
+            android:textSize="12sp"
             tools:text="Channel name • 1.2M views • 2 days ago" />
 
     </LinearLayout>

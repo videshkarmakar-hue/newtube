@@ -153,9 +153,16 @@ public class MobileBrowseActivity extends MobileActivity
     private GridLayoutManager mLayoutManager;
     private VideoCardAdapter mAdapter;
     private BottomNavigationView mBottomNav;
-    // "You" tab panel (account header + grouped section rows + Settings row; replaces the drawer).
+    // "You" tab panel (account card + grouped section cards; replaces the drawer).
     private View mYouPanel;
-    private LinearLayout mYouRows;
+    private View mYouPersonalCard;
+    private LinearLayout mYouPersonalRows;
+    private TextView mYouPinnedLabel;
+    private View mYouPinnedCard;
+    private LinearLayout mYouPinnedRows;
+    private TextView mYouExploreLabel;
+    private View mYouExploreCard;
+    private LinearLayout mYouExploreRows;
     /** You-tab account header views (sign-in entry / current account name+email+avatar). */
     private TextView mYouAccountText;
     private TextView mYouAccountSub;
@@ -169,6 +176,12 @@ public class MobileBrowseActivity extends MobileActivity
     private ImageView mErrorIcon;
     private TextView mErrorMessage;
     private MaterialButton mErrorAction;
+    private View mDownloadsEmpty;
+    private View mSignInEmpty;
+    private ImageView mSignInEmptyIcon;
+    private TextView mSignInEmptyTitle;
+    private TextView mSignInEmptyBody;
+    private MaterialButton mSignInButton;
     private ImageButton mSearchButton;
     private ImageButton mCastButton;
     /** Process-wide cast session singleton; Browse only reads state + opens the picker. */
@@ -296,7 +309,14 @@ public class MobileBrowseActivity extends MobileActivity
         setupSwipeRefresh();
         mBottomNav = findViewById(R.id.mobile_bottom_nav);
         mYouPanel = findViewById(R.id.mobile_you_panel);
-        mYouRows = findViewById(R.id.mobile_you_rows);
+        mYouPersonalCard = findViewById(R.id.mobile_you_personal_card);
+        mYouPersonalRows = findViewById(R.id.mobile_you_personal_rows);
+        mYouPinnedLabel = findViewById(R.id.mobile_you_pinned_label);
+        mYouPinnedCard = findViewById(R.id.mobile_you_pinned_card);
+        mYouPinnedRows = findViewById(R.id.mobile_you_pinned_rows);
+        mYouExploreLabel = findViewById(R.id.mobile_you_explore_label);
+        mYouExploreCard = findViewById(R.id.mobile_you_explore_card);
+        mYouExploreRows = findViewById(R.id.mobile_you_explore_rows);
         mYouAccountText = findViewById(R.id.mobile_you_account_text);
         mYouAccountSub = findViewById(R.id.mobile_you_account_sub);
         mYouAvatar = findViewById(R.id.mobile_you_avatar);
@@ -305,6 +325,26 @@ public class MobileBrowseActivity extends MobileActivity
         mErrorIcon = findViewById(R.id.mobile_error_icon);
         mErrorMessage = findViewById(R.id.mobile_error_message);
         mErrorAction = findViewById(R.id.mobile_error_action);
+        mDownloadsEmpty = findViewById(R.id.mobile_downloads_empty);
+        View browseHome = findViewById(R.id.mobile_downloads_browse_home);
+        if (browseHome != null) {
+            browseHome.setOnClickListener(v -> openHomeTab());
+        }
+        mSignInEmpty = findViewById(R.id.mobile_signin_empty);
+        mSignInEmptyIcon = findViewById(R.id.mobile_signin_empty_icon);
+        mSignInEmptyTitle = findViewById(R.id.mobile_signin_empty_title);
+        mSignInEmptyBody = findViewById(R.id.mobile_signin_empty_body);
+        mSignInButton = findViewById(R.id.mobile_signin_sign_in);
+        if (mSignInButton != null) {
+            mSignInButton.setOnClickListener(v -> {
+                Object data = mSignInButton.getTag();
+                if (data instanceof ErrorFragmentData) {
+                    ((ErrorFragmentData) data).onAction();
+                } else if (mPresenter != null) {
+                    mPresenter.refresh(false);
+                }
+            });
+        }
         mSearchButton = findViewById(R.id.mobile_search_button);
         mCastButton = findViewById(R.id.mobile_cast_button);
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
@@ -993,6 +1033,16 @@ public class MobileBrowseActivity extends MobileActivity
         // browsing signed-out with stored accounts, so they stay re-selectable).
         View accountRow = findViewById(R.id.mobile_you_account_row);
         accountRow.setOnClickListener(v -> AccountsSheet.show(this, this::updateAccountRow));
+
+        // Settings card row (static, always present at the bottom of the You page).
+        View settingsRow = findViewById(R.id.mobile_you_settings_row);
+        if (settingsRow != null) {
+            ((ImageView) settingsRow.findViewById(R.id.mobile_you_card_row_icon))
+                    .setImageResource(R.drawable.ic_mobile_you_settings);
+            ((TextView) settingsRow.findViewById(R.id.mobile_you_card_row_label))
+                    .setText(R.string.header_settings);
+            settingsRow.setOnClickListener(v -> openSettings());
+        }
     }
 
     /** Show the You panel over the content area (the panel is opaque; the grid stays put). */
@@ -1025,6 +1075,12 @@ public class MobileBrowseActivity extends MobileActivity
         mContentSwipe.setImportantForAccessibility(a11y);
         mFeedSkeleton.setImportantForAccessibility(a11y);
         mErrorContainer.setImportantForAccessibility(a11y);
+        if (mDownloadsEmpty != null) {
+            mDownloadsEmpty.setImportantForAccessibility(a11y);
+        }
+        if (mSignInEmpty != null) {
+            mSignInEmpty.setImportantForAccessibility(a11y);
+        }
 
         boolean subScreen = mSectionFromYou && !mYouShowing
                 && mBottomNav.getMenu().findItem(toMenuItemId(mCurrentSectionId)) == null;
@@ -1057,7 +1113,9 @@ public class MobileBrowseActivity extends MobileActivity
      * (the old drawer rows' "..." overflow).
      */
     private void rebuildYouRows() {
-        mYouRows.removeAllViews();
+        mYouPersonalRows.removeAllViews();
+        mYouPinnedRows.removeAllViews();
+        mYouExploreRows.removeAllViews();
 
         List<BrowseSection> navSections = selectNavSections();
         List<BrowseSection> personal = new ArrayList<>();
@@ -1080,37 +1138,36 @@ public class MobileBrowseActivity extends MobileActivity
             (isPersonalSection(section.getId()) ? personal : explore).add(section);
         }
 
+        boolean hasPersonal = !personal.isEmpty();
+        mYouPersonalCard.setVisibility(hasPersonal ? View.VISIBLE : View.GONE);
         for (BrowseSection section : personal) {
-            addYouSectionRow(section);
+            addYouSectionRow(section, mYouPersonalRows);
         }
 
-        if (!pinned.isEmpty()) {
-            addYouGroupLabel(getString(R.string.mobile_you_pinned));
-            for (BrowseSection section : pinned) {
-                addYouSectionRow(section);
-            }
+        boolean hasPinned = !pinned.isEmpty();
+        mYouPinnedLabel.setVisibility(hasPinned ? View.VISIBLE : View.GONE);
+        mYouPinnedCard.setVisibility(hasPinned ? View.VISIBLE : View.GONE);
+        for (BrowseSection section : pinned) {
+            addYouSectionRow(section, mYouPinnedRows);
         }
 
-        if (!explore.isEmpty()) {
-            addYouGroupLabel(getString(R.string.mobile_you_explore));
-            for (BrowseSection section : explore) {
-                addYouSectionRow(section);
-            }
+        boolean hasExplore = !explore.isEmpty();
+        mYouExploreLabel.setVisibility(hasExplore ? View.VISIBLE : View.GONE);
+        mYouExploreCard.setVisibility(hasExplore ? View.VISIBLE : View.GONE);
+        for (BrowseSection section : explore) {
+            addYouSectionRow(section, mYouExploreRows);
         }
-
-        addYouDivider();
-        addYouRow(R.drawable.ic_mobile_settings, getString(R.string.header_settings),
-                this::openSettings);
     }
 
-    private void addYouSectionRow(BrowseSection section) {
+    private void addYouSectionRow(BrowseSection section, LinearLayout container) {
         int sectionId = section.getId();
-        View row = addYouRow(section.getResId(), section.getTitle(), () -> {
+        int icon = youIconFor(sectionId);
+        View row = addYouRow(icon > 0 ? icon : section.getResId(), section.getTitle(), () -> {
             mSectionFromYou = true;
             hideYouPanel();
             onSectionChosen(sectionId);
             onYouPanelToggled(); // now that the chosen section is current: its name in the top bar
-        });
+        }, container);
         row.setOnLongClickListener(v -> {
             if (mPresenter != null) {
                 mPresenter.onSectionLongPressed(sectionId);
@@ -1119,44 +1176,52 @@ public class MobileBrowseActivity extends MobileActivity
         });
     }
 
-    /** Small secondary-color group label, official-You-page style. */
-    private void addYouGroupLabel(CharSequence text) {
-        TextView label = new TextView(this);
-        label.setText(text);
-        label.setTextColor(getColorInt(R.color.mobile_color_on_surface_secondary));
-        label.setTextSize(14);
-        label.setTypeface(label.getTypeface(), android.graphics.Typeface.BOLD);
-        int pad = Math.round(20 * getResources().getDisplayMetrics().density);
-        int padV = Math.round(10 * getResources().getDisplayMetrics().density);
-        label.setPadding(pad, padV, pad, padV / 2);
-        mYouRows.addView(label);
+    /** Monochrome You-page icon per section (falls back to the section's own icon). */
+    private static int youIconFor(int sectionId) {
+        switch (sectionId) {
+            case MediaGroup.TYPE_CHANNEL_UPLOADS:
+                return R.drawable.ic_mobile_you_channels;
+            case MediaGroup.TYPE_USER_PLAYLISTS:
+                return R.drawable.ic_mobile_you_playlists;
+            case MediaGroup.TYPE_MY_VIDEOS:
+                return R.drawable.ic_mobile_you_videos;
+            case MediaGroup.TYPE_KIDS_HOME:
+                return R.drawable.ic_mobile_you_kids;
+            case MediaGroup.TYPE_SPORTS:
+                return R.drawable.ic_mobile_you_sports;
+            case MediaGroup.TYPE_LIVE:
+                return R.drawable.ic_mobile_you_live;
+            case MediaGroup.TYPE_GAMING:
+                return R.drawable.ic_mobile_you_gaming;
+            case MediaGroup.TYPE_NEWS:
+                return R.drawable.ic_mobile_you_news;
+            case MediaGroup.TYPE_MUSIC:
+                return R.drawable.ic_mobile_you_music;
+            default:
+                return 0;
+        }
     }
 
-    private void addYouDivider() {
-        View divider = new View(this);
-        float density = getResources().getDisplayMetrics().density;
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Math.round(density)));
-        int margin = Math.round(20 * density);
-        int marginV = Math.round(8 * density);
-        lp.setMargins(margin, marginV, margin, marginV);
-        divider.setLayoutParams(lp);
-        divider.setBackgroundColor(getColorInt(R.color.mobile_color_divider));
-        mYouRows.addView(divider);
-    }
+    private View addYouRow(int iconRes, CharSequence title, Runnable action, LinearLayout container) {
+        if (container.getChildCount() > 0) {
+            float density = getResources().getDisplayMetrics().density;
+            View divider = new View(this);
+            divider.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Math.round(density))));
+            divider.setBackgroundColor(getColorInt(R.color.mobile_you_divider));
+            container.addView(divider);
+        }
 
-    private View addYouRow(int iconRes, CharSequence title, Runnable action) {
-        View row = LayoutInflater.from(this).inflate(R.layout.item_mobile_you_row, mYouRows, false);
-
-        ImageView icon = row.findViewById(R.id.mobile_you_row_icon);
+        View row = LayoutInflater.from(this).inflate(R.layout.item_mobile_you_card_row, container, false);
+        ImageView icon = row.findViewById(R.id.mobile_you_card_row_icon);
         if (iconRes > 0) {
             icon.setImageResource(iconRes);
         }
-        TextView label = row.findViewById(R.id.mobile_you_row_label);
+        TextView label = row.findViewById(R.id.mobile_you_card_row_label);
         label.setText(title);
 
         row.setOnClickListener(v -> action.run());
-        mYouRows.addView(row);
+        container.addView(row);
         return row;
     }
 
@@ -1569,6 +1634,10 @@ public class MobileBrowseActivity extends MobileActivity
         setSkeletonVisible(false);
         mContentSwipe.setRefreshing(false);
         mContentGrid.setVisibility(View.GONE);
+        mDownloadsEmpty.setVisibility(View.GONE);
+        if (mSignInEmpty != null) {
+            mSignInEmpty.setVisibility(View.GONE);
+        }
         mErrorContainer.setVisibility(View.VISIBLE);
         mErrorIcon.setVisibility(View.VISIBLE);
         mErrorMessage.setText(mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS
@@ -1581,11 +1650,32 @@ public class MobileBrowseActivity extends MobileActivity
         setSkeletonVisible(false);
         mContentSwipe.setRefreshing(false);
         mContentGrid.setVisibility(View.GONE);
-        mErrorContainer.setVisibility(View.VISIBLE);
-        mErrorIcon.setVisibility(View.VISIBLE);
-        mErrorMessage.setText(R.string.mobile_downloads_empty);
-        mErrorAction.setVisibility(View.GONE);
-        mErrorAction.setTag(null);
+        mErrorContainer.setVisibility(View.GONE);
+        if (mSignInEmpty != null) {
+            mSignInEmpty.setVisibility(View.GONE);
+        }
+        if (mDownloadsEmpty != null) {
+            mDownloadsEmpty.setVisibility(View.VISIBLE);
+        }
+    }
+
+    /** Browse Home pill on the Downloads empty state: select the Home tab. */
+    private void openHomeTab() {
+        int homeItemId = toMenuItemId(MediaGroup.TYPE_HOME);
+        if (mBottomNav.getMenu().findItem(homeItemId) != null) {
+            mBottomNav.setSelectedItemId(homeItemId);
+        }
+    }
+
+    /** Bottom-nav copy from the You design: Subscriptions -> Subs, Downloads -> Library. */
+    private String navLabelFor(BrowseSection section) {
+        if (section.getId() == MediaGroup.TYPE_SUBSCRIPTIONS) {
+            return getString(R.string.mobile_nav_subs);
+        }
+        if (section.getId() == VideoDownloads.SECTION_ID) {
+            return getString(R.string.mobile_nav_library);
+        }
+        return section.getTitle();
     }
 
     private void rebuildBottomNav() {
@@ -1595,7 +1685,7 @@ public class MobileBrowseActivity extends MobileActivity
         StringBuilder signature = new StringBuilder();
         for (BrowseSection section : navSections) {
             signature.append(toMenuItemId(section.getId())).append('\u0001')
-                    .append(section.getTitle()).append('\u0001')
+                    .append(navLabelFor(section)).append('\u0001')
                     .append(navIconOrResFor(section)).append('\u0002');
         }
         String newSignature = signature.toString();
@@ -1616,7 +1706,7 @@ public class MobileBrowseActivity extends MobileActivity
         for (int i = 0; i < navSections.size(); i++) {
             BrowseSection section = navSections.get(i);
 
-            android.view.MenuItem item = menu.add(Menu.NONE, toMenuItemId(section.getId()), i, section.getTitle());
+            android.view.MenuItem item = menu.add(Menu.NONE, toMenuItemId(section.getId()), i, navLabelFor(section));
 
             int icon = navIconOrResFor(section);
             if (icon > 0) {
@@ -1844,19 +1934,34 @@ public class MobileBrowseActivity extends MobileActivity
 
             String avatarUrl = account.getAvatarImageUrl();
             if (avatarUrl != null && !avatarUrl.isEmpty()) {
+                // Real avatar fills the 48dp circle; clear the placeholder inset and tint.
+                mYouAvatar.setBackground(null);
+                mYouAvatar.setPadding(0, 0, 0, 0);
+                mYouAvatar.setImageTintList(null);
                 com.bumptech.glide.Glide.with(this)
                         .load(avatarUrl)
                         .circleCrop()
-                        .placeholder(R.drawable.ic_mobile_account)
+                        .placeholder(R.drawable.ic_mobile_you_account_circle)
                         .into(mYouAvatar);
             } else {
-                mYouAvatar.setImageResource(R.drawable.ic_mobile_account);
+                showYouAvatarPlaceholder();
             }
         } else {
-            mYouAccountText.setText(R.string.dialog_add_account);
+            mYouAccountText.setText(R.string.mobile_sign_in);
             mYouAccountSub.setVisibility(View.GONE);
-            mYouAvatar.setImageResource(R.drawable.ic_mobile_account);
+            showYouAvatarPlaceholder();
         }
+    }
+
+    /** Signed-out / no-picture avatar: icon centered in the 48dp placeholder circle. */
+    private void showYouAvatarPlaceholder() {
+        com.bumptech.glide.Glide.with(this).clear(mYouAvatar);
+        mYouAvatar.setBackgroundResource(R.drawable.bg_mobile_you_avatar);
+        int pad = Math.round(10 * getResources().getDisplayMetrics().density);
+        mYouAvatar.setPadding(pad, pad, pad, pad);
+        mYouAvatar.setImageTintList(android.content.res.ColorStateList.valueOf(
+                getColorInt(R.color.mobile_you_on_surface)));
+        mYouAvatar.setImageResource(R.drawable.ic_mobile_you_account_circle);
     }
 
     @Override
@@ -2571,6 +2676,26 @@ public class MobileBrowseActivity extends MobileActivity
             }
 
             mContentGrid.setVisibility(View.GONE);
+            if (mDownloadsEmpty != null) {
+                mDownloadsEmpty.setVisibility(View.GONE);
+            }
+            boolean historyGate = mCurrentSectionId == MediaGroup.TYPE_HISTORY;
+            boolean subscriptionsGate = mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS;
+            if (hasSignInAction && (historyGate || subscriptionsGate) && mSignInEmpty != null) {
+                mSignInEmptyIcon.setImageResource(subscriptionsGate
+                        ? R.drawable.ic_nav_subscriptions_outline : R.drawable.ic_mobile_you_videos);
+                mSignInEmptyTitle.setText(subscriptionsGate
+                        ? R.string.mobile_subscriptions_empty_title : R.string.mobile_history_empty_title);
+                mSignInEmptyBody.setText(subscriptionsGate
+                        ? R.string.mobile_empty_signin_subscriptions : R.string.mobile_empty_signin_history);
+                mErrorContainer.setVisibility(View.GONE);
+                mSignInEmpty.setVisibility(View.VISIBLE);
+                mSignInButton.setTag(actionData);
+                return;
+            }
+            if (mSignInEmpty != null) {
+                mSignInEmpty.setVisibility(View.GONE);
+            }
             mErrorContainer.setVisibility(View.VISIBLE);
             mErrorIcon.setVisibility(View.VISIBLE);
 
@@ -2629,11 +2754,22 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     private void hideError() {
-        if (mErrorContainer.getVisibility() != View.VISIBLE) {
+        boolean errorShown = mErrorContainer.getVisibility() == View.VISIBLE;
+        boolean downloadsEmptyShown = mDownloadsEmpty != null
+                && mDownloadsEmpty.getVisibility() == View.VISIBLE;
+        boolean signInEmptyShown = mSignInEmpty != null
+                && mSignInEmpty.getVisibility() == View.VISIBLE;
+        if (!errorShown && !downloadsEmptyShown && !signInEmptyShown) {
             return;
         }
 
         mErrorContainer.setVisibility(View.GONE);
+        if (mDownloadsEmpty != null) {
+            mDownloadsEmpty.setVisibility(View.GONE);
+        }
+        if (mSignInEmpty != null) {
+            mSignInEmpty.setVisibility(View.GONE);
+        }
         mContentGrid.setVisibility(View.VISIBLE);
     }
 

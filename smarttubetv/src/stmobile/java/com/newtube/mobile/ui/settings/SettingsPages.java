@@ -152,40 +152,55 @@ public final class SettingsPages {
     private static Page appUpdate(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
         AppUpdateManager.State state = AppUpdateManager.state(context);
+        boolean checking = state.checking
+                || state.status == AppUpdateManager.Status.CHECKING;
 
-        rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_update_current,
-                AppUpdateManager.currentVersion(context))));
-
+        String statusText;
+        int statusIcon;
         switch (state.status) {
             case AVAILABLE:
-                rows.add(SettingsRow.action(R.drawable.ic_settings_update,
-                        context.getString(R.string.mobile_settings_update_now),
-                        () -> context.getString(R.string.mobile_settings_update_available,
-                                state.latestVersion),
-                        page -> MobileUpdateActivity.start(page.requireActivity())));
+                statusText = context.getString(R.string.mobile_settings_update_available,
+                        state.latestVersion);
+                statusIcon = R.drawable.ic_mobile_download;
                 break;
             case NO_DIRECT_DOWNLOAD:
-                rows.add(SettingsRow.note(context.getString(
-                        R.string.mobile_settings_update_available, state.latestVersion)));
-                rows.add(SettingsRow.note(context.getString(
-                        R.string.mobile_settings_update_no_direct)));
+                statusText = context.getString(R.string.mobile_settings_update_available,
+                        state.latestVersion) + "\n"
+                        + context.getString(R.string.mobile_settings_update_no_direct);
+                statusIcon = R.drawable.ic_settings_update;
                 break;
             case UP_TO_DATE:
-                rows.add(SettingsRow.note(context.getString(
-                        R.string.mobile_settings_update_up_to_date)));
+                statusText = context.getString(R.string.mobile_settings_update_up_to_date);
+                statusIcon = R.drawable.ic_mobile_check_circle;
                 break;
             case ERROR:
-                rows.add(SettingsRow.note(context.getString(
-                        R.string.mobile_settings_update_failed)));
+                statusText = context.getString(R.string.mobile_settings_update_failed);
+                statusIcon = R.drawable.ic_settings_update;
                 break;
             default:
-                rows.add(SettingsRow.note(context.getString(
-                        R.string.mobile_settings_update_checking)));
+                statusText = context.getString(R.string.mobile_settings_update_checking);
+                statusIcon = R.drawable.ic_settings_update;
                 break;
         }
 
-        rows.add(SettingsRow.action(R.drawable.ic_settings_update,
-                context.getString(R.string.mobile_settings_update_check_now),
+        rows.add(SettingsRow.updateStatus(statusIcon,
+                context.getString(R.string.mobile_settings_update_current,
+                        AppUpdateManager.currentVersion(context)),
+                statusText));
+
+        if (state.status == AppUpdateManager.Status.AVAILABLE) {
+            rows.add(SettingsRow.updateAction(R.drawable.ic_mobile_download,
+                    context.getString(R.string.mobile_settings_update_now),
+                    context.getString(R.string.mobile_settings_update_available,
+                            state.latestVersion),
+                    page -> MobileUpdateActivity.start(page.requireActivity())));
+        }
+
+        boolean checkingNow = checking;
+        rows.add(SettingsRow.updateAction(R.drawable.ic_mobile_download,
+                context.getString(checkingNow
+                        ? R.string.mobile_settings_update_checking_button
+                        : R.string.mobile_settings_update_check_now),
                 null,
                 page -> {
                     AppUpdateManager.checkAsync(context, true,

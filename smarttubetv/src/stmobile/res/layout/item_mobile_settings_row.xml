@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A settings row: optional leading icon (top-level pages), title, optional summary (what it
-     does, or the current value of a choice), optional trailing switch. -->
+<!-- A settings row (myTube design): optional leading icon, Wix title, Instrument summary,
+     optional trailing switch. Sits in a grouped card (the adapter rounds the card ends). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
     android:background="?attr/selectableItemBackground"
     android:gravity="center_vertical"
     android:minHeight="@dimen/mobile_settings_row_min_height"
@@ -14,13 +16,13 @@
 
     <ImageView
         android:id="@+id/settings_row_icon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:layout_marginEnd="@dimen/mobile_settings_icon_gap"
         android:contentDescription="@null"
         android:importantForAccessibility="no"
         android:scaleType="fitCenter"
-        android:tint="@color/mobile_color_on_surface"
+        android:tint="@color/mobile_you_on_surface_variant"
         android:visibility="gone" />
 
     <LinearLayout
@@ -35,19 +37,23 @@
             android:id="@+id/settings_row_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/mobile_color_on_surface"
+            android:fontFamily="@font/wix_madefor_display_bold"
+            android:letterSpacing="-0.0125"
+            android:textColor="@color/mobile_you_on_surface"
             android:textSize="@dimen/mobile_settings_row_title_size"
-            tools:text="Background play" />
+            tools:text="General" />
 
         <TextView
             android:id="@+id/settings_row_summary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textColor="@color/mobile_color_on_surface_secondary"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/instrument_sans_medium"
+            android:letterSpacing="0.005"
+            android:textColor="@color/mobile_you_on_surface_variant"
             android:textSize="@dimen/mobile_settings_row_summary_size"
             android:visibility="gone"
-            tools:text="Keep listening with the screen off"
+            tools:text="Theme, language, start screen"
             tools:visibility="visible" />
 
     </LinearLayout>

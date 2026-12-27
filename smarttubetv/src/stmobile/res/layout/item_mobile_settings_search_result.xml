@@ -14,12 +14,12 @@
 
     <ImageView
         android:id="@+id/settings_result_icon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:layout_marginEnd="@dimen/mobile_settings_icon_gap"
         android:importantForAccessibility="no"
         android:scaleType="fitCenter"
-        android:tint="@color/mobile_color_on_surface_secondary" />
+        android:tint="@color/mobile_you_on_surface_variant" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -33,7 +33,9 @@
             android:id="@+id/settings_result_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/mobile_color_on_surface"
+            android:fontFamily="@font/wix_madefor_display_bold"
+            android:letterSpacing="-0.0125"
+            android:textColor="@color/mobile_you_on_surface"
             android:textSize="@dimen/mobile_settings_row_title_size"
             tools:text="Sleep timer" />
 
@@ -41,10 +43,12 @@
             android:id="@+id/settings_result_path"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="4dp"
             android:ellipsize="end"
+            android:fontFamily="@font/instrument_sans_medium"
+            android:letterSpacing="0.005"
             android:maxLines="2"
-            android:textColor="@color/mobile_color_on_surface_secondary"
+            android:textColor="@color/mobile_you_on_surface_variant"
             android:textSize="@dimen/mobile_settings_row_summary_size"
             tools:text="Playback" />
 

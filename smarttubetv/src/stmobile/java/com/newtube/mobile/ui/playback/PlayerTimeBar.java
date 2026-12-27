@@ -68,10 +68,12 @@ public class PlayerTimeBar extends View implements TimeBar {
         void onReleaseToCancel(boolean armed);
     }
 
-    static final int PLAYED_COLOR = 0xFFFF0033;
-    static final int PLAYED_TAIL_COLOR = 0xFFFF2791;
-    static final int BUFFERED_COLOR = 0x80FFFFFF;
-    static final int UNPLAYED_COLOR = 0x33FFFFFF;
+    // MYtube player design (dark Material 3): primary played track, flat (no pink tail),
+    // surface-container-highest rest, 40% on-surface-variant buffered.
+    static final int PLAYED_COLOR = 0xFFC6C5D0;
+    static final int PLAYED_TAIL_COLOR = 0xFFC6C5D0;
+    static final int BUFFERED_COLOR = 0x66ACAAAD;
+    static final int UNPLAYED_COLOR = 0xFF262528;
 
     private static final float TRACK_DP = 2f;
     private static final float TRACK_DRAGGING_DP = 3f;

@@ -3,7 +3,10 @@ package com.newtube.mobile.ui.update;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
@@ -39,6 +42,7 @@ public class MobileUpdateActivity extends MobileActivity {
     private ImageButton mBackButton;
     private TextView mVersionView;
     private TextView mStatusView;
+    private View mNotesCard;
     private TextView mNotesView;
     private ProgressBar mProgressView;
     private MaterialButton mPrimaryButton;
@@ -46,6 +50,7 @@ public class MobileUpdateActivity extends MobileActivity {
 
     private State mState;
     private boolean mDownloading;
+    private int mDownloadPercent;
     private File mDownloadedFile;
     private boolean mAwaitingInstallPermission;
 
@@ -65,6 +70,7 @@ public class MobileUpdateActivity extends MobileActivity {
         mBackButton = findViewById(R.id.mobile_update_back);
         mVersionView = findViewById(R.id.mobile_update_version);
         mStatusView = findViewById(R.id.mobile_update_status);
+        mNotesCard = findViewById(R.id.mobile_update_notes_card);
         mNotesView = findViewById(R.id.mobile_update_notes);
         mProgressView = findViewById(R.id.mobile_update_progress);
         mPrimaryButton = findViewById(R.id.mobile_update_primary);
@@ -161,11 +167,13 @@ public class MobileUpdateActivity extends MobileActivity {
 
     private void startDownload() {
         mDownloading = true;
+        mDownloadPercent = 0;
         render(mState);
         AppUpdateManager.downloadAsync(this, new AppUpdateManager.DownloadCallback() {
             @Override
             public void onProgress(int percent) {
                 if (percent >= 0) {
+                    mDownloadPercent = percent;
                     mProgressView.setProgress(percent);
                     mPrimaryButton.setText(getString(
                             R.string.mobile_settings_update_downloading, percent));
@@ -215,23 +223,33 @@ public class MobileUpdateActivity extends MobileActivity {
         mBackButton.setVisibility(forced ? View.GONE : View.VISIBLE);
 
         String current = AppUpdateManager.currentVersion(this);
-        String versions = current;
-        if (state.latestVersion != null && state.latestVersion.length() > 0
-                && !state.latestVersion.equals(current)) {
-            versions = current + " → " + state.latestVersion;
+        String latest = state.latestVersion;
+        if (latest != null && latest.length() > 0 && !latest.equals(current)) {
+            // myTube design: old version in on-surface, arrow and new version in on-surface-variant.
+            SpannableStringBuilder versions = new SpannableStringBuilder(current);
+            versions.setSpan(new ForegroundColorSpan(
+                            getColor(R.color.mobile_you_on_surface)),
+                    0, current.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            int tailStart = versions.length();
+            versions.append(" → ").append(latest);
+            versions.setSpan(new ForegroundColorSpan(
+                            getColor(R.color.mobile_you_on_surface_variant)),
+                    tailStart, versions.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            mVersionView.setText(versions);
+        } else {
+            mVersionView.setText(current);
         }
-        mVersionView.setText(versions);
 
         String notes = state.notes != null ? state.notes.trim() : "";
         if (notes.length() > MAX_NOTES_CHARS) {
             notes = notes.substring(0, MAX_NOTES_CHARS) + "…";
         }
-        mNotesView.setVisibility(TextUtils.isEmpty(notes) ? View.GONE : View.VISIBLE);
+        mNotesCard.setVisibility(TextUtils.isEmpty(notes) ? View.GONE : View.VISIBLE);
         mNotesView.setText(notes);
 
         mProgressView.setVisibility(mDownloading ? View.VISIBLE : View.GONE);
         if (mDownloading) {
-            mProgressView.setProgress(0);
+            mProgressView.setProgress(mDownloadPercent);
         }
 
         mSecondaryButton.setVisibility(View.GONE);
@@ -251,7 +269,10 @@ public class MobileUpdateActivity extends MobileActivity {
                 mStatusView.setText(getString(R.string.mobile_settings_update_available,
                         state.latestVersion));
                 if (mDownloading) {
-                    mPrimaryButton.setText(R.string.mobile_settings_update_checking);
+                    mStatusView.setText(getString(
+                            R.string.mobile_settings_update_downloading, mDownloadPercent));
+                    mPrimaryButton.setText(getString(
+                            R.string.mobile_settings_update_downloading, mDownloadPercent));
                     mPrimaryButton.setEnabled(false);
                 } else if (mDownloadedFile != null && !AppUpdateManager.canInstall(this)) {
                     mPrimaryButton.setText(R.string.mobile_settings_update_allow_installs);

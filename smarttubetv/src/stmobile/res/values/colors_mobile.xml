@@ -57,6 +57,34 @@
          white bar would hide them; values-v27 has the white one that matches the page. -->
     <color name="mobile_color_navigation_bar">#000000</color>
 
+    <!-- MYtube animated splash: #F0EDE4 at 40% opacity over a blurred backdrop (frosted clear),
+         plus the clear-glass card and the logo's dark green ink. Fixed in both themes. -->
+    <color name="mobile_splash_background">#66F0EDE4</color>
+    <color name="mobile_splash_background_solid">#F0EDE4</color>
+    <color name="mobile_splash_glass">#59FFFFFF</color>
+    <color name="mobile_splash_glass_stroke">#99FFFFFF</color>
+    <color name="mobile_splash_ink">#123F33</color>
+
+    <!-- Home feed: duration/live badge over the thumbnail (same in both themes). -->
+    <color name="mobile_video_badge_bg">#E60E0E0F</color>
+    <color name="mobile_video_badge_text">#E7E4E8</color>
+
+    <!-- MYtube You page / chrome palette (Material 3 tokens from the You design): light values.
+         Night values are in values-night/colors_mobile.xml. -->
+    <color name="mobile_you_background">#FCF8F9</color>
+    <color name="mobile_you_surface_container_low">#F6F3F4</color>
+    <color name="mobile_you_surface_container">#F0EDEF</color>
+    <color name="mobile_you_surface_container_high">#EAE7EA</color>
+    <color name="mobile_you_surface_container_highest">#E4E1E5</color>
+    <color name="mobile_you_on_surface">#323235</color>
+    <color name="mobile_you_on_surface_variant">#605E61</color>
+    <color name="mobile_you_primary">#5D5E67</color>
+    <color name="mobile_you_on_primary">#F9F6FF</color>
+    <color name="mobile_you_primary_container">#E3E1EC</color>
+    <color name="mobile_you_on_primary_container">#51515A</color>
+    <color name="mobile_you_outline_variant">#B3B1B4</color>
+    <color name="mobile_you_divider">#40B3B1B4</color>
+
     <!-- NEWTUBE(theme): the shared edit dialogs (SimpleEditDialog - new/rename playlist, passwords -
          and WebProxyDialog) use the library's fixed dark AppDialog colours; the light side
          overrides them here, values-night keeps the library's values. -->
@@ -77,6 +105,14 @@
     <!-- NEWTUBE(theme): player chrome, the same in BOTH themes - the player stays dark like
          YouTube's: controls and chips over the video, the mini player, the cast overlays. -->
     <color name="mobile_player_on_video">#FFFFFF</color>
+    <!-- MYtube player design (dark Material 3): fixed in both themes, like the rest of the player. -->
+    <color name="mobile_player_surface_container">#1A191B</color>
+    <color name="mobile_player_control_text">#E7E4E8</color>
+    <color name="mobile_player_control_text_variant">#ACAAAD</color>
+    <color name="mobile_player_control_bg">#660E0E0F</color>
+    <color name="mobile_player_play_bg">#BF0E0E0F</color>
+    <color name="mobile_player_track">#262528</color>
+    <color name="mobile_player_primary">#C6C5D0</color>
     <color name="mobile_player_pill">#26FFFFFF</color>
     <color name="mobile_player_cast_active">#4FC3F7</color>
 </resources>

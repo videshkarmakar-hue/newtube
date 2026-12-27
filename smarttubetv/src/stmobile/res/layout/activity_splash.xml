@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MYtube animated splash. The window is a frosted, 40% #F0EDE4 glass over the launcher;
+     this centred brand row (logo + name on one line) zooms out, holds, then zooms out again. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <LinearLayout
+        android:id="@+id/splash_brand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_splash_frosted_card"
+        android:paddingStart="22dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="26dp"
+        android:paddingBottom="14dp">
+
+        <ImageView
+            android:id="@+id/splash_logo"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/splash_logo"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/splash_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:text="@string/splash_brand_text"
+            android:textColor="@color/mobile_splash_ink"
+            android:textSize="34sp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.01"
+            android:includeFontPadding="false"
+            android:maxLines="1" />
+    </LinearLayout>
+</FrameLayout>

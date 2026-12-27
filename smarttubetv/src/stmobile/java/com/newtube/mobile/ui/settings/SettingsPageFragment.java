@@ -202,6 +202,11 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
                     applied(row);
                 }
                 break;
+            case SettingsRow.KIND_UPDATE_ACTION:
+                if (row.action != null) {
+                    row.action.run(this);
+                }
+                break;
             case SettingsRow.KIND_CHOICE:
                 showChoiceDialog(row);
                 break;

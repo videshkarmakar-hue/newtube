@@ -2,6 +2,11 @@
 <resources>
     <!-- MYtube branding: override SmartTube's app_name for the mobile flavor only -->
     <string name="app_name" translatable="false">MYtube</string>
+    <string name="splash_brand_text" translatable="false">MYtube</string>
+    <!-- You page / bottom nav copy from the You design. -->
+    <string name="mobile_nav_subs">Subs</string>
+    <string name="mobile_nav_library">Library</string>
+    <string name="mobile_sign_in">Sign in</string>
     <string name="mobile_player_back">Back</string>
     <string name="mobile_player_minimize">Minimize</string>
     <string name="mobile_player_play">Play</string>
@@ -137,6 +142,11 @@
     <string name="mobile_dialog_unavailable">Not available on mobile yet.</string>
     <string name="mobile_back">Back</string>
     <string name="mobile_search_hint">Search for videos</string>
+    <string name="mobile_search_placeholder">Search MYtube</string>
+    <string name="mobile_search_empty_history">No recent searches</string>
+    <string name="mobile_search_action_search">Search</string>
+    <string name="mobile_search_remove_history">Remove from search history</string>
+    <string name="mobile_search_clear_history">Clear search history</string>
     <string name="mobile_search_button">Search</string>
     <string name="mobile_search_voice">Voice search</string>
     <!-- The NW arrow on a suggestion row: puts the text into the field without searching. -->
@@ -407,6 +417,11 @@
     <string name="mobile_download_file_missing">The downloaded file is no longer on this device</string>
     <string name="mobile_download_pill_downloaded">Downloaded</string>
     <string name="mobile_downloads_empty">Videos you download appear here.\nUse Download in a video\'s menu or on the watch page.</string>
+    <string name="mobile_downloads_empty_title">No downloads yet</string>
+    <string name="mobile_downloads_empty_body">Videos you download appear here. Use Download in a video\'s menu or on the watch page.</string>
+    <string name="mobile_downloads_browse_home">Browse Home</string>
+    <string name="mobile_history_empty_title">Watch history</string>
+    <string name="mobile_subscriptions_empty_title">Subscriptions</string>
     <string name="mobile_download_badge_queued">Queued</string>
     <string name="mobile_download_badge_downloading">Downloading</string>
     <string name="mobile_download_badge_failed">Failed</string>

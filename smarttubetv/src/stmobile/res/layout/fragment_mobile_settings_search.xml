@@ -5,16 +5,16 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/newtubeColorBackground"
+    android:background="@color/mobile_you_background"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="6dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="8dp"
         android:background="@drawable/mobile_settings_search_field"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -28,7 +28,8 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/mobile_dialog_back"
             android:padding="10dp"
-            android:src="@drawable/ic_mobile_back_arrow" />
+            android:src="@drawable/ic_mobile_back_arrow"
+            android:tint="@color/mobile_you_on_surface" />
 
         <EditText
             android:id="@+id/settings_search_input"
@@ -36,6 +37,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="@null"
+            android:fontFamily="@font/instrument_sans_regular"
             android:hint="@string/mobile_settings_search_hint"
             android:imeOptions="actionSearch|flagNoExtractUi"
             android:importantForAutofill="no"
@@ -44,9 +46,9 @@
             android:paddingStart="8dp"
             android:paddingEnd="4dp"
             android:singleLine="true"
-            android:textColor="@color/mobile_color_on_surface"
-            android:textColorHint="@color/mobile_color_on_surface_secondary"
-            android:textSize="16sp" />
+            android:textColor="@color/mobile_you_on_surface"
+            android:textColorHint="@color/mobile_you_on_surface_variant"
+            android:textSize="14sp" />
 
         <ImageButton
             android:id="@+id/settings_search_clear"
@@ -56,6 +58,7 @@
             android:contentDescription="@string/mobile_search_clear"
             android:padding="10dp"
             android:src="@drawable/ic_sheet_close"
+            android:tint="@color/mobile_you_on_surface_variant"
             android:visibility="gone"
             tools:visibility="visible" />
 
@@ -71,8 +74,8 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingTop="4dp"
-            android:paddingBottom="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="24dp"
             android:scrollbars="vertical"
             tools:listitem="@layout/item_mobile_settings_search_result" />
 
@@ -80,11 +83,12 @@
             android:id="@+id/settings_search_empty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/instrument_sans_regular"
             android:gravity="center_horizontal"
             android:paddingStart="32dp"
             android:paddingTop="48dp"
             android:paddingEnd="32dp"
-            android:textColor="@color/mobile_color_on_surface_secondary"
+            android:textColor="@color/mobile_you_on_surface_variant"
             android:textSize="14sp"
             android:visibility="gone"
             tools:text="No settings match “xyz”"

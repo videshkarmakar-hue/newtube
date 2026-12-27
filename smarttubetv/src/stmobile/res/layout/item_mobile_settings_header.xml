@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A group title inside a settings page. -->
+<!-- A group title above a settings card (myTube design): label-md, primary, 4dp inset. -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/settings_header_title"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
     android:accessibilityHeading="true"
-    android:fontFamily="sans-serif-medium"
-    android:paddingStart="@dimen/mobile_settings_row_inset"
-    android:paddingTop="20dp"
-    android:paddingEnd="@dimen/mobile_settings_row_inset"
-    android:paddingBottom="4dp"
-    android:textColor="@color/mobile_color_on_surface"
+    android:fontFamily="@font/instrument_sans_semibold"
+    android:letterSpacing="0.02"
+    android:paddingStart="4dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="8dp"
+    android:textColor="@color/mobile_you_primary"
     android:textSize="@dimen/mobile_settings_header_size"
-    tools:text="Network" />
+    tools:text="App" />

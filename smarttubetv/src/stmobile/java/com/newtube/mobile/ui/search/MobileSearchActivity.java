@@ -11,6 +11,7 @@ import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
@@ -33,7 +34,10 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.search.MediaServiceSearc
 import com.liskovsoft.smartyoutubetv2.common.app.models.search.vineyard.Tag;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.SearchPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.SearchView;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.NetPath;
+import com.liskovsoft.smartyoutubetv2.common.utils.AppDialogUtil;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.VideoCardAdapter;
 import com.newtube.mobile.ui.common.FilteredPageTopUp;
@@ -94,6 +98,7 @@ public class MobileSearchActivity extends MobileActivity
     private ImageButton mClearButton;
     private ImageButton mMicButton;
     private RecyclerView mSuggestions;
+    private TextView mHistoryEmpty;
     private SearchTagAdapter mTagAdapter;
     private RecyclerView mGrid;
     private GridLayoutManager mLayoutManager;
@@ -170,6 +175,7 @@ public class MobileSearchActivity extends MobileActivity
         mClearButton = findViewById(R.id.mobile_search_clear);
         mMicButton = findViewById(R.id.mobile_search_mic);
         mSuggestions = findViewById(R.id.mobile_search_suggestions);
+        mHistoryEmpty = findViewById(R.id.mobile_search_history_empty);
         mGrid = findViewById(R.id.mobile_search_grid);
         // NEWTUBE(mini-inset): the last row can scroll clear of the docked mini-player card.
         com.newtube.mobile.ui.playback.MiniPlayerListInset.attach(findViewById(R.id.mobile_mini_player), mGrid);
@@ -352,9 +358,18 @@ public class MobileSearchActivity extends MobileActivity
             mTagAdapter.setTags(results);
             // Only surface the overlay while the user is actually editing the query — a slow
             // suggest response must not cover results that were submitted in the meantime.
-            mSuggestions.setVisibility(mTagAdapter.isEmpty() || !mSearchInput.hasFocus()
-                    ? View.GONE : View.VISIBLE);
+            updateSuggestionsVisibility(historyMode);
         }));
+    }
+
+    /** Overlay visibility for the history/suggestion list and its "No recent searches" note. */
+    private void updateSuggestionsVisibility(boolean historyMode) {
+        boolean focused = mSearchInput != null && mSearchInput.hasFocus();
+        boolean empty = mTagAdapter.isEmpty();
+        mSuggestions.setVisibility(empty || !focused ? View.GONE : View.VISIBLE);
+        if (mHistoryEmpty != null) {
+            mHistoryEmpty.setVisibility(historyMode && focused && empty ? View.VISIBLE : View.GONE);
+        }
     }
 
     private void onTagClicked(Tag tag) {
@@ -375,11 +390,40 @@ public class MobileSearchActivity extends MobileActivity
     }
 
     private boolean onTagLongClicked(Tag tag) {
-        if (mPresenter == null || tag == null) {
+        if (tag == null || tag.tag == null) {
             return false;
         }
-        mPresenter.onTagLongClicked(tag);
+        showHistorySheet(tag);
         return true;
+    }
+
+    /** Long-press on a history/suggestion row: Search, Remove, Clear (myTube design sheet). */
+    private void showHistorySheet(Tag tag) {
+        hideKeyboard();
+        BottomSheetDialog sheet = new BottomSheetDialog(this, R.style.ThemeOverlay_MYtube_SearchSheet);
+        View content = LayoutInflater.from(this).inflate(R.layout.sheet_mobile_search_history, null);
+        content.findViewById(R.id.action_search).setOnClickListener(v -> {
+            sheet.dismiss();
+            setQueryText(tag.tag);
+            submitSearch(tag.tag);
+        });
+        content.findViewById(R.id.action_remove).setOnClickListener(v -> {
+            sheet.dismiss();
+            MediaServiceManager.instance().removeSearchTag(tag.tag);
+            mTagAdapter.removeTag(tag);
+            updateSuggestionsVisibility(TextUtils.isEmpty(getSearchText()));
+        });
+        content.findViewById(R.id.action_clear).setOnClickListener(v -> {
+            sheet.dismiss();
+            AppDialogUtil.showConfirmationDialog(this,
+                    getString(R.string.mobile_search_clear_history), () -> {
+                        MediaServiceManager.instance().clearSearchHistory();
+                        mTagAdapter.clearTags();
+                        updateSuggestionsVisibility(TextUtils.isEmpty(getSearchText()));
+                    });
+        });
+        sheet.setContentView(content);
+        sheet.show();
     }
 
     // ---------------------------------------------------------------------------------
@@ -575,6 +619,9 @@ public class MobileSearchActivity extends MobileActivity
         hideKeyboard();
         clearSearchFocus(mSearchInput, findViewById(R.id.mobile_search_root));
         mSuggestions.setVisibility(View.GONE);
+        if (mHistoryEmpty != null) {
+            mHistoryEmpty.setVisibility(View.GONE);
+        }
     }
 
     static void clearSearchFocus(EditText input, View root) {
@@ -861,7 +908,7 @@ public class MobileSearchActivity extends MobileActivity
     public void clearSearchTags() {
         runOnUiThread(() -> {
             mTagAdapter.clearTags();
-            mSuggestions.setVisibility(View.GONE);
+            updateSuggestionsVisibility(TextUtils.isEmpty(getSearchText()));
         });
     }
 
@@ -869,9 +916,7 @@ public class MobileSearchActivity extends MobileActivity
     public void removeSearchTag(Tag tag) {
         runOnUiThread(() -> {
             mTagAdapter.removeTag(tag);
-            if (mTagAdapter.isEmpty()) {
-                mSuggestions.setVisibility(View.GONE);
-            }
+            updateSuggestionsVisibility(TextUtils.isEmpty(getSearchText()));
         });
     }
 

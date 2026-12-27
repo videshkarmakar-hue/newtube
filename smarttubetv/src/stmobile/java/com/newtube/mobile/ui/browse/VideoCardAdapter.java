@@ -327,8 +327,10 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
                 mBadge.setVisibility(View.GONE);
             } else {
                 mBadge.setText(badgeText);
-                mBadge.setBackgroundColor(ContextCompat.getColor(context,
-                        video.isLive || video.isUpcoming ? R.color.mobile_color_badge_live_bg : R.color.mobile_color_badge_bg));
+                // Tint the rounded chip instead of replacing its background, so the 6dp
+                // corners from the Home design stay on live/premiere badges too.
+                mBadge.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(context,
+                        video.isLive || video.isUpcoming ? R.color.mobile_color_badge_live_bg : R.color.mobile_video_badge_bg)));
                 mBadge.setVisibility(View.VISIBLE);
             }
         }

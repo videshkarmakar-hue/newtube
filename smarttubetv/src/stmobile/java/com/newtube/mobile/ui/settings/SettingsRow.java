@@ -40,6 +40,10 @@ public final class SettingsRow {
     public static final int KIND_CHOICE = 3;
     public static final int KIND_NOTE = 4;
     public static final int KIND_DIVIDER = 5;
+    /** App Update: the version/status card (title = current version, summary = status line). */
+    public static final int KIND_UPDATE_STATUS = 6;
+    /** App Update: a rounded action card with a leading icon circle and a chevron. */
+    public static final int KIND_UPDATE_ACTION = 7;
 
     /** What a toggle or a choice does after it has been applied. */
     public interface Toggle {
@@ -134,6 +138,26 @@ public final class SettingsRow {
         row.icon = icon;
         row.title = title;
         row.summary = summary;
+        row.action = action;
+        return row;
+    }
+
+    /** App Update status card: icon, "Current version x" title, and the status line. */
+    public static SettingsRow updateStatus(@DrawableRes int icon, CharSequence title, CharSequence status) {
+        SettingsRow row = new SettingsRow(KIND_UPDATE_STATUS);
+        row.icon = icon;
+        row.title = title;
+        row.summary = () -> status;
+        return row;
+    }
+
+    /** App Update action card: Download icon in a circle, title, optional summary, chevron. */
+    public static SettingsRow updateAction(@DrawableRes int icon, CharSequence title,
+                                           @Nullable CharSequence summary, @NonNull Action action) {
+        SettingsRow row = new SettingsRow(KIND_UPDATE_ACTION);
+        row.icon = icon;
+        row.title = title;
+        row.summary = summary != null ? () -> summary : null;
         row.action = action;
         return row;
     }

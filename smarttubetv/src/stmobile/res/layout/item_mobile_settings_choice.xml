@@ -32,7 +32,9 @@
             android:id="@+id/settings_choice_label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/mobile_color_on_surface"
+            android:fontFamily="@font/wix_madefor_display_bold"
+            android:letterSpacing="-0.0125"
+            android:textColor="@color/mobile_you_on_surface"
             android:textSize="16sp"
             tools:text="Auto (recommended)" />
 
@@ -41,7 +43,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/mobile_color_on_surface_secondary"
+            android:fontFamily="@font/instrument_sans_regular"
+            android:textColor="@color/mobile_you_on_surface_variant"
             android:textSize="13sp"
             android:visibility="gone"
             tools:text="Adjusts to give you the best experience"

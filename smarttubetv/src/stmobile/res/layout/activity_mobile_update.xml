@@ -8,19 +8,22 @@
   the APK in-app and hands it to the system installer. A release without a direct
   APK only ever shows the in-app "no direct download" message; nothing here links
   out to a web page.
+
+  myTube design: contextual 64dp top bar, centred download badge (64dp, 24dp corners),
+  display version line "old -> new", 6dp linear progress, rounded release notes card,
+  primary pill button.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_update_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/newtubeColorBackground"
+    android:background="@color/mobile_you_background"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/mobile_title_bar_height"
-        android:background="?attr/newtubeColorBackground"
+        android:layout_height="64dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -28,23 +31,27 @@
             android:id="@+id/mobile_update_back"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/mobile_back"
             android:padding="12dp"
-            android:src="@drawable/ic_mobile_back_arrow" />
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mobile_back_arrow"
+            android:tint="@color/mobile_you_on_surface" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="end"
+            android:fontFamily="@font/wix_madefor_display_extrabold"
+            android:letterSpacing="-0.025"
             android:maxLines="1"
+            android:paddingStart="12dp"
             android:paddingEnd="16dp"
             android:text="@string/mobile_settings_app_update"
-            android:textColor="@color/mobile_color_on_surface"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textColor="@color/mobile_you_on_surface"
+            android:textSize="24sp" />
 
     </LinearLayout>
 
@@ -58,70 +65,116 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
+            android:gravity="center"
             android:orientation="vertical"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
-            android:paddingTop="32dp"
-            android:paddingBottom="32dp">
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
 
-            <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_settings_update"
-                android:tint="@color/mobile_color_primary" />
-
-            <TextView
-                android:id="@+id/mobile_update_version"
+            <!-- Update icon + version header (gap 12dp, text group gap 4dp). -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="center"
-                android:textColor="@color/mobile_color_on_surface"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                tools:text="1.17.2 → 1.17.3" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/mobile_update_status"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:textColor="@color/mobile_color_on_surface_secondary"
-                android:textSize="15sp"
-                tools:text="Version 1.17.3 is available" />
+                <FrameLayout
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_update_icon_badge">
 
-            <ProgressBar
-                android:id="@+id/mobile_update_progress"
-                style="?android:attr/progressBarStyleHorizontal"
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_mobile_download"
+                        android:tint="@color/mobile_you_primary" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/mobile_update_version"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/wix_madefor_display_extrabold"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center"
+                    android:letterSpacing="-0.0286"
+                    android:textColor="@color/mobile_you_on_surface"
+                    android:textSize="28sp"
+                    tools:text="1.17.3 → 1.17.4" />
+
+                <TextView
+                    android:id="@+id/mobile_update_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/wix_madefor_display_bold"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center"
+                    android:letterSpacing="-0.0125"
+                    android:textColor="@color/mobile_you_on_surface"
+                    android:textSize="16sp"
+                    tools:text="Downloading... 32%" />
+
+                <ProgressBar
+                    android:id="@+id/mobile_update_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="12dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/bg_update_progress"
+                    android:visibility="gone"
+                    tools:progress="32"
+                    tools:visibility="visible" />
+
+            </LinearLayout>
+
+            <!-- Release notes card. Hidden when the release has no notes. -->
+            <LinearLayout
+                android:id="@+id/mobile_update_notes_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:max="100"
-                android:progressTint="@color/mobile_color_primary"
+                android:background="@drawable/bg_update_notes_card"
+                android:orientation="vertical"
+                android:padding="16dp"
                 android:visibility="gone"
-                tools:visibility="visible" />
+                tools:visibility="visible">
 
-            <TextView
-                android:id="@+id/mobile_update_notes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:textColor="@color/mobile_color_on_surface_secondary"
-                android:textSize="14sp"
-                android:visibility="gone"
-                tools:text="Release notes"
-                tools:visibility="visible" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/wix_madefor_display_bold"
+                    android:letterSpacing="-0.0125"
+                    android:text="@string/mobile_settings_update_whats_new"
+                    android:textColor="@color/mobile_you_on_surface"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/mobile_update_notes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/instrument_sans_regular"
+                    android:textColor="@color/mobile_you_on_surface_variant"
+                    android:textSize="14sp"
+                    tools:text="Because the package ID changed, this release installs as a new app next to the old one." />
+
+            </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/mobile_update_primary"
-                style="@style/Widget.MYtube.Button.Pill"
+                style="@style/Widget.MYtube.Button.Update"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
-                tools:text="Update now" />
+                android:layout_marginTop="24dp"
+                tools:text="Downloading... 32%" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/mobile_update_secondary"
@@ -129,7 +182,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:fontFamily="@font/instrument_sans_semibold"
                 android:text="@string/mobile_settings_update_check_now"
+                android:textAllCaps="false"
+                android:textColor="@color/mobile_you_primary"
+                android:textSize="14sp"
                 android:visibility="gone"
                 tools:visibility="visible" />
 

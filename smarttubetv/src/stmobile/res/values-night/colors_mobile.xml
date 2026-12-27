@@ -30,6 +30,21 @@
     <color name="mobile_color_background_scrim">#660F0F0F</color>
     <color name="mobile_color_navigation_bar">#0F0F0F</color>
 
+    <!-- MYtube You page / chrome palette (Material 3 tokens from the You design): dark values. -->
+    <color name="mobile_you_background">#0E0E0F</color>
+    <color name="mobile_you_surface_container_low">#131314</color>
+    <color name="mobile_you_surface_container">#1A191B</color>
+    <color name="mobile_you_surface_container_high">#201F21</color>
+    <color name="mobile_you_surface_container_highest">#262528</color>
+    <color name="mobile_you_on_surface">#E7E4E8</color>
+    <color name="mobile_you_on_surface_variant">#ACAAAD</color>
+    <color name="mobile_you_primary">#C6C5D0</color>
+    <color name="mobile_you_on_primary">#3F4048</color>
+    <color name="mobile_you_primary_container">#45464F</color>
+    <color name="mobile_you_on_primary_container">#D0CFDA</color>
+    <color name="mobile_you_outline_variant">#48474A</color>
+    <color name="mobile_you_divider">#4048474A</color>
+
     <!-- The shared edit dialogs keep the library's AppDialog colours (sharedutils / common). -->
     <color name="dialog_bg_color">#101010</color>
     <color name="dialog_text_color">#a1a1a6</color>

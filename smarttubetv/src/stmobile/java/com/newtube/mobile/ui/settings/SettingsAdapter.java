@@ -1,5 +1,7 @@
 package com.newtube.mobile.ui.settings;
 
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -87,6 +89,10 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 return new TextHolder(inflater.inflate(R.layout.item_mobile_settings_note, parent, false));
             case SettingsRow.KIND_DIVIDER:
                 return new RecyclerView.ViewHolder(inflater.inflate(R.layout.item_mobile_settings_divider, parent, false)) {};
+            case SettingsRow.KIND_UPDATE_STATUS:
+                return new UpdateStatusHolder(inflater.inflate(R.layout.item_mobile_settings_update_status, parent, false));
+            case SettingsRow.KIND_UPDATE_ACTION:
+                return new UpdateActionHolder(inflater.inflate(R.layout.item_mobile_settings_update_action, parent, false));
             default:
                 return new RowHolder(inflater.inflate(R.layout.item_mobile_settings_row, parent, false));
         }
@@ -98,8 +104,52 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (holder instanceof TextHolder) {
             ((TextHolder) holder).text.setText(row.title);
         } else if (holder instanceof RowHolder) {
+            holder.itemView.setBackgroundResource(rowBackground(position));
             ((RowHolder) holder).bind(row, mListener);
+        } else if (holder instanceof UpdateStatusHolder) {
+            ((UpdateStatusHolder) holder).bind(row);
+        } else if (holder instanceof UpdateActionHolder) {
+            ((UpdateActionHolder) holder).bind(row, mListener);
         }
+    }
+
+    /** Whether a position starts or ends a row inside the same grouped card. */
+    private static boolean isCardRow(SettingsRow row) {
+        return row.kind == SettingsRow.KIND_LINK || row.kind == SettingsRow.KIND_SWITCH
+                || row.kind == SettingsRow.KIND_CHOICE;
+    }
+
+    /** A divider between rows keeps the card open; a header or note ends it. */
+    private boolean continuesUp(int position) {
+        int p = position - 1;
+        while (p >= 0 && mRows.get(p).kind == SettingsRow.KIND_DIVIDER) {
+            p--;
+        }
+        return p >= 0 && isCardRow(mRows.get(p));
+    }
+
+    private boolean continuesDown(int position) {
+        int p = position + 1;
+        while (p < mRows.size() && mRows.get(p).kind == SettingsRow.KIND_DIVIDER) {
+            p++;
+        }
+        return p < mRows.size() && isCardRow(mRows.get(p));
+    }
+
+    /** Rounded top/bottom ends of a grouped settings card (myTube design). */
+    private int rowBackground(int position) {
+        boolean top = !continuesUp(position);
+        boolean bottom = !continuesDown(position);
+        if (top && bottom) {
+            return R.drawable.bg_settings_row_single;
+        }
+        if (top) {
+            return R.drawable.bg_settings_row_top;
+        }
+        if (bottom) {
+            return R.drawable.bg_settings_row_bottom;
+        }
+        return R.drawable.bg_settings_row_middle;
     }
 
     @Override
@@ -132,16 +182,39 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
 
         void bind(SettingsRow row, Listener listener) {
+            Context context = itemView.getContext();
             if (row.icon != 0) {
                 icon.setImageResource(row.icon);
                 icon.setVisibility(View.VISIBLE);
+                float density = context.getResources().getDisplayMetrics().density;
+                ViewGroup.LayoutParams lp = icon.getLayoutParams();
+                if (row.icon == R.drawable.ic_settings_account) {
+                    // Account card: 40dp circle in the highest container, icon on-surface.
+                    int size = Math.round(40 * density);
+                    int pad = Math.round(9 * density);
+                    lp.width = size;
+                    lp.height = size;
+                    icon.setPadding(pad, pad, pad, pad);
+                    icon.setBackgroundResource(R.drawable.bg_settings_account_icon);
+                    icon.setImageTintList(ColorStateList.valueOf(
+                            ContextCompat.getColor(context, R.color.mobile_you_on_surface)));
+                } else {
+                    int size = Math.round(22 * density);
+                    lp.width = size;
+                    lp.height = size;
+                    icon.setPadding(0, 0, 0, 0);
+                    icon.setBackground(null);
+                    icon.setImageTintList(ColorStateList.valueOf(
+                            ContextCompat.getColor(context, R.color.mobile_you_on_surface_variant)));
+                }
+                icon.setLayoutParams(lp);
             } else {
                 icon.setVisibility(View.GONE);
             }
 
             title.setText(row.title);
-            title.setTextColor(ContextCompat.getColor(itemView.getContext(),
-                    row.destructive ? R.color.mobile_color_primary : R.color.mobile_color_on_surface));
+            title.setTextColor(ContextCompat.getColor(context,
+                    row.destructive ? R.color.mobile_color_primary : R.color.mobile_you_on_surface));
 
             CharSequence text = row.summaryText();
             if (text != null && text.length() > 0) {
@@ -168,6 +241,58 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             itemView.setEnabled(enabled);
             itemView.setAlpha(enabled ? 1f : 0.38f);
             toggle.setEnabled(enabled);
+            itemView.setOnClickListener(enabled ? v -> listener.onRowClicked(row) : null);
+            itemView.setClickable(enabled);
+        }
+    }
+
+    /** App Update status card: icon, current version, status line. */
+    private static final class UpdateStatusHolder extends RecyclerView.ViewHolder {
+        private final ImageView icon;
+        private final TextView title;
+        private final TextView status;
+
+        UpdateStatusHolder(@NonNull View itemView) {
+            super(itemView);
+            icon = itemView.findViewById(R.id.settings_update_status_icon);
+            title = itemView.findViewById(R.id.settings_update_status_title);
+            status = itemView.findViewById(R.id.settings_update_status_text);
+        }
+
+        void bind(SettingsRow row) {
+            icon.setImageResource(row.icon);
+            title.setText(row.title);
+            CharSequence text = row.summaryText();
+            status.setText(text != null ? text : "");
+        }
+    }
+
+    /** App Update action card: icon circle, title, optional summary, chevron; click = action. */
+    private static final class UpdateActionHolder extends RecyclerView.ViewHolder {
+        private final ImageView icon;
+        private final TextView title;
+        private final TextView summary;
+
+        UpdateActionHolder(@NonNull View itemView) {
+            super(itemView);
+            icon = itemView.findViewById(R.id.settings_update_action_icon);
+            title = itemView.findViewById(R.id.settings_update_action_title);
+            summary = itemView.findViewById(R.id.settings_update_action_summary);
+        }
+
+        void bind(SettingsRow row, Listener listener) {
+            icon.setImageResource(row.icon);
+            title.setText(row.title);
+            CharSequence text = row.summaryText();
+            if (text != null && text.length() > 0) {
+                summary.setText(text);
+                summary.setVisibility(View.VISIBLE);
+            } else {
+                summary.setVisibility(View.GONE);
+            }
+            boolean enabled = row.isEnabled();
+            itemView.setEnabled(enabled);
+            itemView.setAlpha(enabled ? 1f : 0.38f);
             itemView.setOnClickListener(enabled ? v -> listener.onRowClicked(row) : null);
             itemView.setClickable(enabled);
         }
