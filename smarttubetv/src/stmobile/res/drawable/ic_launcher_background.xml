@@ -2,8 +2,8 @@
 <!--
   MYtube adaptive-icon background (stmobile flavor).
 
-  Full-bleed 108x108 cream layer matching the new MYtube brand icon; the green
-  mark is the foreground layer (ic_launcher_foreground.png).
+  Full-bleed 108x108 black layer matching the MYtube brand icon; the play-pair
+  artwork is the foreground layer (ic_launcher_foreground.png).
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -11,6 +11,6 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FEF9EF"
+        android:fillColor="#000000"
         android:pathData="M0,0h108v108h-108z" />
 </vector>
