@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- First-run Greetings splash (Material 3): a note from the creator, shown exactly once
      on the first launcher open (SplashActivity.routeToApp gates it). Open-canvas layout:
-     centered column over the You surface, framed 16:9 creator image, left-accented note,
-     signature pill, and a pinned full-width Continue pill. Entrance is the mockup's
-     fade-slide-up, staggered by MobileGreetingActivity. -->
+     centered column over the You surface, eyebrow pill + headline, left-accented note,
+     signature pill, and a pinned full-width Continue pill (text-only variant, no photo).
+     Entrance is the mockup's fade-slide-up, staggered by MobileGreetingActivity. -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -75,28 +75,6 @@
                     android:textSize="24sp" />
 
             </LinearLayout>
-
-            <!-- Framed 16:9 creator image (cover-cropped; bundled asset, swapped with the
-                 creator photo on upload at drawable-nodpi/greeting_creator.jpg). -->
-            <FrameLayout
-                android:id="@+id/mobile_greeting_image_frame"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:background="@drawable/bg_greeting_image_frame"
-                android:clipToOutline="true"
-                android:padding="2dp">
-
-                <ImageView
-                    android:id="@+id/mobile_greeting_image"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:adjustViewBounds="true"
-                    android:contentDescription="@string/mobile_greeting_image_desc"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/greeting_creator" />
-
-            </FrameLayout>
 
             <!-- Left-accented personal note -->
             <LinearLayout

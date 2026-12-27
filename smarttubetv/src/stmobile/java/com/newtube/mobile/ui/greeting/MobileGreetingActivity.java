@@ -99,7 +99,6 @@ public class MobileGreetingActivity extends MobileActivity {
         }
         View[] steps = {
                 findViewById(R.id.mobile_greeting_header),
-                findViewById(R.id.mobile_greeting_image_frame),
                 findViewById(R.id.mobile_greeting_note),
                 findViewById(R.id.mobile_greeting_signature),
         };
