@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MYtube animated splash. The window is a frosted, 40% #F0EDE4 glass over the launcher;
-     this centred brand row (logo + name on one line) zooms out, holds, then zooms out again. -->
+<!--
+  MYtube splash, cinematic cut. The window is a frosted, 40% #F0EDE4 glass over the launcher;
+  a centred frosted card carries the logo, the wordmark (its letter-spacing settles in),
+  a quiet tagline and a 2dp progress hairline. SplashActivity choreographs the layers:
+  card settles up, logo pops, type tightens, tagline rises, the hairline sweeps once,
+  then the whole card lifts and fades into Browse's own fade (about 1.75 s end to end).
+-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splash_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
@@ -11,18 +17,18 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
         android:background="@drawable/bg_splash_frosted_card"
-        android:paddingStart="22dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="26dp"
-        android:paddingBottom="14dp">
+        android:paddingStart="30dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="30dp"
+        android:paddingBottom="20dp">
 
         <ImageView
             android:id="@+id/splash_logo"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
             android:src="@drawable/splash_logo"
             android:contentDescription="@null"
             android:scaleType="fitCenter" />
@@ -31,13 +37,40 @@
             android:id="@+id/splash_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
+            android:layout_marginTop="12dp"
             android:text="@string/splash_brand_text"
             android:textColor="@color/mobile_splash_ink"
-            android:textSize="34sp"
+            android:textSize="30sp"
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="0.01"
             android:includeFontPadding="false"
             android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/splash_tagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/splash_tagline"
+            android:textColor="@color/mobile_splash_ink"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif"
+            android:letterSpacing="0.18"
+            android:includeFontPadding="false"
+            android:maxLines="1" />
+
+        <FrameLayout
+            android:layout_width="120dp"
+            android:layout_height="2dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_splash_progress_track">
+
+            <View
+                android:id="@+id/splash_progress"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_splash_progress_fill" />
+
+        </FrameLayout>
     </LinearLayout>
 </FrameLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash progress hairline track: the quiet rail the fill sweeps across. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_splash_glass_stroke" />
+    <corners android:radius="1dp" />
+</shape>

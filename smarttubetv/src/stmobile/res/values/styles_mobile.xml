@@ -94,8 +94,9 @@
 
     <!--
       MYtube animated splash: a translucent window showing a frosted, 40% opaque #F0EDE4 glass
-      (mobile_splash_background) over the launcher, blurred behind on Android 12+. The brand row
-      zooms out, holds 3.5 s, then zooms out again before the app opens (SplashActivity).
+      (mobile_splash_background) over the launcher, blurred behind on Android 12+. The brand card
+      settles in with its logo, wordmark, tagline and progress hairline staggered, holds briefly,
+      then lifts and fades into the app (SplashActivity; about 1.75 s end to end).
     -->
     <style name="Theme.MYtube.Splash" parent="Theme.MYtube">
         <item name="android:windowIsTranslucent">true</item>

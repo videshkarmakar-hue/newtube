@@ -3,6 +3,7 @@
     <!-- MYtube branding: override SmartTube's app_name for the mobile flavor only -->
     <string name="app_name" translatable="false">MYtube</string>
     <string name="splash_brand_text" translatable="false">MYtube</string>
+    <string name="splash_tagline">Made for your phone</string>
     <!-- You page / bottom nav copy from the You design. -->
     <string name="mobile_nav_subs">Subs</string>
     <string name="mobile_nav_library">Library</string>
