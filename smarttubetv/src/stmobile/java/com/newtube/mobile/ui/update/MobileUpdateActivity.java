@@ -45,6 +45,8 @@ public class MobileUpdateActivity extends MobileActivity {
     private View mNotesCard;
     private TextView mNotesView;
     private ProgressBar mProgressView;
+    private TextView mPercentView;
+    private UpdateProgressRingView mRingView;
     private MaterialButton mPrimaryButton;
     private MaterialButton mSecondaryButton;
 
@@ -73,6 +75,8 @@ public class MobileUpdateActivity extends MobileActivity {
         mNotesCard = findViewById(R.id.mobile_update_notes_card);
         mNotesView = findViewById(R.id.mobile_update_notes);
         mProgressView = findViewById(R.id.mobile_update_progress);
+        mPercentView = findViewById(R.id.mobile_update_percent);
+        mRingView = findViewById(R.id.mobile_update_ring);
         mPrimaryButton = findViewById(R.id.mobile_update_primary);
         mSecondaryButton = findViewById(R.id.mobile_update_secondary);
 
@@ -175,6 +179,12 @@ public class MobileUpdateActivity extends MobileActivity {
                 if (percent >= 0) {
                     mDownloadPercent = percent;
                     mProgressView.setProgress(percent);
+                    if (mRingView != null) {
+                        mRingView.setProgress(percent);
+                    }
+                    if (mPercentView != null) {
+                        mPercentView.setText(percent + "%");
+                    }
                     mPrimaryButton.setText(getString(
                             R.string.mobile_settings_update_downloading, percent));
                     mStatusView.setText(getString(
@@ -250,6 +260,15 @@ public class MobileUpdateActivity extends MobileActivity {
         mProgressView.setVisibility(mDownloading ? View.VISIBLE : View.GONE);
         if (mDownloading) {
             mProgressView.setProgress(mDownloadPercent);
+        }
+        if (mRingView != null) {
+            mRingView.setProgress(mDownloading ? mDownloadPercent : 0);
+        }
+        if (mPercentView != null) {
+            mPercentView.setVisibility(mDownloading ? View.VISIBLE : View.GONE);
+            if (mDownloading) {
+                mPercentView.setText(mDownloadPercent + "%");
+            }
         }
 
         mSecondaryButton.setVisibility(View.GONE);

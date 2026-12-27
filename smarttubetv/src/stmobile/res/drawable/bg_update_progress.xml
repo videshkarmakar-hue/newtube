@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- App Update linear progress: 6dp rounded track (highest) and primary fill. -->
+<!-- App Update linear progress: 10dp rounded track (highest) and primary fill. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
             <solid android:color="@color/mobile_you_surface_container_highest" />
-            <corners android:radius="3dp" />
+            <corners android:radius="5dp" />
         </shape>
     </item>
     <item android:id="@android:id/secondaryProgress">
         <clip>
             <shape android:shape="rectangle">
                 <solid android:color="@color/mobile_you_surface_container_highest" />
-                <corners android:radius="3dp" />
+                <corners android:radius="5dp" />
             </shape>
         </clip>
     </item>
@@ -19,7 +19,7 @@
         <clip>
             <shape android:shape="rectangle">
                 <solid android:color="@color/mobile_you_primary" />
-                <corners android:radius="3dp" />
+                <corners android:radius="5dp" />
             </shape>
         </clip>
     </item>

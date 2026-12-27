@@ -288,6 +288,7 @@
 
     <!-- App Update: automatic checks against the project's GitHub releases (AppUpdateManager). -->
     <string name="mobile_settings_app_update">App Update</string>
+    <string name="mobile_settings_update_eyebrow">MYtube update</string>
     <string name="mobile_settings_update_current">Current version %1$s</string>
     <string name="mobile_settings_update_checking">Checking for updates…</string>
     <string name="mobile_settings_update_check_now">Check now</string>

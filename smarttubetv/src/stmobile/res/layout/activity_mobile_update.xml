@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  App Update (MobileUpdateActivity): one quiet screen, one button.
+  App Update (MobileUpdateActivity): Material 3 bento layout over the You palette.
 
   Shown from Settings > App Update, and automatically on open when a newer GitHub
   release is known. When an update with a direct APK is available there is no back
@@ -9,9 +9,11 @@
   APK only ever shows the in-app "no direct download" message; nothing here links
   out to a web page.
 
-  myTube design: contextual 64dp top bar, centred download badge (64dp, 24dp corners),
-  display version line "old -> new", 6dp linear progress, rounded release notes card,
-  primary pill button.
+  Design: contextual top bar; a hero card (surface-container, 24dp corners) with the
+  "MYtube update" eyebrow, the display version line, a circular progress ring with a
+  download glyph, and the thick 10dp linear bar with its % label; a quieter release
+  notes card (surface-container-low); and the full-width primary pill docked at the
+  bottom of the screen, outside the scroll.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -65,68 +67,117 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
             android:orientation="vertical"
             android:paddingStart="16dp"
-            android:paddingTop="16dp"
+            android:paddingTop="8dp"
             android:paddingEnd="16dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="16dp">
 
-            <!-- Update icon + version header (gap 12dp, text group gap 4dp). -->
+            <!-- Hero card: eyebrow + versions on the left, progress ring on the right. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:background="@drawable/bg_update_hero_card"
+                android:orientation="vertical"
+                android:padding="24dp">
 
-                <FrameLayout
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:background="@drawable/bg_update_icon_badge">
-
-                    <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="@null"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ic_mobile_download"
-                        android:tint="@color/mobile_you_primary" />
-
-                </FrameLayout>
-
-                <TextView
-                    android:id="@+id/mobile_update_version"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:fontFamily="@font/wix_madefor_display_extrabold"
-                    android:fontFeatureSettings="tnum"
-                    android:gravity="center"
-                    android:letterSpacing="-0.0286"
-                    android:textColor="@color/mobile_you_on_surface"
-                    android:textSize="28sp"
-                    tools:text="1.17.3 → 1.17.4" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/mobile_update_status"
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/instrument_sans_medium"
+                            android:letterSpacing="0.02"
+                            android:text="@string/mobile_settings_update_eyebrow"
+                            android:textColor="@color/mobile_you_on_surface_variant"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/mobile_update_version"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/wix_madefor_display_extrabold"
+                            android:fontFeatureSettings="tnum"
+                            android:letterSpacing="-0.0286"
+                            android:textColor="@color/mobile_you_on_surface"
+                            android:textSize="28sp"
+                            tools:text="1.17.3 → 1.17.4" />
+
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="16dp">
+
+                        <com.newtube.mobile.ui.update.UpdateProgressRingView
+                            android:id="@+id/mobile_update_ring"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_mobile_download"
+                            android:tint="@color/mobile_you_primary" />
+
+                    </FrameLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/wix_madefor_display_bold"
-                    android:fontFeatureSettings="tnum"
-                    android:gravity="center"
-                    android:letterSpacing="-0.0125"
-                    android:textColor="@color/mobile_you_on_surface"
-                    android:textSize="16sp"
-                    tools:text="Downloading... 32%" />
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/mobile_update_status"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/wix_madefor_display_bold"
+                        android:fontFeatureSettings="tnum"
+                        android:letterSpacing="-0.0125"
+                        android:textColor="@color/mobile_you_on_surface"
+                        android:textSize="16sp"
+                        tools:text="Downloading... 32%" />
+
+                    <TextView
+                        android:id="@+id/mobile_update_percent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/mobile_you_on_surface_variant"
+                        android:textSize="12sp"
+                        android:visibility="gone"
+                        tools:text="32%"
+                        tools:visibility="visible" />
+
+                </LinearLayout>
 
                 <ProgressBar
                     android:id="@+id/mobile_update_progress"
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="6dp"
-                    android:layout_marginTop="12dp"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="8dp"
                     android:max="100"
                     android:progressDrawable="@drawable/bg_update_progress"
                     android:visibility="gone"
@@ -140,7 +191,7 @@
                 android:id="@+id/mobile_update_notes_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/bg_update_notes_card"
                 android:orientation="vertical"
                 android:padding="16dp"
@@ -168,30 +219,42 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/mobile_update_primary"
-                style="@style/Widget.MYtube.Button.Update"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                tools:text="Downloading... 32%" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/mobile_update_secondary"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:fontFamily="@font/instrument_sans_semibold"
-                android:text="@string/mobile_settings_update_check_now"
-                android:textAllCaps="false"
-                android:textColor="@color/mobile_you_primary"
-                android:textSize="14sp"
-                android:visibility="gone"
-                tools:visibility="visible" />
-
         </LinearLayout>
 
     </ScrollView>
+
+    <!-- Bottom-docked actions: the full-width primary pill stays pinned while the
+         cards above scroll. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mobile_update_primary"
+            style="@style/Widget.MYtube.Button.Update"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            tools:text="Downloading... 32%" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mobile_update_secondary"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/instrument_sans_semibold"
+            android:text="@string/mobile_settings_update_check_now"
+            android:textAllCaps="false"
+            android:textColor="@color/mobile_you_primary"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+    </LinearLayout>
 
 </LinearLayout>

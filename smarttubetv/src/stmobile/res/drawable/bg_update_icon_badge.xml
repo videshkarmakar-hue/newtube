@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- App Update download badge: 64dp rounded 24 surface-container-high. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/mobile_you_surface_container_high" />
-    <corners android:radius="24dp" />
-</shape>
