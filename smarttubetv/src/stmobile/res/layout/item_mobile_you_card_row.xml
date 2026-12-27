@@ -32,4 +32,14 @@
         android:textColor="@color/mobile_you_on_surface"
         android:textSize="16sp" />
 
+    <!-- Persistent update dot: shown only on the Settings row while an update is pending
+         (MobileBrowseActivity.updateUpdateIndicator). GONE on every other row. -->
+    <View
+        android:id="@+id/mobile_you_card_row_update_dot"
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/bg_update_indicator_dot"
+        android:visibility="gone" />
+
 </LinearLayout>

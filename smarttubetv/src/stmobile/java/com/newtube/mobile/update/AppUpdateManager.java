@@ -9,6 +9,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.NetworkRequest;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -199,6 +203,41 @@ public final class AppUpdateManager {
     /** True when the non-dismissable prompt should be on screen right now. */
     public static boolean hasForcedUpdate(Context context) {
         return state(context).hasForcedUpdate();
+    }
+
+    private static boolean sNetworkRecheckInstalled;
+
+    /**
+     * Refine: re-check as soon as connectivity returns. A cold-start check that failed
+     * offline (ERROR/UNKNOWN) forces on regain - the throttle would otherwise sit on the
+     * settled ERROR - while settled verdicts go through the normal throttle. Installed
+     * once from MobileMainApplication; the callback lives with the process.
+     */
+    public static void installNetworkRecheck(Context context) {
+        Context app = context.getApplicationContext();
+        synchronized (LOCK) {
+            if (sNetworkRecheckInstalled) {
+                return;
+            }
+            sNetworkRecheckInstalled = true;
+        }
+        ConnectivityManager connectivity =
+                (ConnectivityManager) app.getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivity == null) {
+            return;
+        }
+        NetworkRequest request = new NetworkRequest.Builder()
+                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .build();
+        connectivity.registerNetworkCallback(request, new ConnectivityManager.NetworkCallback() {
+            @Override
+            public void onAvailable(Network network) {
+                State state = state(app);
+                boolean force = state.status == Status.ERROR || state.status == Status.UNKNOWN;
+                Log.i(TAG, "network available, re-checking (force=" + force + ")");
+                checkAsync(app, force, null);
+            }
+        });
     }
 
     /**

@@ -33,6 +33,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import androidx.media3.common.Player;
 import androidx.media3.exoplayer.ExoPlayer;
+import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
@@ -153,6 +154,10 @@ public class MobileBrowseActivity extends MobileActivity
     private GridLayoutManager mLayoutManager;
     private VideoCardAdapter mAdapter;
     private BottomNavigationView mBottomNav;
+    // NEWTUBE(app-update): persistent "Update available" surfaces (pill + You-tab badge +
+    // Settings-row dot), driven by updateUpdateIndicator().
+    private View mUpdateIndicator;
+    private View mYouSettingsUpdateDot;
     // "You" tab panel (account card + grouped section cards; replaces the drawer).
     private View mYouPanel;
     private View mYouPersonalCard;
@@ -308,6 +313,10 @@ public class MobileBrowseActivity extends MobileActivity
         mFeedSkeleton = findViewById(R.id.mobile_feed_skeleton);
         setupSwipeRefresh();
         mBottomNav = findViewById(R.id.mobile_bottom_nav);
+        mUpdateIndicator = findViewById(R.id.mobile_update_indicator);
+        if (mUpdateIndicator != null) {
+            mUpdateIndicator.setOnClickListener(v -> MobileUpdateActivity.start(this));
+        }
         mYouPanel = findViewById(R.id.mobile_you_panel);
         mYouPersonalCard = findViewById(R.id.mobile_you_personal_card);
         mYouPersonalRows = findViewById(R.id.mobile_you_personal_rows);
@@ -1041,6 +1050,7 @@ public class MobileBrowseActivity extends MobileActivity
                     .setImageResource(R.drawable.ic_mobile_you_settings);
             ((TextView) settingsRow.findViewById(R.id.mobile_you_card_row_label))
                     .setText(R.string.header_settings);
+            mYouSettingsUpdateDot = settingsRow.findViewById(R.id.mobile_you_card_row_update_dot);
             settingsRow.setOnClickListener(v -> openSettings());
         }
     }
@@ -1728,6 +1738,8 @@ public class MobileBrowseActivity extends MobileActivity
         // section long-press, formerly the drawer rows' "..." overflow. Item views exist only
         // after the menu inflates into the bar, hence the post.
         mBottomNav.post(() -> {
+            // The menu was just rebuilt; re-assert the You-tab update badge on its new item view.
+            updateUpdateIndicator(AppUpdateManager.state(this));
             for (BrowseSection section : navSections) {
                 View itemView = mBottomNav.findViewById(toMenuItemId(section.getId()));
                 if (itemView != null) {
@@ -1868,8 +1880,10 @@ public class MobileBrowseActivity extends MobileActivity
         updateGridSpanCount(computeSpanCount());
 
         // NEWTUBE(app-update): a check that lands while Home is up presents its forced
-        // prompt at once; one that lands later is caught by the next resume below.
+        // prompt at once; one that lands later is caught by the next resume below. Every
+        // state also refreshes the persistent indicator surfaces.
         AppUpdateManager.setListener(state -> {
+            updateUpdateIndicator(state);
             if (state.hasForcedUpdate()) {
                 maybeShowAppUpdate();
             }
@@ -1877,8 +1891,34 @@ public class MobileBrowseActivity extends MobileActivity
         // Warm re-open: re-check when the in-process throttle (30 min) has expired, so a
         // long-lived process still picks up a release published after its cold-start check.
         AppUpdateManager.checkAsync(this, false, null);
-        AppUpdateManager.requestNotificationPermissionIfNeeded(this);
+        updateUpdateIndicator(AppUpdateManager.state(this));
         maybeShowAppUpdate();
+    }
+
+    /**
+     * NEWTUBE(app-update): the persistent "Update available" indicator surfaces - the pill
+     * under the title bar (visible on every Browse section), the dot badge on the You tab
+     * (where Settings lives), and the dot on the You panel's Settings row. Shown exactly
+     * while a forced update is known; every surface clears together once the installed
+     * version catches up. A no-direct-download release never lights these (it has no
+     * in-app action; Settings > App Update carries its message instead).
+     */
+    private void updateUpdateIndicator(AppUpdateManager.State state) {
+        boolean show = state != null && state.hasForcedUpdate();
+        if (mUpdateIndicator != null) {
+            mUpdateIndicator.setVisibility(show ? View.VISIBLE : View.GONE);
+            if (show) {
+                mUpdateIndicator.setContentDescription(getString(
+                        R.string.mobile_settings_update_available, state.latestVersion));
+            }
+        }
+        if (mYouSettingsUpdateDot != null) {
+            mYouSettingsUpdateDot.setVisibility(show ? View.VISIBLE : View.GONE);
+        }
+        if (mBottomNav != null) {
+            BadgeDrawable badge = mBottomNav.getOrCreateBadge(YOU_ITEM_ID);
+            badge.setVisible(show);
+        }
     }
 
     /**

@@ -13,6 +13,7 @@ import com.google.android.material.transition.MaterialSharedAxis;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.AccountsSheet;
 import com.newtube.mobile.ui.common.MobileActivity;
+import com.newtube.mobile.update.AppUpdateManager;
 
 /**
  * Phone Settings (issue #2: "way too convoluted - lots of options per section"). Until 1.14 the
@@ -116,6 +117,20 @@ public class MobileSettingsActivity extends MobileActivity {
                 .replace(R.id.settings_container, next)
                 .addToBackStack(name)
                 .commit();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // NEWTUBE(app-update): a check landing while Settings is up refreshes the visible
+        // page at once, so the App Update row's status/subtitle never goes stale behind
+        // the user. (Single-listener slot: the next resumed activity overwrites this.)
+        AppUpdateManager.setListener(state -> {
+            Fragment current = getSupportFragmentManager().findFragmentById(R.id.settings_container);
+            if (current instanceof SettingsPageFragment) {
+                ((SettingsPageFragment) current).rebuild();
+            }
+        });
     }
 
     private void handleBack() {

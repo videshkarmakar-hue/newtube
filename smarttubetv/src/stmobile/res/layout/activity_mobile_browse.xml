@@ -623,6 +623,45 @@
 
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- NEWTUBE(app-update): persistent "Update available" pill, visible on every Browse
+         section (the title bar/content area is shared by all tabs and You sub-screens)
+         from the moment an update is known until the app is updated. Tapping it opens the
+         App Update screen. Floats above the content's top-end corner; GONE otherwise. -->
+    <LinearLayout
+        android:id="@+id/mobile_update_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_update_indicator_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mobile_title_bar">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_settings_update"
+            android:tint="@color/mobile_you_on_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/wix_madefor_display_bold"
+            android:includeFontPadding="false"
+            android:text="@string/mobile_settings_update_indicator"
+            android:textColor="@color/mobile_you_on_primary"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
     <!-- Matched against the real YouTube app on a Pixel 9 (2026-07): their icon/label row
          measures ~51dp with 24dp icons and ~10sp labels, content centered, gesture inset
          absorbed below. Stock M2 wrap_content (56dp row) is the closest the widget allows;

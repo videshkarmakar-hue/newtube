@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Persistent "Update available" pill (Browse top area): rounded, primary-toned so it
+     reads in both light and dark themes without fighting the bottom-nav palette. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+  <corners android:radius="18dp" />
+  <solid android:color="@color/mobile_you_primary" />
+</shape>

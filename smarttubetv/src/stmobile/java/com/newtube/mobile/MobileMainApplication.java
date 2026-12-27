@@ -192,6 +192,9 @@ public class MobileMainApplication extends MainApplication {
         // Home, a heads-up notification, and in Settings > App Update, and its APK is
         // downloaded and installed in-app - never via a web page.
         com.newtube.mobile.update.AppUpdateManager.checkAsync(this, true, null);
+        // ...and re-check when connectivity returns, so an offline cold start still finds
+        // the update the moment the network is back instead of at the next app open.
+        com.newtube.mobile.update.AppUpdateManager.installNetworkRecheck(this);
 
         // CAPTION DEFAULT MIGRATION (mobile-only, one-shot): the default caption look changed
         // from the TV yellow-on-semi preset to the official app's white-on-semi. The style index
