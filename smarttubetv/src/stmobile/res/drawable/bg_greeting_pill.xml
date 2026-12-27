@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Greetings eyebrow / signature pills: full-radius, accent container (theme-adaptive). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+  <corners android:radius="999dp" />
+  <solid android:color="@color/mobile_greeting_accent_container" />
+</shape>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First-run Greetings splash (Material 3): a note from the creator, shown exactly once
+     on the first launcher open (SplashActivity.routeToApp gates it). Open-canvas layout:
+     centered column over the You surface, framed 16:9 creator image, left-accented note,
+     signature pill, and a pinned full-width Continue pill. Entrance is the mockup's
+     fade-slide-up, staggered by MobileGreetingActivity. -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mobile_greeting_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mobile_you_background">
+
+    <ScrollView
+        android:id="@+id/mobile_greeting_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/mobile_greeting_footer"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="28dp"
+            android:paddingBottom="24dp">
+
+            <!-- Header: eyebrow pill + headline -->
+            <LinearLayout
+                android:id="@+id/mobile_greeting_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_greeting_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_greeting_sparkle"
+                        android:tint="@color/mobile_greeting_on_accent_container" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:fontFamily="@font/instrument_sans_semibold"
+                        android:includeFontPadding="false"
+                        android:text="@string/mobile_greeting_eyebrow"
+                        android:textColor="@color/mobile_greeting_on_accent_container"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/wix_madefor_display_extrabold"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="1.15"
+                    android:text="@string/mobile_greeting_title"
+                    android:textColor="@color/mobile_you_on_surface"
+                    android:textSize="24sp" />
+
+            </LinearLayout>
+
+            <!-- Framed 16:9 creator image (cover-cropped; bundled asset, swapped with the
+                 creator photo on upload at drawable-nodpi/greeting_creator.jpg). -->
+            <FrameLayout
+                android:id="@+id/mobile_greeting_image_frame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_greeting_image_frame"
+                android:clipToOutline="true"
+                android:padding="2dp">
+
+                <ImageView
+                    android:id="@+id/mobile_greeting_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/mobile_greeting_image_desc"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/greeting_creator" />
+
+            </FrameLayout>
+
+            <!-- Left-accented personal note -->
+            <LinearLayout
+                android:id="@+id/mobile_greeting_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/mobile_greeting_accent" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/instrument_sans_regular"
+                        android:lineSpacingMultiplier="1.35"
+                        android:text="@string/mobile_greeting_body_1"
+                        android:textColor="@color/mobile_you_on_surface_variant"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/instrument_sans_regular"
+                        android:lineSpacingMultiplier="1.35"
+                        android:text="@string/mobile_greeting_body_2"
+                        android:textColor="@color/mobile_you_on_surface_variant"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Signature -->
+            <LinearLayout
+                android:id="@+id/mobile_greeting_signature"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/instrument_sans_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/mobile_greeting_signoff"
+                    android:textColor="@color/mobile_you_on_surface_variant"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_greeting_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="5dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_mobile_check_circle"
+                        android:tint="@color/mobile_greeting_accent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/wix_madefor_display_bold"
+                        android:includeFontPadding="false"
+                        android:text="@string/mobile_greeting_name"
+                        android:textColor="@color/mobile_greeting_on_accent_container"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Primary Continue action, pinned to the bottom. -->
+    <LinearLayout
+        android:id="@+id/mobile_greeting_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mobile_greeting_continue"
+            style="@style/Widget.MYtube.Button.Pill"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/mobile_settings_update_continue"
+            android:textAllCaps="false"
+            android:textColor="@color/mobile_greeting_on_accent_container"
+            android:textSize="14sp"
+            app:backgroundTint="@color/mobile_greeting_accent_container"
+            app:cornerRadius="26dp"
+            app:icon="@drawable/ic_greeting_arrow"
+            app:iconGravity="textEnd"
+            app:iconPadding="8dp"
+            app:iconSize="20dp"
+            app:iconTint="@color/mobile_greeting_on_accent_container" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

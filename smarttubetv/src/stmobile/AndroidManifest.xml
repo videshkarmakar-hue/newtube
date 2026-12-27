@@ -290,6 +290,16 @@
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.MYtube" />
 
+        <!-- First-run Greetings splash: shown once from SplashActivity.routeToApp(),
+             then never again (its own seen-flag in the app_greeting prefs). -->
+        <activity
+            android:name="com.newtube.mobile.ui.greeting.MobileGreetingActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified"
+            android:theme="@style/Theme.MYtube" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

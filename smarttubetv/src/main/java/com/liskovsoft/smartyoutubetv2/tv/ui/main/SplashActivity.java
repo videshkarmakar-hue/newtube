@@ -247,6 +247,15 @@ public class SplashActivity extends MotherActivity implements SplashView {
         if (mRouted || isFinishing() || isDestroyed()) {
             return;
         }
+        // NEWTUBE(greeting): the first launcher open detours through the one-time
+        // Greetings splash; it routes back here (non-launcher intent) after Continue,
+        // with the seen-flag set, so this runs exactly once per install.
+        if (com.newtube.mobile.ui.greeting.MobileGreetingActivity.shouldShow(this)) {
+            mRouted = true;
+            com.newtube.mobile.ui.greeting.MobileGreetingActivity.start(this);
+            finish();
+            return;
+        }
         mRouted = true;
         mPresenter = SplashPresenter.instance(this);
         mPresenter.setView(this);

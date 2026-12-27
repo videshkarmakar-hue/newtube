@@ -85,6 +85,13 @@
     <color name="mobile_you_outline_variant">#B3B1B4</color>
     <color name="mobile_you_divider">#40B3B1B4</color>
 
+    <!-- First-run Greetings screen accent (mockup secondary tokens, light side). The dark
+         side carries the green override from the same design. -->
+    <color name="mobile_greeting_accent">#5F5E62</color>
+    <color name="mobile_greeting_accent_container">#E4E1E6</color>
+    <color name="mobile_greeting_on_accent_container">#525155</color>
+    <color name="mobile_greeting_ring">#4D5F5E62</color>
+
     <!-- NEWTUBE(theme): the shared edit dialogs (SimpleEditDialog - new/rename playlist, passwords -
          and WebProxyDialog) use the library's fixed dark AppDialog colours; the light side
          overrides them here, values-night keeps the library's values. -->

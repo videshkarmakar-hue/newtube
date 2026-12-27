@@ -45,6 +45,12 @@
     <color name="mobile_you_outline_variant">#48474A</color>
     <color name="mobile_you_divider">#4048474A</color>
 
+    <!-- First-run Greetings screen accent (mockup secondary override, dark side). -->
+    <color name="mobile_greeting_accent">#91C195</color>
+    <color name="mobile_greeting_accent_container">#234C2B</color>
+    <color name="mobile_greeting_on_accent_container">#D0F5D3</color>
+    <color name="mobile_greeting_ring">#4D91C195</color>
+
     <!-- The shared edit dialogs keep the library's AppDialog colours (sharedutils / common). -->
     <color name="dialog_bg_color">#101010</color>
     <color name="dialog_text_color">#a1a1a6</color>
