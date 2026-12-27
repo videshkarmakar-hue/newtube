@@ -76,7 +76,7 @@
          player re-colours its watch page in place so the video never stops. -->
     <application
         android:name="com.newtube.mobile.MobileMainApplication"
-        android:theme="@style/Theme.NewTube"
+        android:theme="@style/Theme.MYtube"
         tools:replace="android:name,android:theme">
 
         <!-- The TV manifest makes Splash singleInstance, which puts it in a separate task and
@@ -89,7 +89,7 @@
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|uiMode"
-            android:theme="@style/Theme.NewTube"
+            android:theme="@style/Theme.MYtube"
             tools:replace="android:launchMode,android:configChanges" />
 
         <activity
@@ -98,7 +98,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.MYtube" />
 
         <!--
           Touch player (Wave 2). configChanges covers orientation/screenSize/keyboardHidden so
@@ -120,7 +120,7 @@
             android:supportsPictureInPicture="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="user"
-            android:theme="@style/Theme.NewTube.Player" />
+            android:theme="@style/Theme.MYtube.Player" />
 
         <!--
           Background-playback foreground service (Background Audio + PiP wave). Reuses the single
@@ -170,7 +170,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.MYtube.Dialog" />
 
         <!--
           Touch Channel-Uploads list + Channel page (Wave 4a). Same singleInstance +
@@ -184,7 +184,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.MYtube" />
 
         <activity
             android:name="com.newtube.mobile.ui.channel.MobileChannelActivity"
@@ -192,7 +192,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.MYtube" />
 
         <!--
           Touch Search screen (Wave 4b). Same singleInstance + configChanges pattern as the
@@ -208,7 +208,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.MYtube" />
 
         <!--
           Touch device-code sign-in screen (Wave 5, ARCHITECTURE.md section 7). Same
@@ -223,7 +223,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.MYtube" />
 
         <!--
           Sign-in keep-alive (shortService): keeps the device-code token poll's network alive
@@ -247,7 +247,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.MYtube.Dialog" />
 
         <!--
           Companion-device / remote-control pairing (parity gap). Touch replacement for the Leanback
@@ -266,7 +266,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.MYtube" />
 
         <activity
             android:name="com.newtube.mobile.ui.adddevice.MobileAddDeviceActivity"
@@ -274,7 +274,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.MYtube" />
 
         <!--
           App Update: the minimalist in-app updater (Settings > App Update, and the
@@ -288,7 +288,7 @@
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.MYtube" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

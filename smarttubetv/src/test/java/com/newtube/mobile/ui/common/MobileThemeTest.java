@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.ConscryptMode;
 
 /**
- * NEWTUBE(theme): Theme.NewTube is DayNight with a palette per side (issue #8). The dark side is the
+ * NEWTUBE(theme): Theme.MYtube is DayNight with a palette per side (issue #8). The dark side is the
  * palette the app always had; the light side must draw dark controls and text on its white pages
  * (a DayNight parent under the old dark palette drew unchecked radios #060606 on #0F0F0F). The
  * player chrome is dark on both sides. Also pins sentence-case button text (NEWTUBE(buttons)).
@@ -39,7 +39,7 @@ public class MobileThemeTest {
     @Test
     @Config(qualifiers = "night")
     public void darkSideKeepsTheDarkPaletteAndLightControls() {
-        Context context = themed(R.style.Theme_NewTube);
+        Context context = themed(R.style.Theme_MYtube);
         assertEquals(0xFF0F0F0F, color(context, R.color.mobile_color_background));
         assertEquals(0xFFFFFFFF, color(context, R.color.mobile_color_on_surface));
         assertEquals(0xFF1E1E1E, color(context, R.color.mobile_color_surface));
@@ -49,7 +49,7 @@ public class MobileThemeTest {
     @Test
     @Config(qualifiers = "notnight")
     public void lightSideDrawsDarkControlsOnWhitePages() {
-        Context context = themed(R.style.Theme_NewTube);
+        Context context = themed(R.style.Theme_MYtube);
         assertEquals(0xFFFFFFFF, color(context, R.color.mobile_color_background));
         assertEquals(0xFF0F0F0F, color(context, R.color.mobile_color_on_surface));
         assertFalse(lightControls(context));
@@ -59,8 +59,8 @@ public class MobileThemeTest {
     @Config(qualifiers = "notnight")
     public void playerChromeStaysDarkOnTheLightSide() {
         // The video area's theme overlay: dark ripples and control colours over the video.
-        Context chrome = new ContextThemeWrapper(themed(R.style.Theme_NewTube_Player),
-                R.style.ThemeOverlay_NewTube_PlayerChrome);
+        Context chrome = new ContextThemeWrapper(themed(R.style.Theme_MYtube_Player),
+                R.style.ThemeOverlay_MYtube_PlayerChrome);
         assertTrue(lightControls(chrome));
         assertEquals(0xFFFFFFFF, color(chrome, R.color.mobile_player_on_video));
     }
@@ -68,7 +68,7 @@ public class MobileThemeTest {
     @Test
     @Config(qualifiers = "night")
     public void playerColoursAreTheSameOnTheDarkSide() {
-        Context context = themed(R.style.Theme_NewTube_Player);
+        Context context = themed(R.style.Theme_MYtube_Player);
         assertEquals(0xFFFFFFFF, color(context, R.color.mobile_player_on_video));
         assertEquals(0xFF4FC3F7, color(context, R.color.mobile_player_cast_active));
         assertEquals(0x26FFFFFF, color(context, R.color.mobile_player_pill));
@@ -77,7 +77,7 @@ public class MobileThemeTest {
     @Test
     @Config(qualifiers = "notnight")
     public void buttonTextIsSentenceCase() {
-        Context themed = themed(R.style.Theme_NewTube);
+        Context themed = themed(R.style.Theme_MYtube);
         TypedArray theme = themed.obtainStyledAttributes(new int[] {R.attr.textAppearanceButton});
         int appearance = theme.getResourceId(0, 0);
         theme.recycle();
@@ -117,12 +117,12 @@ public class MobileThemeTest {
     @Test
     @Config(qualifiers = "night")
     public void pureBlackBlackensThePageAndKeepsRaisedSurfacesApart() {
-        Context dark = themed(R.style.Theme_NewTube);
+        Context dark = themed(R.style.Theme_MYtube);
         assertEquals(0xFF0F0F0F, ThemeMode.color(dark, R.attr.newtubeColorBackground));
         assertEquals(0xFF1E1E1E, ThemeMode.color(dark, R.attr.newtubeColorSurface));
 
-        Context black = themed(R.style.Theme_NewTube);
-        black.getTheme().applyStyle(R.style.ThemeOverlay_NewTube_PureBlack, true);
+        Context black = themed(R.style.Theme_MYtube);
+        black.getTheme().applyStyle(R.style.ThemeOverlay_MYtube_PureBlack, true);
         assertEquals(0xFF000000, ThemeMode.color(black, R.attr.newtubeColorBackground));
         assertEquals(0xFF000000, ThemeMode.color(black, R.attr.newtubeColorNavigationBar));
         assertEquals(0xFF000000, ThemeMode.color(black, R.attr.newtubeColorField));
@@ -144,13 +144,13 @@ public class MobileThemeTest {
         Context app = RuntimeEnvironment.getApplication();
         try {
             ThemeMode.setPureBlack(app, true);
-            Context screen = themed(R.style.Theme_NewTube);
+            Context screen = themed(R.style.Theme_MYtube);
             ThemeMode.applyPalette(screen);
             assertEquals(0xFF000000, ThemeMode.color(screen, R.attr.newtubeColorBackground));
             assertEquals(ThemeMode.LOOK_PURE_BLACK | Configuration.UI_MODE_NIGHT_YES, ThemeMode.currentLook(screen));
 
             ThemeMode.setPureBlack(app, false);
-            Context next = themed(R.style.Theme_NewTube);
+            Context next = themed(R.style.Theme_MYtube);
             ThemeMode.applyPalette(next);
             assertEquals(0xFF0F0F0F, ThemeMode.color(next, R.attr.newtubeColorBackground));
             assertEquals(Configuration.UI_MODE_NIGHT_YES, ThemeMode.currentLook(next));
@@ -166,7 +166,7 @@ public class MobileThemeTest {
         Context app = RuntimeEnvironment.getApplication();
         try {
             ThemeMode.setPureBlack(app, true);
-            Context screen = themed(R.style.Theme_NewTube);
+            Context screen = themed(R.style.Theme_MYtube);
             ThemeMode.applyPalette(screen);
             assertEquals(0xFFFFFFFF, ThemeMode.color(screen, R.attr.newtubeColorBackground));
             assertEquals(Configuration.UI_MODE_NIGHT_NO, ThemeMode.currentLook(screen));
@@ -187,7 +187,7 @@ public class MobileThemeTest {
     @Config(qualifiers = "night")
     public void rebuiltThemesFollowTheSwitchEachWay() {
         Context app = RuntimeEnvironment.getApplication();
-        java.util.List<Integer> styles = java.util.Collections.singletonList(R.style.Theme_NewTube_Player);
+        java.util.List<Integer> styles = java.util.Collections.singletonList(R.style.Theme_MYtube_Player);
         boolean[] flips = {true, false, true, false, true};
         for (boolean black : flips) {
             android.content.res.Resources.Theme theme = ThemeMode.buildTheme(app.getResources(), null, styles, black);

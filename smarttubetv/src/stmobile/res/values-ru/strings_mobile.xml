@@ -137,8 +137,8 @@
     <string name="mobile_signin_step1_title">Нажмите «Продолжить с Google»</string>
     <string name="mobile_signin_step1_caption">Страница входа Google откроется прямо здесь.</string>
     <string name="mobile_signin_step2_title">Выберите аккаунт и разрешите доступ</string>
-    <string name="mobile_signin_step2_caption">Страница может упоминать ТВ или другое устройство — это нормально: NewTube выполняет вход так же, как это делает ТВ, поэтому ваш пароль никогда не попадает в приложение.</string>
-    <string name="mobile_signin_step3_title">Вернитесь в NewTube</string>
+    <string name="mobile_signin_step2_caption">Страница может упоминать ТВ или другое устройство — это нормально: MYtube выполняет вход так же, как это делает ТВ, поэтому ваш пароль никогда не попадает в приложение.</string>
+    <string name="mobile_signin_step3_title">Вернитесь в MYtube</string>
     <string name="mobile_signin_step3_caption">Вход завершается сам — больше ничего делать не нужно.</string>
     <string name="mobile_signin_code_label">Google покажет этот код — проверьте, что он совпадает:</string>
     <string name="mobile_signin_copy_hint">Нажмите на код, чтобы скопировать его</string>

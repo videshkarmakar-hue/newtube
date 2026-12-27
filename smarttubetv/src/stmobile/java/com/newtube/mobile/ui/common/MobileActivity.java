@@ -247,7 +247,7 @@ public abstract class MobileActivity extends MotherActivity {
      * (App.Theme.Leanback.*), which sets {@code android:windowFullscreen=true} +
      * {@code windowTranslucentNavigation=true} on EVERY window - that theme-level fullscreen flag
      * is what kept hiding the status bar on mobile no matter what the runtime calls requested.
-     * Mobile screens use Theme.NewTube (Material, normal system bars) from the manifest.
+     * Mobile screens use Theme.MYtube (Material, normal system bars) from the manifest.
      */
     @Override
     protected void initTheme() {

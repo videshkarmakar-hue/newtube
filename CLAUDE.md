@@ -1,8 +1,9 @@
-# NewTube — Claude Code context
+# MYtube — Claude Code context
 
-NewTube is a **phone-only fork of SmartTube** ("SmartTube for phones"): package
-`io.github.aleixrodriala.arc` (brand-neutral so a rename never touches the
-package; "arc" = the arch-"n" launcher mark), single product flavor `stmobile`,
+MYtube is a **phone-only fork of SmartTube** ("SmartTube for phones"): package
+`com.videshkarmakar.mytube` (renamed from `io.github.aleixrodriala.arc` in 1.17.4 — a
+package-ID change is a fresh install; internal Java packages keep their names),
+single product flavor `stmobile`,
 touch UI in
 `smarttubetv/src/stmobile/`, playback on **androidx.media3 1.10.1** (Cronet media
 path). The TV flavors and the vendored ExoPlayer fork were deleted in the
@@ -18,7 +19,7 @@ screen in `ui/settings/`: a new setting is a row there (design and per-row audit
 `docs/settings/`), never a row in the TV `*SettingsPresenter`s, which Settings no longer opens. GTM: `docs/gtm/` is the archived July plan (its copy breaks the current rules); the live launch plan lives outside the repo.
 
 ## Repos & commit order
-- Main: `origin` = github.com/aleixrodriala/newtube, branch `main`.
+- Main: `origin` = github.com/videshkarmakar-hue/newtube, branch `main`.
 - Submodules `MediaServiceCore` and `SharedModules` are **our forks**:
   `origin` = aleixrodriala/<name> (HTTPS — SSH keys are not set up on this
   Mac), `upstream` = yuliskov/<name>, branch `master`. Commit INSIDE the
@@ -31,7 +32,7 @@ screen in `ui/settings/`: a new setting is a row there (design and per-row audit
 ```
 ANDROID_HOME=<sdk> ./gradlew :smarttubetv:assembleStmobileDebug   # verification builds
 ANDROID_HOME=<sdk> ./gradlew :smarttubetv:assembleStmobileRelease # distribution
-# -> smarttubetv/build/outputs/apk/stmobile/<type>/NewTube_<ver>_<abi>.apk
+# -> smarttubetv/build/outputs/apk/stmobile/<type>/MYtube_<ver>_<abi>.apk
 ```
 On an x86_64 emulator add `-PemulatorAbi` (native Cronet/J2V8; without it every
 CPU-bound timing runs through ARM translation — see HANDOFF §29).

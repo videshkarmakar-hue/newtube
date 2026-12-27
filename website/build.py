@@ -84,7 +84,7 @@ def release_ctx(lang, rel):
     for abi in ABIS:
         key = abi.replace("-", "_")
         ctx["apk_url_" + key], ctx["apk_size_" + key] = RELEASES_URL, ""
-        ctx["apk_name_" + key] = "NewTube_&lt;version&gt;_%s.apk" % abi
+        ctx["apk_name_" + key] = "MYtube_&lt;version&gt;_%s.apk" % abi
     if not rel:
         return ctx
     d = datetime.strptime(rel["date"][:10], "%Y-%m-%d")
@@ -132,8 +132,8 @@ def json_ld(lang, strings):
     data = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "NewTube",
-        "alternateName": "NewTube for Android",
+        "name": "MYtube",
+        "alternateName": "MYtube for Android",
         "description": strings["ld_description"],
         "inLanguage": lang,
         "applicationCategory": "MultimediaApplication",
@@ -141,14 +141,14 @@ def json_ld(lang, strings):
         "operatingSystem": "Android 7.0 or newer",
         "softwareRequirements": "Android 7.0 or newer; no Google Play Services needed",
         "url": SITE + page_path(lang, "index"),
-        "downloadUrl": "https://github.com/aleixrodriala/newtube/releases/latest",
-        "codeRepository": "https://github.com/aleixrodriala/newtube",
+        "downloadUrl": "https://github.com/videshkarmakar-hue/newtube/releases/latest",
+        "codeRepository": "https://github.com/videshkarmakar-hue/newtube",
         "image": SITE + "/assets/icon-512.png",
         "screenshot": [SITE + "/assets/screens/watch-720.webp", SITE + "/assets/screens/downloads-720.webp"],
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "author": {"@type": "Person", "name": "aleixrodriala", "url": "https://github.com/aleixrodriala"},
+        "author": {"@type": "Person", "name": "videshkarmakar-hue", "url": "https://github.com/videshkarmakar-hue"},
         "isBasedOn": {
             "@type": "SoftwareApplication",
             "name": "SmartTube",

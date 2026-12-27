@@ -136,8 +136,8 @@
     <string name="mobile_signin_step1_title">Clique em \"Continuar com Google\"</string>
     <string name="mobile_signin_step1_caption">A página de login do Google abre aqui.</string>
     <string name="mobile_signin_step2_title">Selecione sua conta e permita o acesso</string>
-    <string name="mobile_signin_step2_caption">A página pode mencionar uma TV ou outro dispositivo — isso é normal: o NewTube faz login da mesma forma que uma TV, então sua senha nunca chega ao aplicativo.</string>
-    <string name="mobile_signin_step3_title">Voltar ao NewTube</string>
+    <string name="mobile_signin_step2_caption">A página pode mencionar uma TV ou outro dispositivo — isso é normal: o MYtube faz login da mesma forma que uma TV, então sua senha nunca chega ao aplicativo.</string>
+    <string name="mobile_signin_step3_title">Voltar ao MYtube</string>
     <string name="mobile_signin_step3_caption">O login termina automaticamente - não é necessário fazer mais nada.</string>
     <string name="mobile_signin_code_label">O Google exibirá este código — verifique se ele corresponde:</string>
     <string name="mobile_signin_copy_hint">Clique no código para copiar</string>

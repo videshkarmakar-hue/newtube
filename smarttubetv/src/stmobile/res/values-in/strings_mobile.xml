@@ -132,8 +132,8 @@
     <string name="mobile_signin_step1_title">Ketuk \"Lanjutkan dengan Google\"</string>
     <string name="mobile_signin_step1_caption">Halaman login Google muncul di sini.</string>
     <string name="mobile_signin_step2_title">Pilih akun Anda dan izinkan akses</string>
-    <string name="mobile_signin_step2_caption">Halaman mungkin akan sebutkan TV atau perangkat lain — itu normal: NewTube login sama seperti TV, agar sandi Anda tetap aman.</string>
-    <string name="mobile_signin_step3_title">Kembali ke NewTube</string>
+    <string name="mobile_signin_step2_caption">Halaman mungkin akan sebutkan TV atau perangkat lain — itu normal: MYtube login sama seperti TV, agar sandi Anda tetap aman.</string>
+    <string name="mobile_signin_step3_title">Kembali ke MYtube</string>
     <string name="mobile_signin_step3_caption">Login akan segera selesai — harap tunggu.</string>
     <string name="mobile_signin_code_label">Google akan tampilkan kode ini — pastikan sama:</string>
     <string name="mobile_signin_copy_hint">Ketuk kode untuk menyalin</string>

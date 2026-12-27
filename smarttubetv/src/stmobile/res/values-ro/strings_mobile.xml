@@ -136,8 +136,8 @@
     <string name="mobile_signin_step1_title">Atinge „Continuă cu Google”</string>
     <string name="mobile_signin_step1_caption">Pagina de autentificare Google se deschide chiar aici.</string>
     <string name="mobile_signin_step2_title">Alege contul și acordă accesul</string>
-    <string name="mobile_signin_step2_caption">Este posibil ca pagina să menționeze un televizor sau un alt dispozitiv — este ceva normal: NewTube se autentifică la fel ca un televizor, așa că parola ta nu ajunge niciodată în aplicație.</string>
-    <string name="mobile_signin_step3_title">Întoarce-te pe NewTube</string>
+    <string name="mobile_signin_step2_caption">Este posibil ca pagina să menționeze un televizor sau un alt dispozitiv — este ceva normal: MYtube se autentifică la fel ca un televizor, așa că parola ta nu ajunge niciodată în aplicație.</string>
+    <string name="mobile_signin_step3_title">Întoarce-te pe MYtube</string>
     <string name="mobile_signin_step3_caption">Autentificarea se finalizează automat — nu mai trebuie să faci nimic.</string>
     <string name="mobile_signin_code_label">Google va afișa acest cod — verifică dacă se potrivește:</string>
     <string name="mobile_signin_copy_hint">Atinge codul pentru a-l copia</string>

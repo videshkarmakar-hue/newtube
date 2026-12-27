@@ -130,8 +130,8 @@
     <string name="mobile_signin_step1_title">点按“使用 Google 继续”</string>
     <string name="mobile_signin_step1_caption">Google 的登录页面就在这里打开。</string>
     <string name="mobile_signin_step2_title">选择你的账号并允许访问</string>
-    <string name="mobile_signin_step2_caption">页面可能会提到电视或其他设备 — 这是正常的：NewTube 以电视相同的方式登录，所以你的密码永远不会接触 App。</string>
-    <string name="mobile_signin_step3_title">回到 NewTube</string>
+    <string name="mobile_signin_step2_caption">页面可能会提到电视或其他设备 — 这是正常的：MYtube 以电视相同的方式登录，所以你的密码永远不会接触 App。</string>
+    <string name="mobile_signin_step3_title">回到 MYtube</string>
     <string name="mobile_signin_step3_caption">登录会自行完成 — 无需做其他事情。</string>
     <string name="mobile_signin_code_label">Google 会显示此代码 — 检查是否一致：</string>
     <string name="mobile_signin_copy_hint">点按代码以复制</string>
