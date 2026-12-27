@@ -330,7 +330,7 @@ public final class AppUpdateManager {
 
     /**
      * The APK asset for this device: exact ABI first (the renamed release files carry it, e.g.
-     * {@code NewTube_1.17.3_arm64-v8a.apk}), then the universal APK, then any APK at all.
+     * {@code MYtube_1.17.3_arm64-v8a.apk}), then the universal APK, then any APK at all.
      */
     public static Asset pickAsset(List<Asset> assets, String[] supportedAbis) {
         if (assets == null || assets.isEmpty()) {
@@ -458,7 +458,7 @@ public final class AppUpdateManager {
         connection.setConnectTimeout(15_000);
         connection.setReadTimeout(30_000);
         connection.setRequestProperty("Accept", "application/vnd.github+json");
-        connection.setRequestProperty("User-Agent", "NewTube-AppUpdate");
+        connection.setRequestProperty("User-Agent", "MYtube-AppUpdate");
         try {
             int code = connection.getResponseCode();
             InputStream stream = code >= 200 && code < 300
@@ -490,7 +490,7 @@ public final class AppUpdateManager {
         HttpURLConnection connection = (HttpURLConnection) new URL(state.apkUrl).openConnection();
         connection.setConnectTimeout(15_000);
         connection.setReadTimeout(60_000);
-        connection.setRequestProperty("User-Agent", "NewTube-AppUpdate");
+        connection.setRequestProperty("User-Agent", "MYtube-AppUpdate");
         try {
             int code = connection.getResponseCode();
             if (code < 200 || code >= 300) {

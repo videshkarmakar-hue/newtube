@@ -54,13 +54,14 @@ or other personal identifiers:
 Each of these can be turned off in Settings. They are operated by their
 respective projects under their own privacy policies, not by MYtube.
 
-## 5. No update checks
+## 5. Update checks
 
-MYtube does not check for a newer version and contains no in-app updater: the
-app makes no request to GitHub or anywhere else to look for updates. You update
-by installing a newer APK over the old one yourself (from GitHub releases or
-via Obtainium), or, if you installed through F-Droid/IzzyOnDroid, that store
-updates it for you.
+MYtube checks this project's GitHub releases (Settings → App Update, and on
+open, throttled) to see whether a newer version exists, and can download its
+APK asset in-app. The check sends no personal data and no account information —
+only the app's own version, in the request itself — and the GitHub release
+page is never opened. On F-Droid/IzzyOnDroid builds the store updates the app
+instead.
 
 ## 6. No profiling, no advertising, no monetization
 
