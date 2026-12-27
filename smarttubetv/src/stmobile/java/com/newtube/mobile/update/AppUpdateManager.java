@@ -1,15 +1,27 @@
 package com.newtube.mobile.update;
 
+import android.Manifest;
+import android.app.Activity;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.util.Log;
 
+import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+
+import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.newtube.mobile.ui.update.MobileUpdateActivity;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -46,7 +58,18 @@ public final class AppUpdateManager {
             "https://api.github.com/repos/" + REPO + "/releases/latest";
 
     private static final String PREFS = "app_update";
-    private static final long AUTO_CHECK_INTERVAL_MS = 6L * 60 * 60 * 1000L;
+    private static final String TAG = "AppUpdateManager";
+    private static final String CHANNEL_ID = "app_updates";
+    private static final int NOTIFICATION_ID = 8801;
+    private static final int NOTIFICATION_PERMISSION_REQUEST = 8802;
+    /**
+     * In-process re-check throttle (warm resumes). Cold starts always force a fresh check -
+     * see MobileMainApplication - so an "up to date" verdict from before a release was
+     * published can never hide that release for hours (1.17.6 regression: 6 h here meant
+     * the on-open check silently served the cached UP_TO_DATE state and only Settings ->
+     * Check now found the new version).
+     */
+    private static final long AUTO_CHECK_INTERVAL_MS = 30L * 60 * 1000L;
 
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
     private static final Object LOCK = new Object();
@@ -154,6 +177,14 @@ public final class AppUpdateManager {
         if (checking && status != Status.AVAILABLE && status != Status.NO_DIRECT_DOWNLOAD) {
             status = Status.CHECKING;
         }
+        // The user may have installed the update while this verdict sat in prefs (possibly
+        // discovered offline-preserved, see checkAsync). A verdict whose version is no
+        // longer newer than the running app is settled history, not a pending update -
+        // otherwise the forced prompt would loop over an already-current install.
+        if ((status == Status.AVAILABLE || status == Status.NO_DIRECT_DOWNLOAD)
+                && !isNewer(prefs.getString("latest_version", ""), currentVersion(context))) {
+            status = Status.UP_TO_DATE;
+        }
         return new State(status,
                 prefs.getString("latest_version", ""),
                 prefs.getString("release_name", ""),
@@ -171,16 +202,25 @@ public final class AppUpdateManager {
     }
 
     /**
-     * Checks the latest release in the background. Automatic checks are throttled to once per
-     * {@link #AUTO_CHECK_INTERVAL_MS} - except states that settle nothing (unknown, error, and
-     * "no direct download", whose release may gain its APK at any moment), which re-check on
-     * every open. {@code onDone} (nullable) runs on the main thread with the new state.
+     * Checks the latest release in the background. Automatic (non-forced) checks are
+     * throttled to once per {@link #AUTO_CHECK_INTERVAL_MS} for settled states (up to date,
+     * available, error); unknown and "no direct download" re-check on every call. Cold
+     * starts pass {@code force=true}, so a new release is still found on the very next app
+     * open. {@code onDone} (nullable) runs on the main thread with the new state.
      */
     public static void checkAsync(Context context, boolean force, Consumer<State> onDone) {
         Context app = context.getApplicationContext();
         State current = state(app);
+        // A cached AVAILABLE verdict (e.g. the check landed while no listener was up)
+        // still gets its notification; deduped per version inside. Always called (not only
+        // when forced) so a verdict state() downgraded to UP_TO_DATE after an install also
+        // cancels the now-stale notification.
+        updateNotification(app, current);
         long now = System.currentTimeMillis();
-        boolean settled = current.status == Status.UP_TO_DATE || current.status == Status.AVAILABLE;
+        // ERROR settles too: an unsettled error re-checked on every resume and hammered the
+        // GitHub API into its rate limit. Cold starts force regardless, so freshness is kept.
+        boolean settled = current.status == Status.UP_TO_DATE || current.status == Status.AVAILABLE
+                || current.status == Status.ERROR;
         boolean throttled = !force && settled && current.lastCheckedAt > 0
                 && now - current.lastCheckedAt < AUTO_CHECK_INTERVAL_MS;
         if (throttled) {
@@ -205,14 +245,26 @@ public final class AppUpdateManager {
                 String json = fetchLatestReleaseJson();
                 result = parseRelease(json, currentVersion(app), Build.SUPPORTED_ABIS);
             } catch (Exception e) {
-                result = new State(Status.ERROR, current.latestVersion, current.releaseName,
-                        current.notes, current.apkName, current.apkUrl, current.apkSize,
-                        current.lastCheckedAt, false);
+                // A failed check (offline, GitHub rate limit, ...) must NEVER downgrade a
+                // known verdict: overwriting AVAILABLE with ERROR unblocked the forced
+                // prompt on the 1.17.6 rollout. Keep the previous AVAILABLE /
+                // NO_DIRECT_DOWNLOAD state intact; only a previously-unsettled device
+                // falls back to ERROR.
+                Log.w(TAG, "check failed, keeping " + current.status + ": " + e);
+                result = current.hasForcedUpdate()
+                        || current.status == Status.NO_DIRECT_DOWNLOAD
+                        ? current.withChecking(false)
+                        : new State(Status.ERROR, current.latestVersion, current.releaseName,
+                                current.notes, current.apkName, current.apkUrl, current.apkSize,
+                                current.lastCheckedAt, false);
             }
             result = new State(result.status, result.latestVersion, result.releaseName,
                     result.notes, result.apkName, result.apkUrl, result.apkSize,
                     System.currentTimeMillis(), false);
             save(app, result);
+            Log.i(TAG, "check done status=" + result.status + " latest=" + result.latestVersion
+                    + " current=" + currentVersion(app));
+            updateNotification(app, result);
 
             List<Consumer<State>> waiting;
             synchronized (LOCK) {
@@ -274,6 +326,104 @@ public final class AppUpdateManager {
         intent.setDataAndType(uri, "application/vnd.android.package-archive");
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
+    }
+
+    /**
+     * Asks for POST_NOTIFICATIONS once (Android 13+); before that the permission does not
+     * exist and notifications only need the channel. Called from Home's first resume and
+     * from the update screen - never repeatedly.
+     */
+    public static void requestNotificationPermissionIfNeeded(Activity activity) {
+        if (activity == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return;
+        }
+        if (ContextCompat.checkSelfPermission(activity, Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        SharedPreferences prefs = prefs(activity);
+        if (prefs.getBoolean("notif_permission_asked", false)) {
+            return;
+        }
+        prefs.edit().putBoolean("notif_permission_asked", true).apply();
+        activity.requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS},
+                NOTIFICATION_PERMISSION_REQUEST);
+    }
+
+    private static boolean canPostNotifications(Context context) {
+        NotificationManager manager =
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null || !manager.areNotificationsEnabled()) {
+            return false;
+        }
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                        == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /**
+     * Push-style heads-up when a newer release with a direct APK is known: posted once per
+     * version (the forced in-app prompt is the primary surface while the app is open; this
+     * covers checks that land while the user is elsewhere). Tapping opens the App Update
+     * screen - never a web page. Cancelled as soon as the state is no longer AVAILABLE.
+     */
+    private static void updateNotification(Context context, State state) {
+        NotificationManager manager =
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null) {
+            return;
+        }
+        SharedPreferences prefs = prefs(context);
+        if (!state.hasForcedUpdate()) {
+            // Unconditional: an older build's notification can outlive the pref that
+            // deduped it (an ERROR verdict used to clear the pref without cancelling).
+            manager.cancel(NOTIFICATION_ID);
+            if (prefs.getString("notified_version", "").length() > 0) {
+                prefs.edit().remove("notified_version").apply();
+            }
+            return;
+        }
+        if (state.latestVersion.equals(prefs.getString("notified_version", ""))) {
+            return; // already pushed for this version
+        }
+        if (!canPostNotifications(context)) {
+            Log.i(TAG, "update " + state.latestVersion + " available but notifications not allowed");
+            return;
+        }
+        ensureNotificationChannel(context, manager);
+        Intent intent = new Intent(context, MobileUpdateActivity.class)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent contentIntent = PendingIntent.getActivity(context, NOTIFICATION_ID, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        androidx.core.app.NotificationCompat.Builder builder =
+                new NotificationCompat.Builder(context, CHANNEL_ID)
+                        .setSmallIcon(R.drawable.ic_settings_update)
+                        .setContentTitle(context.getString(
+                                R.string.mobile_settings_update_available, state.latestVersion))
+                        .setContentText(context.getString(
+                                R.string.mobile_settings_update_notification_text))
+                        .setStyle(new NotificationCompat.BigTextStyle().bigText(context.getString(
+                                R.string.mobile_settings_update_notification_text)))
+                        .setContentIntent(contentIntent)
+                        .setAutoCancel(true)
+                        .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                        .setCategory(NotificationCompat.CATEGORY_STATUS)
+                        .setPriority(NotificationCompat.PRIORITY_HIGH);
+        manager.notify(NOTIFICATION_ID, builder.build());
+        prefs.edit().putString("notified_version", state.latestVersion).apply();
+        Log.i(TAG, "posted update notification for " + state.latestVersion);
+    }
+
+    private static void ensureNotificationChannel(Context context, NotificationManager manager) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
+                    context.getString(R.string.mobile_settings_update_channel_name),
+                    NotificationManager.IMPORTANCE_HIGH);
+            channel.setDescription(context.getString(
+                    R.string.mobile_settings_update_channel_desc));
+            manager.createNotificationChannel(channel);
+        }
     }
 
     // ---------------------------------------------------------------------------------------------

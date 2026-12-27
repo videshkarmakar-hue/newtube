@@ -102,7 +102,10 @@ public class MobileUpdateActivity extends MobileActivity {
 
         AppUpdateManager.setListener(this::render);
         render(AppUpdateManager.state(this));
-        AppUpdateManager.checkAsync(this, false, this::render);
+        // Opening this screen (Settings row or notification tap) always re-checks fresh:
+        // a throttled verdict here would show a stale "up to date" over a known update.
+        AppUpdateManager.checkAsync(this, true, this::render);
+        AppUpdateManager.requestNotificationPermissionIfNeeded(this);
     }
 
     @Override

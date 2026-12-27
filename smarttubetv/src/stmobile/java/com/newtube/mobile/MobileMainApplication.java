@@ -184,10 +184,14 @@ public class MobileMainApplication extends MainApplication {
         NetworkDiagnostics.start(this);
 
         // APP UPDATE (mobile-only): automatic check against this project's GitHub releases
-        // (videshkarmakar-hue/newtube), throttled inside AppUpdateManager. A newer release
-        // surfaces as the non-dismissable prompt on Home and in Settings > App Update, and
-        // its APK is downloaded and installed in-app - never via a web page.
-        com.newtube.mobile.update.AppUpdateManager.checkAsync(this, false, null);
+        // (videshkarmakar-hue/newtube). Forced on every cold start: the in-process throttle
+        // only governs warm resumes, so a cached "up to date" from before a release was
+        // published can never hide that release (the 1.17.6 bug - with a 6 h throttle the
+        // on-open check silently served the stale verdict and only Settings > Check now
+        // found the update). A newer release surfaces as the non-dismissable prompt on
+        // Home, a heads-up notification, and in Settings > App Update, and its APK is
+        // downloaded and installed in-app - never via a web page.
+        com.newtube.mobile.update.AppUpdateManager.checkAsync(this, true, null);
 
         // CAPTION DEFAULT MIGRATION (mobile-only, one-shot): the default caption look changed
         // from the TV yellow-on-semi preset to the official app's white-on-semi. The style index

@@ -1874,6 +1874,10 @@ public class MobileBrowseActivity extends MobileActivity
                 maybeShowAppUpdate();
             }
         });
+        // Warm re-open: re-check when the in-process throttle (30 min) has expired, so a
+        // long-lived process still picks up a release published after its cold-start check.
+        AppUpdateManager.checkAsync(this, false, null);
+        AppUpdateManager.requestNotificationPermissionIfNeeded(this);
         maybeShowAppUpdate();
     }
 
