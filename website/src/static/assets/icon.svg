@@ -2,13 +2,13 @@
   <defs>
     <clipPath id="m"><rect x="0" y="0" width="108" height="108" rx="26"/></clipPath>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FF7A29"/>
-      <stop offset="0.55" stop-color="#F43F5E"/>
-      <stop offset="1" stop-color="#E91E63"/>
+      <stop offset="0" stop-color="#98D0A3"/>
+      <stop offset="0.55" stop-color="#8FF1B8"/>
+      <stop offset="1" stop-color="#6AB5A0"/>
     </linearGradient>
   </defs>
   <g clip-path="url(#m)">
-    <path fill="#000000" d="M0,0h108v108h-108z"/>
+    <path fill="#0E0D1B" d="M0,0h108v108h-108z"/>
     <path fill="url(#g)" stroke="url(#g)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"
       d="M42,32 L78,54 L42,76 Z"/>
     <path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"
