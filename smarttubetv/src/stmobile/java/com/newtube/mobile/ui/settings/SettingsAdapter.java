@@ -95,6 +95,8 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 return new UpdateActionHolder(inflater.inflate(R.layout.item_mobile_settings_update_action, parent, false));
             case SettingsRow.KIND_ABOUT:
                 return new AboutHolder(inflater.inflate(R.layout.item_mobile_settings_about, parent, false));
+            case SettingsRow.KIND_DEVELOPER:
+                return new RecyclerView.ViewHolder(inflater.inflate(R.layout.item_mobile_settings_developer, parent, false)) {};
             default:
                 return new RowHolder(inflater.inflate(R.layout.item_mobile_settings_row, parent, false));
         }

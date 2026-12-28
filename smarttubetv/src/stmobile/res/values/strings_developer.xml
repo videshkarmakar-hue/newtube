@@ -1,0 +1,36 @@
+﻿<resources>
+    <!-- Developer Credits (Settings > top). Minimalist, static info screen. -->
+    <string name="mobile_settings_group_developer">Developer</string>
+    <string name="mobile_settings_developer">Developer Credits</string>
+    <string name="mobile_settings_developer_summary">Designed, developed &amp; maintained by Videsh Karmakar</string>
+
+    <string name="mobile_developer_heading">DEVELOPER CREDITS</string>
+    <string name="mobile_developer_role_label">DESIGNED, DEVELOPED &amp; MAINTAINED BY</string>
+    <string name="mobile_developer_name">Videsh Karmakar</string>
+    <string name="mobile_developer_title">Independent Software Developer \u00b7 Founder \u00b7 Creative Designer</string>
+
+    <string name="mobile_developer_about_title">ABOUT THE DEVELOPER</string>
+    <string name="mobile_developer_about">Behind every great application is a vision, a passion for innovation, and a commitment to transforming ideas into meaningful digital experiences.\n\nVidesh Karmakar is an independent software developer passionate about technology, software engineering, creative design, and modern digital innovation.\n\nWith a strong interest in developing useful, accessible, and user-friendly software, every project is approached with a focus on creativity, functionality, performance, and attention to detail.\n\nThe philosophy is simple: technology should not only be powerful but also intuitive, visually appealing, and accessible to everyone.</string>
+
+    <string name="mobile_developer_philosophy_title">DEVELOPMENT PHILOSOPHY</string>
+    <string name="mobile_developer_philosophy">Every aspect of this application is developed with the intention of delivering a polished and enjoyable user experience.\n\nThe development approach emphasizes:\n\n\u2022 Innovation &amp; Creativity: Transforming original ideas into practical digital solutions.\n\n\u2022 Modern UI/UX Design: Creating clean, intuitive, elegant, and user-friendly interfaces.\n\n\u2022 Performance &amp; Optimization: Prioritizing smooth operation, responsiveness, and efficient resource utilization.\n\n\u2022 Quality &amp; Reliability: Focusing on stability, compatibility, and consistent functionality.\n\n\u2022 Continuous Improvement: Refining existing features, resolving issues, and introducing meaningful enhancements.\n\n\u2022 User Experience: Keeping simplicity, accessibility, and usability at the heart of development.</string>
+
+    <string name="mobile_developer_vision_title">PROJECT VISION &amp; COMMITMENT</string>
+    <string name="mobile_developer_vision">This application represents dedication, independent creativity, technical exploration, and countless efforts toward building a better digital experience.\n\nFrom the initial concept to the final implementation, the objective is to create software that delivers genuine value to its users.\n\nDevelopment is an ongoing journey. With every update, the commitment remains to improve functionality, enhance performance, refine the interface, and introduce new possibilities.\n\nUser feedback, suggestions, and support play an important role in shaping the future direction of this project.</string>
+
+    <string name="mobile_developer_message_title">A PERSONAL MESSAGE FROM THE DEVELOPER</string>
+    <string name="mobile_developer_message">Hello and welcome!\n\nFirst of all, thank you for choosing this application and becoming a part of its journey.\n\nEvery application begins with a simple idea, but turning that idea into reality requires dedication, patience, creativity, continuous learning, and a genuine passion for development.\n\nI sincerely appreciate every user who takes the time to explore this application, use its features, share feedback, and support its development.\n\nYour trust and encouragement motivate me to keep learning, creating, improving, and delivering better experiences through technology.\n\nI hope this application makes your digital experience more convenient, enjoyable, and meaningful.\n\nThank you for being here. Your support means a lot!\n\nKeep Exploring. Keep Creating. Keep Innovating.</string>
+
+    <string name="mobile_developer_info_title">OFFICIAL DEVELOPER INFORMATION</string>
+    <string name="mobile_developer_info_name_label">Developer Name</string>
+    <string name="mobile_developer_info_name_value">Videsh Karmakar</string>
+    <string name="mobile_developer_info_identity_label">Professional Identity</string>
+    <string name="mobile_developer_info_identity_value">Independent Software Developer</string>
+    <string name="mobile_developer_info_specialization_label">Specialization</string>
+    <string name="mobile_developer_info_specialization_value">Software Development \u00b7 UI/UX Design \u00b7 Digital Innovation</string>
+    <string name="mobile_developer_info_responsibilities_label">Responsibilities</string>
+    <string name="mobile_developer_info_responsibilities_value">Concept \u00b7 Planning \u00b7 Design \u00b7 Development \u00b7 Testing \u00b7 Optimization \u00b7 Maintenance</string>
+
+    <string name="mobile_developer_footer">CRAFTED WITH PASSION. BUILT WITH PURPOSE. POWERED BY INNOVATION.</string>
+    <string name="mobile_developer_copyright">\u00a9 2026 Videsh Karmakar. All Rights Reserved.\n\nThank you for being part of this journey.</string>
+</resources>

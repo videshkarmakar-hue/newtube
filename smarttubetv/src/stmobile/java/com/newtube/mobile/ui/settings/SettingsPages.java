@@ -47,6 +47,7 @@ public final class SettingsPages {
     public static final String ADVANCED = "advanced";
     public static final String UPDATE = "update";
     public static final String ABOUT = "about";
+    public static final String DEVELOPER = "developer";
 
     /** A built page: its title and rows. */
     public static final class Page {
@@ -97,6 +98,8 @@ public final class SettingsPages {
                 return appUpdate(context);
             case ABOUT:
                 return about(context);
+            case DEVELOPER:
+                return developer(context);
             case ROOT:
             default:
                 return root(context);
@@ -105,6 +108,11 @@ public final class SettingsPages {
 
     private static Page root(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
+
+        // Developer Credits: pinned to the very top of Settings (user request).
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_developer)));
+        rows.add(SettingsRow.page(R.drawable.ic_settings_developer, context.getString(R.string.mobile_settings_developer),
+                context.getString(R.string.mobile_settings_developer_summary), DEVELOPER));
 
         Account account = MediaServiceManager.instance().getSelectedAccount();
         boolean signedIn = account != null && !account.isEmpty();
@@ -223,6 +231,13 @@ public final class SettingsPages {
         List<SettingsRow> rows = new ArrayList<>();
         rows.add(SettingsRow.aboutCard());
         return new Page(context.getString(R.string.mobile_settings_about), rows);
+    }
+
+    /** Developer Credits: a minimalist, static info page (photo + full credits). */
+    private static Page developer(Context context) {
+        List<SettingsRow> rows = new ArrayList<>();
+        rows.add(SettingsRow.developerCard());
+        return new Page(context.getString(R.string.mobile_settings_developer), rows);
     }
 
     /** The root row's one line: an available version, up-to-date, or the current version. */

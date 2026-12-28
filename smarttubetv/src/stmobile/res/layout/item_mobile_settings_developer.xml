@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Developer Credits page (Settings > Developer Credits): minimalist, scrollable, static.
+     Rendered as a single settings row card (KIND_DEVELOPER) by SettingsAdapter. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_settings_row_single"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/instrument_sans_semibold"
+        android:letterSpacing="0.12"
+        android:text="@string/mobile_developer_heading"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="11sp" />
+
+    <ImageView
+        android:id="@+id/mobile_developer_photo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/mobile_developer_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/mobile_developer_photo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/instrument_sans_semibold"
+        android:gravity="center"
+        android:letterSpacing="0.08"
+        android:text="@string/mobile_developer_role_label"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="11sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/wix_madefor_display_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/mobile_developer_name"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="24sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.35"
+        android:text="@string/mobile_developer_title"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="13sp" />
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="22dp"
+        android:background="@color/mobile_you_on_surface_variant" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:fontFamily="@font/wix_madefor_display_bold"
+        android:text="@string/mobile_developer_about_title"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:lineSpacingMultiplier="1.5"
+        android:text="@string/mobile_developer_about"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:fontFamily="@font/wix_madefor_display_bold"
+        android:text="@string/mobile_developer_philosophy_title"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:lineSpacingMultiplier="1.5"
+        android:text="@string/mobile_developer_philosophy"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:fontFamily="@font/wix_madefor_display_bold"
+        android:text="@string/mobile_developer_vision_title"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:lineSpacingMultiplier="1.5"
+        android:text="@string/mobile_developer_vision"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:fontFamily="@font/wix_madefor_display_bold"
+        android:text="@string/mobile_developer_message_title"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:lineSpacingMultiplier="1.5"
+        android:text="@string/mobile_developer_message"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:fontFamily="@font/wix_madefor_display_bold"
+        android:text="@string/mobile_developer_info_title"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/instrument_sans_semibold"
+        android:text="@string/mobile_developer_info_name_label"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:text="@string/mobile_developer_info_name_value"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/instrument_sans_semibold"
+        android:text="@string/mobile_developer_info_identity_label"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:text="@string/mobile_developer_info_identity_value"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/instrument_sans_semibold"
+        android:text="@string/mobile_developer_info_specialization_label"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:lineSpacingMultiplier="1.35"
+        android:text="@string/mobile_developer_info_specialization_value"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/instrument_sans_semibold"
+        android:text="@string/mobile_developer_info_responsibilities_label"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="13sp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:lineSpacingMultiplier="1.35"
+        android:text="@string/mobile_developer_info_responsibilities_value"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="14sp" />
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="24dp"
+        android:background="@color/mobile_you_on_surface_variant" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/instrument_sans_semibold"
+        android:gravity="center"
+        android:letterSpacing="0.05"
+        android:lineSpacingMultiplier="1.4"
+        android:text="@string/mobile_developer_footer"
+        android:textColor="@color/mobile_you_on_surface"
+        android:textSize="11sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/instrument_sans_regular"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.4"
+        android:text="@string/mobile_developer_copyright"
+        android:textColor="@color/mobile_you_on_surface_variant"
+        android:textSize="12sp" />
+
+</LinearLayout>

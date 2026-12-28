@@ -46,6 +46,8 @@ public final class SettingsRow {
     public static final int KIND_UPDATE_ACTION = 7;
     /** About MYtube: a single static info card (logo, version, description). */
     public static final int KIND_ABOUT = 8;
+    /** Developer Credits: a single static info card (photo + credits). */
+    public static final int KIND_DEVELOPER = 9;
 
     /** What a toggle or a choice does after it has been applied. */
     public interface Toggle {
@@ -167,6 +169,11 @@ public final class SettingsRow {
     /** About MYtube page content: one static card rendered by a dedicated layout. */
     public static SettingsRow aboutCard() {
         return new SettingsRow(KIND_ABOUT);
+    }
+
+    /** Developer Credits page content: one static card rendered by a dedicated layout. */
+    public static SettingsRow developerCard() {
+        return new SettingsRow(KIND_DEVELOPER);
     }
 
     public static SettingsRow toggle(CharSequence title, @Nullable CharSequence summary,
