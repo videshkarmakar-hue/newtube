@@ -109,10 +109,9 @@ public final class SettingsPages {
     private static Page root(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // Developer Credits: pinned to the very top of Settings (user request).
-        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_developer)));
-        rows.add(SettingsRow.page(R.drawable.ic_settings_developer, context.getString(R.string.mobile_settings_developer),
-                context.getString(R.string.mobile_settings_developer_summary), DEVELOPER));
+        // Developer Credits moved out of Settings (user request): it now lives as the top
+        // section of the You tab (MobileBrowseActivity You panel), which deep-links into
+        // the DEVELOPER page below. Nothing on this root links to it any more.
 
         Account account = MediaServiceManager.instance().getSelectedAccount();
         boolean signedIn = account != null && !account.isEmpty();

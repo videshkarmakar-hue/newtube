@@ -350,9 +350,9 @@
 
     </LinearLayout>
 
-    <!-- "You" tab: account card, personal library card, Explore label + card, Settings card.
-         Grouped card rows are inflated from item_mobile_you_card_row in
-         MobileBrowseActivity.rebuildYouRows(). -->
+    <!-- "You" tab: Developer card (top, always), account card, personal library card,
+         Pinned/Explore label + cards, Settings card. Grouped card rows are inflated from
+         item_mobile_you_card_row in MobileBrowseActivity.rebuildYouRows(). -->
     <ScrollView
         android:id="@+id/mobile_you_panel"
         android:layout_width="0dp"
@@ -374,12 +374,44 @@
             android:paddingEnd="16dp"
             android:paddingBottom="24dp">
 
+            <!-- Developer Credits card: always the first section of the You tab (moved here
+                 from the top of Settings). Static, like the Settings card at the bottom;
+                 tap deep-links into the Developer Credits page in Settings. -->
+            <TextView
+                android:id="@+id/mobile_you_developer_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/wix_madefor_display_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.02"
+                android:text="@string/mobile_settings_group_developer"
+                android:textColor="@color/mobile_you_secondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/mobile_you_developer_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_mobile_you_card"
+                android:clipToOutline="true"
+                android:orientation="vertical">
+
+                <include
+                    android:id="@+id/mobile_you_developer_row"
+                    layout="@layout/item_mobile_you_card_row" />
+
+            </LinearLayout>
+
             <!-- Sign in / account card. Tap = sign in when signed out, manage/switch accounts
                  when signed in. -->
             <LinearLayout
                 android:id="@+id/mobile_you_account_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
                 android:background="@drawable/bg_mobile_you_card"
                 android:clickable="true"
                 android:focusable="true"

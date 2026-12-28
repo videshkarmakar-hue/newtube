@@ -1037,6 +1037,20 @@ public class MobileBrowseActivity extends MobileActivity
     // ---------------------------------------------------------------------------------
 
     private void setupYouPanel() {
+        // Developer Credits card row (static, always the first section of the You page -
+        // moved here from the top of Settings). Tap deep-links into the Developer Credits
+        // page inside Settings, on top of the Settings top level like any other page.
+        View developerRow = findViewById(R.id.mobile_you_developer_row);
+        if (developerRow != null) {
+            ((ImageView) developerRow.findViewById(R.id.mobile_you_card_row_icon))
+                    .setImageResource(R.drawable.ic_settings_developer);
+            ((TextView) developerRow.findViewById(R.id.mobile_you_card_row_label))
+                    .setText(R.string.mobile_settings_developer);
+            developerRow.setOnClickListener(v -> startActivity(
+                    com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(
+                            this, com.newtube.mobile.ui.settings.SettingsPages.DEVELOPER)));
+        }
+
         // Account row: the one always-visible sign-in entry point (the other is the signed-out
         // Subscriptions/Playlists "Sign in" button). AccountsSheet routes: no stored accounts
         // -> device-code sign-in; otherwise the native switch/add/sign-out sheet (also when
