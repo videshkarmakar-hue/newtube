@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bento tile of the developer credit popup: 16dp corners, surface-container-high. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:attr/colorControlHighlight">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/mobile_you_surface_container_high" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</ripple>

@@ -7,6 +7,8 @@ import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -29,6 +31,7 @@ final class BrowseTopBar {
     private final TextView mTitle;
     private final View mBack;
     private final View mBadge;
+    private final ImageView mBadgeIcon;
     private final ConstraintLayout.LayoutParams mTitleParams;
     private final int mSubscreenInset;
     private final int mWordmarkGap;
@@ -37,6 +40,9 @@ final class BrowseTopBar {
         mTitle = activity.findViewById(R.id.mobile_title_bar);
         mBack = activity.findViewById(R.id.mobile_title_back);
         mBadge = activity.findViewById(R.id.mobile_title_badge);
+        mBadgeIcon = mBadge instanceof ViewGroup && ((ViewGroup) mBadge).getChildCount() > 0
+                && ((ViewGroup) mBadge).getChildAt(0) instanceof ImageView
+                ? (ImageView) ((ViewGroup) mBadge).getChildAt(0) : null;
         mTitleParams = (ConstraintLayout.LayoutParams) mTitle.getLayoutParams();
         mSubscreenInset = activity.getResources()
                 .getDimensionPixelSize(R.dimen.mobile_dialog_title_inset_with_back);
@@ -48,9 +54,19 @@ final class BrowseTopBar {
      * A tab shows the wordmark; a sub-screen shows the back arrow and {@code title} (the wordmark
      * text if the section came without one - the arrow is what matters).
      */
-    void show(boolean subScreen, CharSequence title) {
+    void show(boolean subScreen, CharSequence title, boolean homeAccent) {
         mBack.setVisibility(subScreen ? View.VISIBLE : View.GONE);
         mBadge.setVisibility(subScreen ? View.GONE : View.VISIBLE);
+        // Home design: green pill badge on the Home tab; the You design keeps the dark
+        // secondary-container pill on the other tabs.
+        Context badgeContext = mBadge.getContext();
+        mBadge.setBackgroundResource(homeAccent
+                ? R.drawable.bg_mobile_home_title_badge : R.drawable.bg_mobile_you_title_badge);
+        if (mBadgeIcon != null) {
+            mBadgeIcon.setImageTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(
+                    badgeContext, homeAccent ? R.color.mobile_you_on_secondary
+                            : R.color.mobile_you_on_secondary_container)));
+        }
 
         mTitleParams.startToEnd = subScreen ? R.id.mobile_title_back : R.id.mobile_title_badge;
         mTitleParams.setMarginStart(subScreen ? 0 : mWordmarkGap);
@@ -70,7 +86,7 @@ final class BrowseTopBar {
         }
     }
 
-    /** "MY" in on-surface ink, "tube" in the primary accent. */
+    /** "MY" in on-surface ink, "tube" in the green secondary accent. */
     private CharSequence buildWordmark() {
         Context context = mTitle.getContext();
         String name = context.getString(R.string.app_name);
@@ -84,7 +100,7 @@ final class BrowseTopBar {
                     0, split, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         if (split < name.length()) {
-            text.setSpan(new ForegroundColorSpan(ContextCompat.getColor(context, R.color.mobile_you_primary)),
+            text.setSpan(new ForegroundColorSpan(ContextCompat.getColor(context, R.color.mobile_you_secondary)),
                     split, name.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return text;

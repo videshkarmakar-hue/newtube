@@ -40,7 +40,7 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/mobile_back"
-            android:padding="12dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_mobile_back_arrow"
             android:tint="@color/mobile_you_on_surface" />
@@ -87,7 +87,7 @@
             android:padding="14dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_mobile_mic"
-            android:tint="@color/mobile_you_on_surface" />
+            android:tint="@color/mobile_you_on_secondary_container" />
 
     </LinearLayout>
 

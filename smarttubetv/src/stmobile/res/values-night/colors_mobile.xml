@@ -30,26 +30,41 @@
     <color name="mobile_color_background_scrim">#660F0F0F</color>
     <color name="mobile_color_navigation_bar">#0F0F0F</color>
 
-    <!-- MYtube You page / chrome palette (Material 3 tokens from the You design): dark values. -->
-    <color name="mobile_you_background">#0E0E0F</color>
-    <color name="mobile_you_surface_container_low">#131314</color>
-    <color name="mobile_you_surface_container">#1A191B</color>
-    <color name="mobile_you_surface_container_high">#201F21</color>
-    <color name="mobile_you_surface_container_highest">#262528</color>
+    <!-- MYtube You page / chrome palette (Material 3 tokens from the Spotlight design): dark
+         values. The dark mockups override the base palette with these Spotlight tokens. -->
+    <color name="mobile_you_background">#0E0F19</color>
+    <color name="mobile_you_surface_container_low">#141521</color>
+    <color name="mobile_you_surface_container">#1A1B25</color>
+    <color name="mobile_you_surface_container_high">#232431</color>
+    <color name="mobile_you_surface_container_highest">#2F303B</color>
     <color name="mobile_you_on_surface">#E7E4E8</color>
     <color name="mobile_you_on_surface_variant">#ACAAAD</color>
-    <color name="mobile_you_primary">#C6C5D0</color>
-    <color name="mobile_you_on_primary">#3F4048</color>
-    <color name="mobile_you_primary_container">#45464F</color>
-    <color name="mobile_you_on_primary_container">#D0CFDA</color>
-    <color name="mobile_you_outline_variant">#48474A</color>
-    <color name="mobile_you_divider">#4048474A</color>
+    <color name="mobile_you_primary">#C6C5D4</color>
+    <color name="mobile_you_on_primary">#0E0F19</color>
+    <color name="mobile_you_primary_container">#2F303B</color>
+    <color name="mobile_you_on_primary_container">#E2E1F0</color>
+    <color name="mobile_you_secondary">#91C195</color>
+    <color name="mobile_you_on_secondary">#0C2D14</color>
+    <color name="mobile_you_secondary_container">#234C2B</color>
+    <color name="mobile_you_on_secondary_container">#D0F5D3</color>
+    <color name="mobile_you_outline_variant">#454652</color>
+    <color name="mobile_you_divider">#40454652</color>
 
     <!-- First-run Greetings screen accent (mockup secondary override, dark side). -->
     <color name="mobile_greeting_accent">#91C195</color>
     <color name="mobile_greeting_accent_container">#234C2B</color>
     <color name="mobile_greeting_on_accent_container">#D0F5D3</color>
     <color name="mobile_greeting_ring">#4D91C195</color>
+    <color name="mobile_greeting_signature_pill">#1A1B25</color>
+
+    <!-- MYtube player design: divider inside the merged Like/Dislike card (outline-variant 40%). -->
+    <color name="mobile_watch_action_divider">#66454652</color>
+
+    <!-- MYtube navigation bar design (expanding-pill): dark values (Spotlight palette). -->
+    <color name="mobile_nav_container">#1A1B25</color>
+    <color name="mobile_nav_outline">#40454652</color>
+    <color name="mobile_nav_secondary">#91C195</color>
+    <color name="mobile_nav_on_secondary">#0C2D14</color>
 
     <!-- The shared edit dialogs keep the library's AppDialog colours (sharedutils / common). -->
     <color name="dialog_bg_color">#101010</color>

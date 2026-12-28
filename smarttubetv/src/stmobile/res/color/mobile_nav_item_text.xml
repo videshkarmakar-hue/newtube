@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation tab label tint: selected pill label inks in on-secondary. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/mobile_nav_on_secondary" />
+    <item android:color="@color/mobile_you_on_surface_variant" />
+</selector>

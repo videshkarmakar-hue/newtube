@@ -29,6 +29,10 @@
          portrait), the bottom row's margin over it (the rows overlap by 8dp: only the band's
          lower part below the row's icons scrubs) and the dragged time/chapter pill's margin. -->
     <dimen name="mobile_player_bar_height">18dp</dimen>
+    <!-- MYtube player design: the inset video stage (16dp sides, 12dp top, 8dp bottom). -->
+    <dimen name="mobile_player_stage_side">16dp</dimen>
+    <dimen name="mobile_player_stage_top">12dp</dimen>
+    <dimen name="mobile_player_stage_bottom">8dp</dimen>
     <dimen name="mobile_player_bottom_row_margin">10dp</dimen>
     <dimen name="mobile_player_scrub_pill_margin">30dp</dimen>
 

@@ -189,13 +189,15 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         void bind(SettingsRow row, Listener listener) {
             Context context = itemView.getContext();
+            float density = context.getResources().getDisplayMetrics().density;
+            boolean accountRow = row.icon == R.drawable.ic_settings_account;
             if (row.icon != 0) {
                 icon.setImageResource(row.icon);
                 icon.setVisibility(View.VISIBLE);
-                float density = context.getResources().getDisplayMetrics().density;
                 ViewGroup.LayoutParams lp = icon.getLayoutParams();
-                if (row.icon == R.drawable.ic_settings_account) {
-                    // Account card: 40dp circle in the highest container, icon on-surface.
+                if (accountRow) {
+                    // Account card (MYtube Settings design): 40dp circle in secondary-container,
+                    // 22dp icon in on-secondary-container.
                     int size = Math.round(40 * density);
                     int pad = Math.round(9 * density);
                     lp.width = size;
@@ -203,7 +205,7 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     icon.setPadding(pad, pad, pad, pad);
                     icon.setBackgroundResource(R.drawable.bg_settings_account_icon);
                     icon.setImageTintList(ColorStateList.valueOf(
-                            ContextCompat.getColor(context, R.color.mobile_you_on_surface)));
+                            ContextCompat.getColor(context, R.color.mobile_you_on_secondary_container)));
                 } else {
                     int size = Math.round(22 * density);
                     lp.width = size;
@@ -218,6 +220,27 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 icon.setVisibility(View.GONE);
             }
 
+            // Account card: 16dp vertical padding and, for the signed-out "Account" title, the
+            // Quintessential face at 18sp (MYtube Settings design).
+            int extraPad = accountRow ? Math.round(4 * density) : 0;
+            if (itemView.getPaddingTop() != extraPad) {
+                itemView.setPadding(itemView.getPaddingLeft(), extraPad,
+                        itemView.getPaddingRight(), extraPad);
+            }
+            boolean accountTitle = accountRow
+                    && row.title != null
+                    && row.title.equals(context.getString(R.string.mobile_settings_account));
+            if (accountTitle) {
+                title.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(
+                        context, R.font.quintessential));
+                title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 18);
+                title.setLetterSpacing(0f);
+            } else {
+                title.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(
+                        context, R.font.wix_madefor_display_bold));
+                title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16);
+                title.setLetterSpacing(-0.0125f);
+            }
             title.setText(row.title);
             title.setTextColor(ContextCompat.getColor(context,
                     row.destructive ? R.color.mobile_color_primary : R.color.mobile_you_on_surface));

@@ -33,8 +33,6 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import androidx.media3.common.Player;
 import androidx.media3.exoplayer.ExoPlayer;
-import com.google.android.material.badge.BadgeDrawable;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
@@ -67,11 +65,14 @@ import com.newtube.mobile.ui.common.FeedCache;
 import com.newtube.mobile.ui.common.FeedSwapWarmup;
 import com.newtube.mobile.ui.common.FrameGate;
 import com.newtube.mobile.ui.common.MobileActivity;
+import com.newtube.mobile.ui.common.MobileNavBar;
 import com.newtube.mobile.ui.common.Motion;
 import com.newtube.mobile.ui.update.MobileUpdateActivity;
 import com.newtube.mobile.update.AppUpdateManager;
 import com.newtube.mobile.ui.common.ShortsFilter;
 import com.newtube.mobile.ui.common.SkeletonReveal;
+import com.newtube.mobile.ui.common.DeveloperCredit;
+import com.newtube.mobile.ui.common.WebsitePromo;
 import com.newtube.mobile.ui.playback.MiniPlayerBridge;
 import com.newtube.mobile.ui.playback.PlayerGesturePrefs;
 import com.newtube.mobile.ui.playback.SystemPipBridge;
@@ -153,7 +154,7 @@ public class MobileBrowseActivity extends MobileActivity
     private boolean mGridHiddenForSkeleton;
     private GridLayoutManager mLayoutManager;
     private VideoCardAdapter mAdapter;
-    private BottomNavigationView mBottomNav;
+    private MobileNavBar mBottomNav;
     // NEWTUBE(app-update): persistent "Update available" surfaces (pill + You-tab badge +
     // Settings-row dot), driven by updateUpdateIndicator().
     private View mUpdateIndicator;
@@ -260,7 +261,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     @Override
     protected boolean shouldInsetContentForNavigationBar() {
-        // BottomNavigationView paints through the gesture area and applies that inset internally.
+        // The nav bar paints through the gesture area and applies that inset internally.
         return false;
     }
 
@@ -1094,7 +1095,9 @@ public class MobileBrowseActivity extends MobileActivity
 
         boolean subScreen = mSectionFromYou && !mYouShowing
                 && mBottomNav.getMenu().findItem(toMenuItemId(mCurrentSectionId)) == null;
-        mTopBar.show(subScreen, getCurrentSectionTitle());
+        boolean homeTab = !mYouShowing && !subScreen
+                && mCurrentSectionId == MediaGroup.TYPE_HOME;
+        mTopBar.show(subScreen, getCurrentSectionTitle(), homeTab);
     }
 
     /**
@@ -1729,6 +1732,7 @@ public class MobileBrowseActivity extends MobileActivity
                 .setIcon(R.drawable.ic_nav_you);
 
         // Re-assert the highlight after clear()/add() wiped it, so the current tab stays lit.
+        mBottomNav.syncTabs();
         reassertNavHighlight(menu, true);
 
         mSuppressNavCallback = false;
@@ -1741,7 +1745,7 @@ public class MobileBrowseActivity extends MobileActivity
             // The menu was just rebuilt; re-assert the You-tab update badge on its new item view.
             updateUpdateIndicator(AppUpdateManager.state(this));
             for (BrowseSection section : navSections) {
-                View itemView = mBottomNav.findViewById(toMenuItemId(section.getId()));
+                View itemView = mBottomNav.getItemView(toMenuItemId(section.getId()));
                 if (itemView != null) {
                     int sectionId = section.getId();
                     itemView.setOnLongClickListener(v -> {
@@ -1893,6 +1897,10 @@ public class MobileBrowseActivity extends MobileActivity
         AppUpdateManager.checkAsync(this, false, null);
         updateUpdateIndicator(AppUpdateManager.state(this));
         maybeShowAppUpdate();
+        // NEWTUBE(website-promo): rare random website popup (see WebsitePromo).
+        WebsitePromo.onHostResumed(this);
+        // NEWTUBE(credit-popup): rare random Developer Credit bento popup (see DeveloperCredit).
+        DeveloperCredit.onHostResumed(this);
     }
 
     /**
@@ -1916,8 +1924,7 @@ public class MobileBrowseActivity extends MobileActivity
             mYouSettingsUpdateDot.setVisibility(show ? View.VISIBLE : View.GONE);
         }
         if (mBottomNav != null) {
-            BadgeDrawable badge = mBottomNav.getOrCreateBadge(YOU_ITEM_ID);
-            badge.setVisible(show);
+            mBottomNav.setBadgeVisible(YOU_ITEM_ID, show);
         }
     }
 
@@ -1969,6 +1976,11 @@ public class MobileBrowseActivity extends MobileActivity
         Account account = MediaServiceManager.instance().getSelectedAccount();
         if (account != null) {
             String name = account.getName() != null ? account.getName() : account.getEmail();
+            // Signed-in name keeps the display face; the signed-out "Sign in" entry uses the
+            // Quintessential face from the You design.
+            mYouAccountText.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(
+                    this, R.font.wix_madefor_display_bold));
+            mYouAccountText.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 18);
             mYouAccountText.setText(name != null ? name : getString(R.string.settings_accounts));
 
             String email = account.getEmail();
@@ -1991,6 +2003,9 @@ public class MobileBrowseActivity extends MobileActivity
                 showYouAvatarPlaceholder();
             }
         } else {
+            mYouAccountText.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(
+                    this, R.font.quintessential));
+            mYouAccountText.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 20);
             mYouAccountText.setText(R.string.mobile_sign_in);
             mYouAccountSub.setVisibility(View.GONE);
             showYouAvatarPlaceholder();
@@ -2004,7 +2019,7 @@ public class MobileBrowseActivity extends MobileActivity
         int pad = Math.round(10 * getResources().getDisplayMetrics().density);
         mYouAvatar.setPadding(pad, pad, pad, pad);
         mYouAvatar.setImageTintList(android.content.res.ColorStateList.valueOf(
-                getColorInt(R.color.mobile_you_on_surface)));
+                getColorInt(R.color.mobile_you_on_secondary_container)));
         mYouAvatar.setImageResource(R.drawable.ic_mobile_you_account_circle);
     }
 
@@ -2012,6 +2027,8 @@ public class MobileBrowseActivity extends MobileActivity
     protected void onPause() {
         mResumedForUpdate = false;
         mUpdatePromptShown = false;
+        WebsitePromo.onHostPaused();
+        DeveloperCredit.onHostPaused();
         super.onPause();
 
         if (mPresenter != null) {

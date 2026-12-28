@@ -173,6 +173,37 @@
         <item name="cornerRadius">24dp</item>
     </style>
 
+    <!-- Greetings screen (Spotlight UI mockup): photo frame shape (24dp corners, 1dp accent ring). -->
+    <style name="ShapeAppearance.MYtube.GreetingPhoto" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Greetings Continue button: full-radius accent pill, label + arrow, mockup label-lg
+         (Instrument Sans semibold 14sp) on the on-accent-container colour. -->
+    <style name="Widget.MYtube.Button.Greeting" parent="Widget.MaterialComponents.Button">
+        <item name="android:textColor">@color/mobile_greeting_on_accent_container</item>
+        <item name="backgroundTint">@color/mobile_greeting_accent_container</item>
+        <item name="rippleColor">@color/mobile_greeting_on_accent_container</item>
+        <item name="android:fontFamily">@font/instrument_sans_semibold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.007</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="iconTint">@color/mobile_greeting_on_accent_container</item>
+        <item name="iconTintMode">src_in</item>
+        <item name="cornerRadius">26dp</item>
+    </style>
+
     <!--
       NEWTUBE(theme): Settings > General > Pure black (issues #73, #74). ThemeMode.applyPalette
       lays this over a screen's theme before its window and views exist - and so under every
@@ -240,6 +271,16 @@
         <item name="cornerSizeTopRight">24dp</item>
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- Developer website promotion sheet: surface-container, 24dp top corners, scrim. -->
+    <style name="ThemeOverlay.MYtube.WebsiteSheet" parent="ThemeOverlay.MYtube.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.MYtube.WebsiteSheet</item>
+    </style>
+
+    <style name="Widget.MYtube.WebsiteSheet" parent="Widget.MYtube.BottomSheet">
+        <item name="backgroundTint">@color/mobile_you_surface_container</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MYtube.SearchSheet</item>
     </style>
 
     <!--

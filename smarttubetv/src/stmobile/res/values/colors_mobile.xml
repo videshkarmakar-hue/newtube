@@ -66,7 +66,7 @@
     <color name="mobile_splash_ink">#123F33</color>
 
     <!-- Home feed: duration/live badge over the thumbnail (same in both themes). -->
-    <color name="mobile_video_badge_bg">#E60E0E0F</color>
+    <color name="mobile_video_badge_bg">#E60E0F19</color>
     <color name="mobile_video_badge_text">#E7E4E8</color>
 
     <!-- MYtube You page / chrome palette (Material 3 tokens from the You design): light values.
@@ -82,6 +82,10 @@
     <color name="mobile_you_on_primary">#F9F6FF</color>
     <color name="mobile_you_primary_container">#E3E1EC</color>
     <color name="mobile_you_on_primary_container">#51515A</color>
+    <color name="mobile_you_secondary">#5F5E62</color>
+    <color name="mobile_you_on_secondary">#FBF8FC</color>
+    <color name="mobile_you_secondary_container">#E4E1E6</color>
+    <color name="mobile_you_on_secondary_container">#525155</color>
     <color name="mobile_you_outline_variant">#B3B1B4</color>
     <color name="mobile_you_divider">#40B3B1B4</color>
 
@@ -90,7 +94,20 @@
     <color name="mobile_greeting_accent">#5F5E62</color>
     <color name="mobile_greeting_accent_container">#E4E1E6</color>
     <color name="mobile_greeting_on_accent_container">#525155</color>
-    <color name="mobile_greeting_ring">#4D5F5E62</color>
+    <color name="mobile_greeting_ring">#4D91C195</color>
+    <!-- Signature pill on the light side sits on the surface container (mockup uses the
+         surface container on dark and a neutral fill on light). -->
+    <color name="mobile_greeting_signature_pill">#E4E1E6</color>
+
+    <!-- MYtube player design: divider inside the merged Like/Dislike card. -->
+    <color name="mobile_watch_action_divider">#66B3B1B4</color>
+
+    <!-- MYtube navigation bar design (expanding-pill): light values. Night values are in
+         values-night/colors_mobile.xml. -->
+    <color name="mobile_nav_container">#F0EDEF</color>
+    <color name="mobile_nav_outline">#40B3B1B4</color>
+    <color name="mobile_nav_secondary">#5F5E62</color>
+    <color name="mobile_nav_on_secondary">#FBF8FC</color>
 
     <!-- NEWTUBE(theme): the shared edit dialogs (SimpleEditDialog - new/rename playlist, passwords -
          and WebProxyDialog) use the library's fixed dark AppDialog colours; the light side
@@ -112,14 +129,17 @@
     <!-- NEWTUBE(theme): player chrome, the same in BOTH themes - the player stays dark like
          YouTube's: controls and chips over the video, the mini player, the cast overlays. -->
     <color name="mobile_player_on_video">#FFFFFF</color>
-    <!-- MYtube player design (dark Material 3): fixed in both themes, like the rest of the player. -->
-    <color name="mobile_player_surface_container">#1A191B</color>
+    <!-- MYtube player design (Spotlight dark Material 3): fixed in both themes, like the rest
+         of the player. Secondary green for the center play button and the played track. -->
+    <color name="mobile_player_surface_container">#1A1B25</color>
     <color name="mobile_player_control_text">#E7E4E8</color>
     <color name="mobile_player_control_text_variant">#ACAAAD</color>
-    <color name="mobile_player_control_bg">#660E0E0F</color>
-    <color name="mobile_player_play_bg">#BF0E0E0F</color>
-    <color name="mobile_player_track">#262528</color>
-    <color name="mobile_player_primary">#C6C5D0</color>
-    <color name="mobile_player_pill">#26FFFFFF</color>
+    <color name="mobile_player_control_bg">#730E0F19</color>
+    <color name="mobile_player_play_bg">#91C195</color>
+    <color name="mobile_player_on_play">#0C2D14</color>
+    <color name="mobile_player_track">#2F303B</color>
+    <color name="mobile_player_primary">#C6C5D4</color>
+    <color name="mobile_player_pill">#990E0F19</color>
+    <color name="mobile_player_time_pill">#990E0F19</color>
     <color name="mobile_player_cast_active">#4FC3F7</color>
 </resources>

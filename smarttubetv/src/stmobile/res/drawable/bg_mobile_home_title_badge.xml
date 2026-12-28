@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home page top-bar badge (MYtube Home design): 28x20dp pill in secondary green. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_you_secondary" />
+    <corners android:radius="6dp" />
+</shape>

@@ -445,6 +445,27 @@
     <string name="mobile_greeting_body_2">We sincerely appreciate your time and hope you enjoy every moment of using our app. We will continue working hard to bring you a better, smoother, and more enjoyable experience.</string>
     <string name="mobile_greeting_signoff">With gratitude &amp; appreciation,</string>
     <string name="mobile_greeting_name">Videsh Karmakar</string>
+    <string name="mobile_greeting_photo_desc">Videsh Karmakar — Developer &amp; Music Producer</string>
+
+    <!-- Developer website promotion sheet (random, rarely shown on Home). -->
+    <string name="mobile_website_promo_eyebrow">Explore Beyond. Discover More.</string>
+    <string name="mobile_website_promo_title">Visit My Official Website!</string>
+    <string name="mobile_website_promo_banner_desc">Videsh Karmakar — Developer &amp; Music Producer</string>
+    <string name="mobile_website_promo_close">Close</string>
+    <string name="mobile_website_promo_later">Maybe Later</string>
+    <string name="mobile_website_promo_visit">Visit Site</string>
+    <string name="mobile_website_promo_no_browser">No browser app found</string>
+
+    <!-- Developer Credit bento popup (random, rarely shown on Home). -->
+    <string name="mobile_credit_eyebrow">DEVELOPER CREDIT</string>
+    <string name="mobile_credit_thanks">Thank you for being part of this journey.</string>
+    <string name="mobile_credit_app_label">APP</string>
+    <string name="mobile_credit_app_name">MYtube</string>
+    <string name="mobile_credit_version">Version %1$s</string>
+    <string name="mobile_credit_made_by">MADE BY</string>
+    <string name="mobile_credit_role">Developer &amp; Music Producer</string>
+    <string name="mobile_credit_close">Close</string>
+    <string name="mobile_credit_close_desc">Close developer credit popup</string>
 
     <!-- Experimental SABR playback (was strings_sabr.xml) -->
     <string name="sabr_vod_option">Prefer SABR even when links work (experimental; next VOD)</string>

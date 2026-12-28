@@ -24,7 +24,7 @@
             android:layout_gravity="center"
             android:contentDescription="@null"
             android:scaleType="fitCenter"
-            android:tint="@color/mobile_you_primary" />
+            android:tint="@color/mobile_you_on_secondary_container" />
 
     </FrameLayout>
 

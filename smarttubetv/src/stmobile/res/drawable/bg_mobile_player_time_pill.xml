@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MYtube player design: time pill over the video, full pill in surface/60. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mobile_player_time_pill" />
+    <corners android:radius="100dp" />
+</shape>

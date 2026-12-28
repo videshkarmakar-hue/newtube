@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Developer Credit popup (Bento UI, MYtube Spotlight mockup). Centered card over a dark blurred
+  scrim: 16:9 developer photo banner with a close button, then five 3D bento tiles (credit,
+  app/version, maker, Visit Website, Close). Dialog window, scrim alpha and all motion (iOS
+  spring zoom-in, staggered 3D tile entrance, zoom-out) are driven by DeveloperCredit.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/credit_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/credit_backdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F20E0F19"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <FrameLayout
+        android:id="@+id/credit_safe"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/credit_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_credit_card"
+            android:clipToOutline="true"
+            android:orientation="vertical">
+
+            <!-- 16:9 developer photo banner -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/mobile_you_surface_container_high">
+
+                <ImageView
+                    android:id="@+id/credit_photo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/mobile_developer_name"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/mobile_developer_photo" />
+
+                <ImageButton
+                    android:id="@+id/credit_close"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_website_promo_close"
+                    android:contentDescription="@string/mobile_credit_close_desc"
+                    android:padding="9dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_sheet_close"
+                    android:tint="@color/mobile_you_on_surface_variant" />
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Bento tile 1: developer credit header -->
+                <LinearLayout
+                    android:id="@+id/credit_tile_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_credit_tile"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/instrument_sans_semibold"
+                        android:letterSpacing="0.08"
+                        android:text="@string/mobile_credit_eyebrow"
+                        android:textColor="@color/mobile_you_on_surface_variant"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/wix_madefor_display_bold"
+                        android:text="@string/mobile_developer_name"
+                        android:textColor="@color/mobile_you_on_surface"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/instrument_sans_regular"
+                        android:text="@string/mobile_credit_thanks"
+                        android:textColor="@color/mobile_you_on_surface_variant"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <!-- Bento row 2: app + maker -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/credit_tile_2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_credit_tile"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/instrument_sans_semibold"
+                            android:letterSpacing="0.08"
+                            android:text="@string/mobile_credit_app_label"
+                            android:textColor="@color/mobile_you_on_surface_variant"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/wix_madefor_display_bold"
+                            android:text="@string/mobile_credit_app_name"
+                            android:textColor="@color/mobile_you_on_surface"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/credit_version"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/instrument_sans_regular"
+                            android:textColor="@color/mobile_you_on_surface_variant"
+                            android:textSize="11sp"
+                            tools:text="Version 1.17.2" />
+
+                    </LinearLayout>
+
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="1dp" />
+
+                    <LinearLayout
+                        android:id="@+id/credit_tile_3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_credit_tile"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/instrument_sans_semibold"
+                            android:letterSpacing="0.08"
+                            android:text="@string/mobile_credit_made_by"
+                            android:textColor="@color/mobile_you_on_surface_variant"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/wix_madefor_display_bold"
+                            android:text="@string/mobile_developer_name"
+                            android:textColor="@color/mobile_you_on_surface"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/instrument_sans_regular"
+                            android:text="@string/mobile_credit_role"
+                            android:textColor="@color/mobile_you_on_surface_variant"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Bento row 3: actions -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/credit_tile_4"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_credit_tile_primary"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="4dp"
+                            android:drawableTint="@color/mobile_you_on_secondary_container"
+                            android:fontFamily="@font/instrument_sans_semibold"
+                            android:gravity="center"
+                            android:text="@string/mobile_website_promo_visit"
+                            android:textColor="@color/mobile_you_on_secondary_container"
+                            android:textSize="13sp"
+                            android:drawableEnd="@drawable/ic_mobile_open_in_new" />
+
+                    </LinearLayout>
+
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="1dp" />
+
+                    <LinearLayout
+                        android:id="@+id/credit_tile_5"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_credit_tile"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/instrument_sans_semibold"
+                            android:gravity="center"
+                            android:text="@string/mobile_credit_close"
+                            android:textColor="@color/mobile_you_on_surface"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</FrameLayout>

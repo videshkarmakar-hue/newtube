@@ -143,15 +143,15 @@ public final class SettingsPages {
         rows.add(SettingsRow.page(R.drawable.ic_settings_dearrow, context.getString(R.string.dearrow_provider),
                 null, DEARROW).summary(() -> PlayerPages.deArrowSummary(context)));
 
+        // Other: Backup and restore, Advanced, App Update, About (the Settings design groups About
+        // with the other "Other" rows).
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_other)));
-        rows.add(SettingsRow.page(R.drawable.ic_settings_update, context.getString(R.string.mobile_settings_app_update),
-                null, UPDATE).summary(() -> updateSummary(context)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_backup, context.getString(R.string.mobile_settings_backup),
                 context.getString(R.string.mobile_settings_backup_summary), BACKUP));
         rows.add(SettingsRow.page(R.drawable.ic_settings_advanced, context.getString(R.string.mobile_settings_advanced),
                 context.getString(R.string.mobile_settings_advanced_summary), ADVANCED));
-
-        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_about)));
+        rows.add(SettingsRow.page(R.drawable.ic_settings_update, context.getString(R.string.mobile_settings_app_update),
+                null, UPDATE).summary(() -> updateSummary(context)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_about, context.getString(R.string.mobile_settings_about),
                 context.getString(R.string.mobile_settings_about_summary), ABOUT));
 

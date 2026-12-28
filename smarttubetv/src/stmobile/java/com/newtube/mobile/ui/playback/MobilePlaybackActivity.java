@@ -1116,6 +1116,7 @@ public class MobilePlaybackActivity extends MobileActivity
             lp.height = LinearLayout.LayoutParams.MATCH_PARENT;
             lp.weight = 0;
             mVideoArea.setLayoutParams(lp);
+            applyVideoStageShape(false);
             if (mWatchScroll != null) {
                 mWatchScroll.setVisibility(View.GONE);
             }
@@ -1140,6 +1141,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 lp.weight = 0;
                 mVideoArea.setLayoutParams(lp);
             }
+            applyVideoStageShape(true);
             if (mWatchScroll != null) {
                 mWatchScroll.setVisibility(View.VISIBLE);
             }
@@ -2483,6 +2485,34 @@ public class MobilePlaybackActivity extends MobileActivity
             lp.weight = 0;
             mVideoArea.setLayoutParams(lp);
         }
+        applyVideoStageShape(true);
+    }
+
+    /**
+     * MYtube player design: the video sits in an inset rounded stage in portrait (16dp sides,
+     * 12dp top, 8dp bottom, 24dp corners); fullscreen and PiP are flat and full-bleed.
+     */
+    private void applyVideoStageShape(boolean inset) {
+        if (mVideoArea == null) {
+            return;
+        }
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) mVideoArea.getLayoutParams();
+        int left = 0, top = 0, right = 0, bottom = 0;
+        if (inset) {
+            left = right = getResources().getDimensionPixelSize(R.dimen.mobile_player_stage_side);
+            top = getResources().getDimensionPixelSize(R.dimen.mobile_player_stage_top);
+            bottom = getResources().getDimensionPixelSize(R.dimen.mobile_player_stage_bottom);
+            mVideoArea.setBackgroundResource(R.drawable.bg_mobile_player_stage);
+            mVideoArea.setClipToOutline(true);
+        } else {
+            mVideoArea.setBackgroundColor(getColorInt(R.color.mobile_player_surface_container));
+            mVideoArea.setClipToOutline(false);
+        }
+        if (lp.leftMargin != left || lp.topMargin != top || lp.rightMargin != right
+                || lp.bottomMargin != bottom) {
+            lp.setMargins(left, top, right, bottom);
+            mVideoArea.setLayoutParams(lp);
+        }
     }
 
     /**
@@ -2491,6 +2521,9 @@ public class MobilePlaybackActivity extends MobileActivity
      * than the screen and bury the watch page - there it stops at 60% of the window height.
      */
     private int inlineBoxHeight(int width) {
+        // The inset stage is narrower than the page by its side margins; keep the video 16:9.
+        int side = getResources().getDimensionPixelSize(R.dimen.mobile_player_stage_side);
+        width = Math.max(0, width - side * 2);
         int height = Math.round(width * 9f / 16f);
         Configuration config = getResources().getConfiguration();
         if (config.orientation == Configuration.ORIENTATION_LANDSCAPE && config.screenHeightDp > 0) {
@@ -2618,6 +2651,7 @@ public class MobilePlaybackActivity extends MobileActivity
             lp.height = LinearLayout.LayoutParams.MATCH_PARENT;
             lp.weight = 0;
             mVideoArea.setLayoutParams(lp);
+            applyVideoStageShape(false);
         }
     }
 

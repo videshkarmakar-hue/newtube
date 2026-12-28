@@ -31,19 +31,28 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Brand app icon shown with the MYtube wordmark on bottom-nav tabs. Hidden on a You
-         sub-screen (BrowseTopBar swaps it for the back arrow + section name). -->
-    <ImageView
+    <!-- Play badge shown with the MYtube wordmark on bottom-nav tabs: 28x20dp pill in
+         secondary-container with a play triangle. Hidden on a You sub-screen (BrowseTopBar
+         swaps it for the back arrow + section name). -->
+    <FrameLayout
         android:id="@+id/mobile_title_badge"
         android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_height="20dp"
         android:layout_marginStart="16dp"
-        android:contentDescription="@null"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_mobile_brand_logo"
+        android:background="@drawable/bg_mobile_you_title_badge"
         app:layout_constraintBottom_toBottomOf="@id/mobile_title_bar"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/mobile_title_bar" />
+        app:layout_constraintTop_toTopOf="@id/mobile_title_bar">
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_mobile_you_badge_play"
+            android:tint="@color/mobile_you_on_secondary_container" />
+
+    </FrameLayout>
 
     <TextView
         android:id="@+id/mobile_title_bar"
@@ -203,7 +212,7 @@
                 android:layout_gravity="center"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_mobile_you_videos"
-                android:tint="@color/mobile_you_primary" />
+                android:tint="@color/mobile_you_on_secondary_container" />
 
         </FrameLayout>
 
@@ -211,9 +220,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:fontFamily="@font/wix_madefor_display_bold"
+            android:fontFamily="@font/quintessential"
             android:gravity="center"
-            android:letterSpacing="-0.02"
             android:text="@string/mobile_downloads_empty_title"
             android:textColor="@color/mobile_you_on_surface"
             android:textSize="20sp" />
@@ -236,26 +244,26 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:backgroundTint="@color/mobile_you_surface_container_high"
+            android:backgroundTint="@color/mobile_you_secondary_container"
             android:elevation="0dp"
             android:fontFamily="@font/instrument_sans_semibold"
             android:insetTop="4dp"
             android:insetBottom="4dp"
             android:letterSpacing="0.02"
-            android:minHeight="48dp"
+            android:minHeight="44dp"
             android:paddingHorizontal="24dp"
             android:paddingVertical="0dp"
             android:stateListAnimator="@null"
             android:text="@string/mobile_downloads_browse_home"
             android:textAllCaps="false"
-            android:textColor="@color/mobile_you_on_surface"
+            android:textColor="@color/mobile_you_on_secondary_container"
             android:textSize="14sp"
-            app:cornerRadius="20dp"
+            app:cornerRadius="22dp"
             app:icon="@drawable/ic_nav_home_outline"
             app:iconGravity="textStart"
             app:iconPadding="8dp"
             app:iconSize="18dp"
-            app:iconTint="@color/mobile_you_on_surface" />
+            app:iconTint="@color/mobile_you_on_secondary_container" />
 
     </LinearLayout>
 
@@ -290,7 +298,7 @@
                 android:layout_gravity="center"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_mobile_you_videos"
-                android:tint="@color/mobile_you_primary" />
+                android:tint="@color/mobile_you_on_secondary_container" />
 
         </FrameLayout>
 
@@ -299,9 +307,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:fontFamily="@font/wix_madefor_display_bold"
+            android:fontFamily="@font/quintessential"
             android:gravity="center"
-            android:letterSpacing="-0.02"
             android:text="@string/mobile_history_empty_title"
             android:textColor="@color/mobile_you_on_surface"
             android:textSize="20sp" />
@@ -325,21 +332,21 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:backgroundTint="@color/mobile_you_primary"
+            android:backgroundTint="@color/mobile_you_secondary_container"
             android:elevation="0dp"
             android:fontFamily="@font/instrument_sans_semibold"
             android:insetTop="4dp"
             android:insetBottom="4dp"
             android:letterSpacing="0.01"
-            android:minHeight="48dp"
+            android:minHeight="44dp"
             android:paddingHorizontal="24dp"
             android:paddingVertical="0dp"
             android:stateListAnimator="@null"
             android:text="@string/mobile_sign_in"
             android:textAllCaps="false"
-            android:textColor="@color/mobile_you_on_primary"
+            android:textColor="@color/mobile_you_on_secondary_container"
             android:textSize="14sp"
-            app:cornerRadius="20dp" />
+            app:cornerRadius="22dp" />
 
     </LinearLayout>
 
@@ -389,7 +396,7 @@
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_mobile_you_account_circle"
-                    android:tint="@color/mobile_you_on_surface" />
+                    android:tint="@color/mobile_you_on_secondary_container" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -403,12 +410,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
-                        android:fontFamily="@font/wix_madefor_display_bold"
+                        android:fontFamily="@font/quintessential"
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:text="@string/mobile_sign_in"
                         android:textColor="@color/mobile_you_on_surface"
-                        android:textSize="18sp" />
+                        android:textSize="20sp" />
 
                     <TextView
                         android:id="@+id/mobile_you_account_sub"
@@ -429,7 +436,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_mobile_you_chevron_right"
-                    android:tint="@color/mobile_you_on_surface_variant" />
+                    android:tint="@color/mobile_you_secondary" />
 
             </LinearLayout>
 
@@ -462,7 +469,7 @@
                 android:includeFontPadding="false"
                 android:letterSpacing="0.02"
                 android:text="@string/mobile_you_pinned"
-                android:textColor="@color/mobile_you_primary"
+                android:textColor="@color/mobile_you_secondary"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
@@ -495,7 +502,7 @@
                 android:includeFontPadding="false"
                 android:letterSpacing="0.02"
                 android:text="@string/mobile_you_explore"
-                android:textColor="@color/mobile_you_primary"
+                android:textColor="@color/mobile_you_secondary"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
@@ -662,26 +669,15 @@
 
     </LinearLayout>
 
-    <!-- Matched against the real YouTube app on a Pixel 9 (2026-07): their icon/label row
-         measures ~51dp with 24dp icons and ~10sp labels, content centered, gesture inset
-         absorbed below. Stock M2 wrap_content (56dp row) is the closest the widget allows;
-         the view pads itself by the gesture-navigation inset (paddingBottomSystemWindowInsets)
-         so the bar paints through to the display edge without squeezing the row. -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
+    <!-- MYtube navigation bar design: two floating capsules (tabs in the primary capsule, the
+         "You" tab in its own capsule). The selected tab expands into a green pill with a label;
+         idle tabs are 40dp icon circles. The view applies the gesture-navigation inset to its
+         own bottom padding. -->
+    <com.newtube.mobile.ui.common.MobileNavBar
         android:id="@+id/mobile_bottom_nav"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_mobile_you_bottom_nav"
-        android:elevation="0dp"
-        app:itemActiveIndicatorStyle="@style/Widget.MYtube.NavIndicator"
-        app:itemIconSize="22dp"
-        app:itemIconTint="@color/mobile_bottom_nav_item_icon"
-        app:itemTextAppearanceActive="@style/MobileBottomNavText"
-        app:itemTextAppearanceActiveBoldEnabled="false"
-        app:itemTextAppearanceInactive="@style/MobileBottomNavText"
-        app:itemTextColor="@color/mobile_bottom_nav_item_text"
-        app:labelVisibilityMode="labeled"
-        app:paddingBottomSystemWindowInsets="true"
+        android:background="@color/mobile_you_background"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

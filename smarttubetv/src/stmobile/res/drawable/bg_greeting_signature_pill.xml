@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Greetings signature pill: full-radius surface container fill (mockup: bg-dark-surface-container). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+  <corners android:radius="999dp" />
+  <solid android:color="@color/mobile_greeting_signature_pill" />
+</shape>
