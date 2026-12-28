@@ -2,6 +2,7 @@ package com.newtube.mobile.ui.common;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
 import android.util.SparseArray;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -55,7 +56,22 @@ public class MobileNavBar extends LinearLayout {
     private final int mGap;
 
     public MobileNavBar(Context context) {
-        super(context);
+        this(context, null);
+    }
+
+    public MobileNavBar(Context context, AttributeSet attrs, int defStyleAttr) {
+        this(context, attrs);
+    }
+
+    /**
+     * Inflation constructor - the primary one: activity_mobile_browse.xml declares this
+     * view in XML, so LayoutInflater creates it through (Context, AttributeSet). It must
+     * forward attrs to super: View reads android:id (and other attrs) from them, and a
+     * delegating this(context) silently drops the id, leaving findViewById null and
+     * crashing setupBottomNav on every cold start.
+     */
+    public MobileNavBar(Context context, AttributeSet attrs) {
+        super(context, attrs);
         mPad = dp(8);
         mItemHeight = dp(40);
         mIconSize = dp(20);
