@@ -44,6 +44,8 @@ public final class SettingsRow {
     public static final int KIND_UPDATE_STATUS = 6;
     /** App Update: a rounded action card with a leading icon circle and a chevron. */
     public static final int KIND_UPDATE_ACTION = 7;
+    /** About MYtube: a single static info card (logo, version, description). */
+    public static final int KIND_ABOUT = 8;
 
     /** What a toggle or a choice does after it has been applied. */
     public interface Toggle {
@@ -160,6 +162,11 @@ public final class SettingsRow {
         row.summary = summary != null ? () -> summary : null;
         row.action = action;
         return row;
+    }
+
+    /** About MYtube page content: one static card rendered by a dedicated layout. */
+    public static SettingsRow aboutCard() {
+        return new SettingsRow(KIND_ABOUT);
     }
 
     public static SettingsRow toggle(CharSequence title, @Nullable CharSequence summary,

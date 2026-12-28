@@ -1,0 +1,14 @@
+﻿<resources>
+    <!-- About MYtube (Settings > About). Minimalist, static info screen. -->
+    <string name="mobile_settings_group_about">About</string>
+    <string name="mobile_settings_about">About MYtube</string>
+    <string name="mobile_settings_about_summary">Your entertainment, your way</string>
+    <string name="mobile_about_tagline">MYtube \u2014 Your Entertainment, Your Way.</string>
+    <string name="mobile_about_intro">Welcome to MYtube, a modern video streaming platform designed to deliver a seamless, convenient, and enjoyable video-watching experience. Built as an alternative to the traditional YouTube Premium experience, MYtube brings your favorite videos, music, entertainment, and digital content together in one place.\n\nDiscover content, explore new interests, enjoy your favorite creators, and experience a cleaner, more convenient way to watch videos. With its focus on simplicity, accessibility, and user experience, MYtube aims to make everyday streaming more enjoyable.</string>
+    <string name="mobile_about_offers_title">What MYtube Offers</string>
+    <string name="mobile_about_offers">\u2022 Video Streaming: Explore and enjoy videos across a wide range of categories and interests.\n\n\u2022 Music &amp; Entertainment: Discover music, performances, entertainment, and more.\n\n\u2022 Ad-Free Experience: Enjoy an uninterrupted viewing experience where supported.\n\n\u2022 Background Playback: Keep enjoying supported audio and video content while using other apps.\n\n\u2022 Modern Interface: Experience a clean, minimal, and user-friendly design.\n\n\u2022 Personalized Discovery: Find content that matches your interests and viewing preferences.\n\n\u2022 Convenient Streaming: Enjoy your favorite content with a smooth and accessible experience.</string>
+    <string name="mobile_about_vision_title">Our Vision</string>
+    <string name="mobile_about_vision">At MYtube, our vision is to redefine everyday video streaming by making digital entertainment more convenient, accessible, and enjoyable. We believe great entertainment should come with a great user experience.</string>
+    <string name="mobile_about_closing_title">Your Videos. Your Music. Your MYtube.</string>
+    <string name="mobile_about_closing">From music and entertainment to educational videos, creative content, and everyday discoveries, MYtube brings your digital viewing experience closer to the way you want it.\n\nMYtube \u2014 Experience Streaming Without Limits.\n\nWatch. Listen. Discover. Enjoy.</string>
+</resources>

@@ -93,6 +93,8 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 return new UpdateStatusHolder(inflater.inflate(R.layout.item_mobile_settings_update_status, parent, false));
             case SettingsRow.KIND_UPDATE_ACTION:
                 return new UpdateActionHolder(inflater.inflate(R.layout.item_mobile_settings_update_action, parent, false));
+            case SettingsRow.KIND_ABOUT:
+                return new AboutHolder(inflater.inflate(R.layout.item_mobile_settings_about, parent, false));
             default:
                 return new RowHolder(inflater.inflate(R.layout.item_mobile_settings_row, parent, false));
         }
@@ -110,6 +112,8 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             ((UpdateStatusHolder) holder).bind(row);
         } else if (holder instanceof UpdateActionHolder) {
             ((UpdateActionHolder) holder).bind(row, mListener);
+        } else if (holder instanceof AboutHolder) {
+            ((AboutHolder) holder).bind();
         }
     }
 
@@ -295,6 +299,22 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             itemView.setAlpha(enabled ? 1f : 0.38f);
             itemView.setOnClickListener(enabled ? v -> listener.onRowClicked(row) : null);
             itemView.setClickable(enabled);
+        }
+    }
+
+    /** About MYtube: static info card (logo + version + description). */
+    private static final class AboutHolder extends RecyclerView.ViewHolder {
+        private final TextView version;
+
+        AboutHolder(@NonNull View itemView) {
+            super(itemView);
+            version = itemView.findViewById(R.id.mobile_about_version);
+        }
+
+        void bind() {
+            Context context = itemView.getContext();
+            String ver = com.newtube.mobile.update.AppUpdateManager.currentVersion(context);
+            version.setText(context.getString(com.liskovsoft.smartyoutubetv2.tv.R.string.mobile_settings_update_current, ver));
         }
     }
 

@@ -46,6 +46,7 @@ public final class SettingsPages {
     public static final String BACKUP = "backup";
     public static final String ADVANCED = "advanced";
     public static final String UPDATE = "update";
+    public static final String ABOUT = "about";
 
     /** A built page: its title and rows. */
     public static final class Page {
@@ -94,6 +95,8 @@ public final class SettingsPages {
                 return PlayerPages.advanced(context);
             case UPDATE:
                 return appUpdate(context);
+            case ABOUT:
+                return about(context);
             case ROOT:
             default:
                 return root(context);
@@ -139,6 +142,10 @@ public final class SettingsPages {
                 context.getString(R.string.mobile_settings_backup_summary), BACKUP));
         rows.add(SettingsRow.page(R.drawable.ic_settings_advanced, context.getString(R.string.mobile_settings_advanced),
                 context.getString(R.string.mobile_settings_advanced_summary), ADVANCED));
+
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_about)));
+        rows.add(SettingsRow.page(R.drawable.ic_settings_about, context.getString(R.string.mobile_settings_about),
+                context.getString(R.string.mobile_settings_about_summary), ABOUT));
 
         return new Page(context.getString(R.string.header_settings), rows);
     }
@@ -209,6 +216,13 @@ public final class SettingsPages {
                 }));
 
         return new Page(context.getString(R.string.mobile_settings_app_update), rows);
+    }
+
+    /** About MYtube: a minimalist, static info page (logo + version + description). */
+    private static Page about(Context context) {
+        List<SettingsRow> rows = new ArrayList<>();
+        rows.add(SettingsRow.aboutCard());
+        return new Page(context.getString(R.string.mobile_settings_about), rows);
     }
 
     /** The root row's one line: an available version, up-to-date, or the current version. */
